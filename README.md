@@ -66,7 +66,7 @@ ReelDNA/
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-user>/reeldna.git
+git clone https://github.com/ARG-NILLS/reeldna.git
 cd reeldna
 bash install.sh
 ```

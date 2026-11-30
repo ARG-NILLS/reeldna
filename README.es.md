@@ -39,7 +39,7 @@ Las compuertas son hooks: el agente no puede componer sin `style_spec.json` ni c
 ## Instalación rápida
 
 ```bash
-git clone https://github.com/<tu-usuario>/reeldna.git
+git clone https://github.com/ARG-NILLS/reeldna.git
 cd reeldna
 bash install.sh
 ```
