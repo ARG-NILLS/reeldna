@@ -1,0 +1,4 @@
+hooks:
+  pre_tool_call:
+    - name: video-rea-guard
+      command: "~/.hermes/agent-hooks/video_rea_guard.sh"

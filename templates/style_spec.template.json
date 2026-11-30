@@ -1,0 +1,27 @@
+{
+  "style_name": "nombre-del-estilo",
+  "aspect_ratio": "9:16",
+  "fps": 30,
+  "hook_pattern": {
+    "duration_sec": 3.0,
+    "visual_trigger": "descripción exacta del gancho visual y tipográfico",
+    "cut_density_per_sec": 1.5
+  },
+  "typography": {
+    "hierarchy": ["título impactante", "subtítulo narrativo", "etiqueta destacada"],
+    "animation_style": "pop-in / kinetic / typewriter / slide",
+    "safe_zones": "márgenes libres para UI de Reels/Shorts"
+  },
+  "color_palette": {
+    "background": "#000000",
+    "primary_text": "#FFFFFF",
+    "accent": "#14E39A"
+  },
+  "visual_layers": ["fondo", "imagen/recorte", "tipografía cinética", "overlays"],
+  "audio_design": {
+    "pacing": "rápido",
+    "sfx_cues": ["click en aparición de texto", "whoosh en transición de escena"],
+    "music_mood": "descripción del clima musical"
+  },
+  "viral_mechanics": "qué hace que el formato retenga atención sin copiar contenido ajeno"
+}

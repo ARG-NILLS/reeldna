@@ -1,0 +1,28 @@
+{
+  "_note": "Illustrative, fictional example. Not extracted from any real video.",
+  "style_name": "kinetic-explainer-dark",
+  "aspect_ratio": "9:16",
+  "fps": 30,
+  "hook_pattern": {
+    "duration_sec": 3.0,
+    "visual_trigger": "Single oversized keyword slams in at 0.2s, then a counter-statement slides under it at 1.4s",
+    "cut_density_per_sec": 1.5
+  },
+  "typography": {
+    "hierarchy": ["impact title", "narrative subtitle", "highlighted tag"],
+    "animation_style": "pop-in with 6% overshoot, exit by slide-up",
+    "safe_zones": "keep 12% free at top and 22% at bottom for Reels/Shorts UI"
+  },
+  "color_palette": {
+    "background": "#0B0D12",
+    "primary_text": "#F4F6FB",
+    "accent": "#14E39A"
+  },
+  "visual_layers": ["flat background", "cut-out image", "kinetic typography", "grain overlay"],
+  "audio_design": {
+    "pacing": "fast",
+    "sfx_cues": ["click on every text appearance", "whoosh on scene transition"],
+    "music_mood": "minimal low-fi beat, ducked under voice"
+  },
+  "viral_mechanics": "Pattern interrupt in the first 3s, one idea per scene, caption always readable without sound"
+}

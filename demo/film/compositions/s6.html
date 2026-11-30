@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: #0b0d12; overflow: hidden; }
+    #s6-term { position: absolute; left: 160px; top: 300px; width: 1100px; font-family: "Geist Mono"; font-size: 38px; line-height: 64px; color: #8f98ad; white-space: normal; }
+    .s6-l { display: block; white-space: pre; }
+    .p { color: #f2f4f8; }
+    .ok { color: #14e39a; }
+    .gt { color: #f5a524; }
+    .s6-stamp { position: absolute; left: 1290px; top: 380px; width: 520px; text-align: center; font-family: "Bricolage"; font-weight: 700; font-size: 170px; line-height: 1; letter-spacing: -0.03em; padding: 36px 0 44px; border-radius: 24px; }
+    #s6-x2 { color: #0b0d12; background: #f5a524; }
+    #s6-x0 { color: #0b0d12; background: #14e39a; }
+    .s6-cap { display: block; font-family: "Geist Mono"; font-size: 30px; letter-spacing: 0.02em; margin-top: 14px; }
+    #s6-wipe { position: absolute; inset: 0; background: #f2f4f8; }
+  </style>
+  <div data-hf-id="hf-7obi" id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-34ll" id="s6-term">
+      <span data-hf-id="hf-6t76" class="s6-l">$ echo '{}' | bash rea_stop_gate.sh</span>
+      <span data-hf-id="hf-ppoo" class="s6-l gt">[REA GATE] … falta output/final.mp4</span>
+      <span data-hf-id="hf-7n45" class="s6-l"> </span>
+      <span data-hf-id="hf-olvy" class="s6-l">$ hyperframes render -o output/final.mp4</span>
+      <span data-hf-id="hf-l7d7" class="s6-l ok">final.mp4 · h264 · 1920×1080 · 30 fps</span>
+    </div>
+    <div data-hf-id="hf-oui9" id="s6-x2" class="s6-stamp">exit 2<span data-hf-id="hf-20yr" class="s6-cap">blocked</span></div>
+    <div data-hf-id="hf-6ko9" id="s6-x0" class="s6-stamp">exit 0<span data-hf-id="hf-ltmc" class="s6-cap">shipped</span></div>
+    <div data-hf-id="hf-j2zq" id="s6-wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const L = gsap.utils.toArray(".s6-l");
+    const t = (el, at, n) => tl.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: n * 0.011, ease: `steps(${n})` }, at);
+    t(L[0], 0.05, 34);
+    t(L[1], 0.42, 36);
+    tl.fromTo("#s6-x2", { scale: 1.6, rotation: -10, opacity: 0, filter: "blur(12px)" }, { scale: 1, rotation: -4, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0.55);
+    t(L[3], 1.0, 40);
+    t(L[4], 1.42, 37);
+    tl.to("#s6-x2", { x: 900, rotation: 6, filter: "blur(16px)", duration: 0.2, ease: "power3.in" }, 1.48);
+    tl.fromTo("#s6-x0", { scale: 1.6, rotation: 8, opacity: 0, filter: "blur(12px)" }, { scale: 1, rotation: 3, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 1.6);
+    tl.fromTo("#s6-wipe", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.34, ease: "power2.inOut" }, 2.24);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

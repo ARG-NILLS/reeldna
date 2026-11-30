@@ -1,0 +1,29 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSans-Regular.ttf"); }
+    #root { position: absolute; inset: 0; background: #0b0d12; overflow: hidden; }
+    #s2-word { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Bricolage"; font-weight: 700; font-size: 330px; line-height: 1; letter-spacing: -0.03em; color: #f2f4f8; white-space: nowrap; }
+    #s2-word span { display: inline-block; }
+    #s2-line { position: absolute; left: 330px; width: 1260px; top: 660px; height: 14px; background: #14e39a; transform-origin: 0 50%; }
+    #s2-sub { position: absolute; left: 0; right: 0; top: 720px; text-align: center; font-family: "Instrument"; font-size: 64px; color: #8f98ad; }
+    #s2-sub span { display: inline-block; margin: 0 0.12em; }
+    #s2-flood { position: absolute; inset: 0; background: #f2f4f8; }
+  </style>
+  <div data-hf-id="hf-u16y" id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-kil0" id="s2-word" aria-label="REVERSE" data-layout-allow-overlap><span data-hf-id="hf-f8cp">R</span><span data-hf-id="hf-l6y4">E</span><span data-hf-id="hf-dn4l">V</span><span data-hf-id="hf-16v8">E</span><span data-hf-id="hf-i48t">R</span><span data-hf-id="hf-fmnq">S</span><span data-hf-id="hf-zzy5">E</span></div>
+    <div data-hf-id="hf-yiid" id="s2-line"></div>
+    <div data-hf-id="hf-53x3" id="s2-sub"><span data-hf-id="hf-vdp0">engineer</span><span data-hf-id="hf-iyy1">any</span><span data-hf-id="hf-tld0" style="color:#f2f4f8">reel</span></div>
+    <div data-hf-id="hf-fbld" id="s2-flood"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-word", { x: 520, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#s2-word span", { scaleX: 1.35, opacity: 0.4 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: "expo.out", stagger: 0.033 }, 0.02);
+    tl.fromTo("#s2-line", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power4.out" }, 0.32);
+    tl.fromTo("#s2-sub span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.08 }, 0.6);
+    tl.fromTo("#s2-flood", { clipPath: "inset(61% 17.2% 37.7% 17.2%)", opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.62);
+    tl.to("#s2-flood", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.36, ease: "power2.inOut" }, 1.63);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

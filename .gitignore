@@ -1,0 +1,16 @@
+motion/
+references/
+output/
+*.mp4
+*.mov
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+!assets/demo/*.mp4
+.hyperframes/
+.media/
+demo/film/renders/
+demo/film/.waveform-cache/
+demo/film/assets/sfx/*.mp3
