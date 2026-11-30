@@ -115,7 +115,7 @@ reeldna/
 │   ├── hermes/              # experimental
 │   └── openclaw/            # experimental
 ├── templates/               # style_spec.template.json
-├── examples/                # example spec + run-01: a full real run (report, render, packaged skill)
+├── examples/                # example spec; run-01 (3 references, full run); run-02 (one reference, engraving reel, EN + ES)
 ├── tests/hooks.test.sh      # 19 hook behavior tests
 ├── demo/film/               # the trailer's HyperFrames source
 ├── BRAND/                   # logo, palette, type
@@ -135,7 +135,7 @@ Details: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Status, honestly
 
-**Beta, validated once end-to-end.** [Run 01](examples/run-01/README.md) took three real reference reels through all 7 phases. Both gates fired as designed, the parity audit caught a real mismatch (0.13 vs 0.60 cuts/s), and one correction iteration brought the render to the spec on every measured metric. The style was then packaged as a reusable skill. Still to come: runs in the image and own-footage modes, runs in other agents, and gates exercised inside a live plugin session. Run reports are the most useful contribution ([template](.github/ISSUE_TEMPLATE/run_report.md)).
+**Beta, validated once end-to-end.** [Run 01](examples/run-01/README.md) took three real reference reels through all 7 phases. Both gates fired as designed, the parity audit caught a real mismatch (0.13 vs 0.60 cuts/s), and one correction iteration brought the render to the spec on every measured metric. The style was then packaged as a reusable skill. [Run 02](examples/run-02/README.md) copied the style of one specific reel into an English and Spanish engraving piece built from public-domain art, with local music. Still to come: runs in the image and own-footage modes, runs in other agents, and gates exercised inside a live plugin session. Run reports are the most useful contribution ([template](.github/ISSUE_TEMPLATE/run_report.md)).
 
 ## Responsible use
 

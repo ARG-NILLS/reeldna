@@ -1,0 +1,34 @@
+[
+ {
+  "id": "l1",
+  "text": "Me pasaste tres videos, y yo leí su ADN."
+ },
+ {
+  "id": "l2",
+  "text": "No sus palabras, ni sus caras. Solo el ritmo."
+ },
+ {
+  "id": "l3",
+  "text": "Medí su gramática: cortes, tipografía y color."
+ },
+ {
+  "id": "l4",
+  "text": "Todo en un solo contrato."
+ },
+ {
+  "id": "l5",
+  "text": "Y con ese contrato, escribí un reel nuevo.",
+  "say": "Y con ese contrato, escribí un video nuevo.",
+  "check": "Y con ese contrato, escribí un video nuevo."
+ },
+ {
+  "id": "l6",
+  "text": "Instalalo en cualquier agente."
+ },
+ {
+  "id": "l7",
+  "text": "ReelDNA. Cualquier estilo, cualquier agente.",
+  "say": "Ril de ene a. Cualquier estilo, cualquier agente.",
+  "check": "Cualquier estilo, cualquier agente."
+ }
+]

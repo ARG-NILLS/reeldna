@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSans-Regular.ttf"); }
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+
+    #root { position: absolute; inset: 0; background: #F2F4F8; overflow: hidden; }
+    .img { position: absolute; display: block; }
+    .print { mix-blend-mode: multiply; }
+    .word { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bricolage"; font-weight: 700; color: #0B0D12; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+    .word .l { display: inline-block; position: relative; }
+    .word .swap { position: absolute; left: 0; top: 0; }
+    .dot { position: absolute; border-radius: 50%; background: #10BA7E; }
+    .mono { position: absolute; font-family: "Geist Mono"; font-size: 24px; letter-spacing: 0.08em; color: #0D9163; }
+
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1080" data-height="1920">
+    <div id="s02-mask" style="position:absolute;left:110px;top:530px;width:860px;height:860px;border-radius:50%;overflow:hidden">
+    <img id="s02-i0" class="img print" src="assets/img/eye.jpg" style="left:-260px;top:0px;width:1980px;height:860px;object-fit:cover;object-position:0% 50%;opacity:0" alt="">
+    <img id="s02-i1" class="img " src="assets/img/bust_b.png" style="left:120px;top:-40px;width:620px;height:940px;object-fit:contain;object-position:50% 50%;opacity:0" alt="">
+    <img id="s02-i2" class="img print" src="assets/img/durer_skull.jpg" style="left:-400px;top:-1250px;width:1650px;object-fit:cover;object-position:50% 50%;opacity:0" alt="">
+    <img id="s02-i3" class="img print" src="assets/img/head_chalk.jpg" style="left:-40px;top:-60px;width:940px;height:1000px;object-fit:cover;object-position:50% 30%;opacity:0" alt="">
+    <img id="s02-i4" class="img print" src="assets/img/moon.jpg" style="left:0px;top:-80px;width:860px;height:1020px;object-fit:cover;object-position:50% 50%;opacity:0" alt="">
+    <img id="s02-i5" class="img print" src="assets/img/lantern_proj.jpg" style="left:-260px;top:-160px;width:1380px;height:1180px;object-fit:cover;object-position:30% 40%;opacity:0" alt="">
+    </div>
+    <div id="s02-ring" style="position:absolute;left:100px;top:520px;width:880px;height:880px;border-radius:50%;border:10px solid #0B0D12;box-sizing:border-box"></div>
+    <div id="s02-d0" class="dot" style="left:212px;top:930px;width:40px;height:40px;opacity:0"></div>
+    <div id="s02-d1" class="dot" style="left:600px;top:790px;width:30px;height:30px;opacity:0"></div>
+    <div id="s02-d2" class="dot" style="left:470px;top:1060px;width:34px;height:34px;opacity:0"></div>
+    <div id="s02-d3" class="dot" style="left:610px;top:860px;width:30px;height:30px;opacity:0"></div>
+    <div id="s02-d4" class="dot" style="left:340px;top:980px;width:30px;height:30px;opacity:0"></div>
+    <div id="s02-d5" class="dot" style="left:430px;top:830px;width:30px;height:30px;opacity:0"></div>
+    <div id="s02-seed" class="dot" style="left:527px;top:947px;width:26px;height:26px"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s02-ring", { scale: 0.05 }, { scale: 1, duration: 0.26, ease: "expo.out" }, 0);
+    tl.fromTo("#s02-mask", { scale: 0.05 }, { scale: 1, duration: 0.26, ease: "expo.out" }, 0);
+    tl.to("#s02-seed", { scale: 0, duration: 0.1 }, 0.02);
+    tl.set("#s02-i0", { opacity: 1 }, 0.08);
+    tl.fromTo("#s02-i0", { scale: 1.22 }, { scale: 1, duration: 0.32, ease: "power2.out" }, 0.08);
+    tl.fromTo("#s02-d0", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.4)" }, 0.16);
+    tl.set("#s02-i0", { opacity: 0 }, 0.24);
+    tl.set("#s02-d0", { opacity: 0 }, 0.24);
+    tl.set("#s02-i1", { opacity: 1 }, 0.24);
+    tl.fromTo("#s02-i1", { scale: 1.22 }, { scale: 1, duration: 0.32, ease: "power2.out" }, 0.24);
+    tl.fromTo("#s02-d1", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.4)" }, 0.32);
+    tl.set("#s02-i1", { opacity: 0 }, 0.4);
+    tl.set("#s02-d1", { opacity: 0 }, 0.4);
+    tl.set("#s02-i2", { opacity: 1 }, 0.4);
+    tl.fromTo("#s02-i2", { scale: 1.22 }, { scale: 1, duration: 0.32, ease: "power2.out" }, 0.4);
+    tl.fromTo("#s02-d2", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.4)" }, 0.48000000000000004);
+    tl.set("#s02-i2", { opacity: 0 }, 0.58);
+    tl.set("#s02-d2", { opacity: 0 }, 0.58);
+    tl.set("#s02-i3", { opacity: 1 }, 0.58);
+    tl.fromTo("#s02-i3", { scale: 1.22 }, { scale: 1, duration: 0.32, ease: "power2.out" }, 0.58);
+    tl.fromTo("#s02-d3", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.4)" }, 0.6599999999999999);
+    tl.set("#s02-i3", { opacity: 0 }, 0.74);
+    tl.set("#s02-d3", { opacity: 0 }, 0.74);
+    tl.set("#s02-i4", { opacity: 1 }, 0.74);
+    tl.fromTo("#s02-i4", { scale: 1.22 }, { scale: 1, duration: 0.32, ease: "power2.out" }, 0.74);
+    tl.fromTo("#s02-d4", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.4)" }, 0.82);
+    tl.set("#s02-i4", { opacity: 0 }, 0.9);
+    tl.set("#s02-d4", { opacity: 0 }, 0.9);
+    tl.set("#s02-i5", { opacity: 1 }, 0.9);
+    tl.fromTo("#s02-i5", { scale: 1.22 }, { scale: 1, duration: 0.32, ease: "power2.out" }, 0.9);
+    tl.fromTo("#s02-d5", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.14, ease: "back.out(2.4)" }, 0.98);
+    tl.set(["#s02-ring", "#s02-mask"], { scale: 2.6 }, 0.4);
+    tl.to(["#s02-ring", "#s02-mask"], { scale: 1, duration: 0.16, ease: "expo.out" }, 0.55);
+    tl.to(["#s02-ring", "#s02-mask", "#s02-d5"], { scale: 3.4, duration: 0.17, ease: "power3.in" }, 0.93);
+
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

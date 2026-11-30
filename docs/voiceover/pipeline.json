@@ -1,0 +1,274 @@
+{
+  "name": "reeldna-voiceover-local",
+  "version": "0.1.0-draft",
+  "status": "narrated run-01 done and within spec; pending listening review and reference voices",
+  "updated": "2026-11-30",
+  "goal": "Local, natural narrator for ReelDNA videos (es-419 first), commercially usable.",
+  "engine": {
+    "name": "Chatterbox Multilingual",
+    "vendor": "Resemble AI",
+    "package": "chatterbox-tts==0.1.7",
+    "license": "MIT",
+    "class": "chatterbox.mtl_tts.ChatterboxMultilingualTTS",
+    "languages_used": [
+      "es",
+      "en"
+    ],
+    "watermark": "Perth (imperceptible, built in)",
+    "rejected": [
+      {
+        "name": "Fish Speech / OpenAudio S1-mini",
+        "reason": "weights CC BY-NC-SA (non-commercial)"
+      },
+      {
+        "name": "XTTS-v2",
+        "reason": "Coqui Public Model License (non-commercial), unmaintained"
+      },
+      {
+        "name": "F5-TTS",
+        "reason": "base weights CC BY-NC"
+      },
+      {
+        "name": "Kokoro (hyperframes tts)",
+        "reason": "MIT but one Spanish voice (ef_dora), less natural"
+      }
+    ]
+  },
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 3080 Ti 12 GB",
+    "python": "3.11.9",
+    "venv": "~/.reeldna/tts/chatterbox",
+    "torch": "2.6.0 (cu124 wheels from https://download.pytorch.org/whl/cu124)",
+    "install": [
+      "python3.11 -m venv ~/.reeldna/tts/chatterbox",
+      "<venv>/python -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124",
+      "<venv>/python -m pip install chatterbox-tts==0.1.7"
+    ],
+    "verified": {
+      "torch": "2.6.0+cu124",
+      "cuda": true,
+      "model_load_s": 15.5,
+      "first_run_downloads_weights": true
+    }
+  },
+  "voice": {
+    "reference_clip": null,
+    "reference_requirements": "10-20 s, clean, single speaker, consented; sets timbre and accent",
+    "fallback": "built-in model voice (not Latin American)",
+    "accent_note": "Built-in voice is not Latin American; use a consented reference clip per language."
+  },
+  "pipeline_steps": [
+    {
+      "id": "script",
+      "desc": "Narration lines per scene, <= ~2.6 words/s for a 15 s reel"
+    },
+    {
+      "id": "tts",
+      "desc": "Generate one WAV per line with Chatterbox (language_id=es)"
+    },
+    {
+      "id": "measure",
+      "desc": "ffprobe duration + word timestamps (npx hyperframes transcribe)"
+    },
+    {
+      "id": "retime",
+      "desc": "Move scene boundaries and slams to land on spoken keywords"
+    },
+    {
+      "id": "mix",
+      "desc": "Voice on top, SFX ducked under speech, peak < 0 dBFS"
+    },
+    {
+      "id": "render",
+      "desc": "npx hyperframes render -> *.voz.mp4"
+    },
+    {
+      "id": "audit",
+      "desc": "Parity metrics unchanged within tolerance + speech/visual sync check"
+    }
+  ],
+  "runs": [
+    {
+      "id": "test-01",
+      "date": "2026-11-30",
+      "voice": "default",
+      "lang": "es",
+      "lines": 3,
+      "result": "failed: 2/3 lines runaway (8.84 s and 11.72 s for ~3 s of text)"
+    },
+    {
+      "id": "test-02",
+      "date": "2026-11-30",
+      "voice": "default",
+      "lang": "es",
+      "lines": 3,
+      "result": "passed: 3/3 lines exact by transcript, 2.74 / 2.85 / 4.13 s, 1 try each",
+      "demo": null
+    },
+    {
+      "id": "test-03",
+      "date": "2026-11-30",
+      "voice": "default",
+      "lang": [
+        "es",
+        "en"
+      ],
+      "presets": [
+        "A",
+        "B",
+        "C"
+      ],
+      "result": "passed: 6/6 takes 100% coverage after transcript gate; comparison docs/voiceover/comparativa_ES_EN.wav"
+    },
+    {
+      "id": "run01-narrated",
+      "date": "2026-11-30",
+      "voice": "default",
+      "outputs": [
+        "examples/run-01/final.es.voz.mp4",
+        "examples/run-01/final.en.voz.mp4"
+      ],
+      "es": {
+        "duration_s": 24.7,
+        "lufs": -16.6,
+        "peak_dbfs": -1.5,
+        "cut_density": 0.61,
+        "hook_density": 0.67,
+        "mix_transcript": "exact",
+        "cuts": 15
+      },
+      "en": {
+        "duration_s": 22.8,
+        "lufs": -16.1,
+        "peak_dbfs": -1.6,
+        "cut_density": 0.61,
+        "hook_density": 0.67,
+        "mix_transcript": "exact",
+        "cuts": 14
+      },
+      "open": null,
+      "flashes": "3 typographic insert cards per video"
+    }
+  ],
+  "quality_gate": {
+    "why": "Chatterbox can keep generating invented speech after the text (runaway), especially near acronyms.",
+    "duration_gate": {
+      "expected_s": "words / 2.8 + 0.6",
+      "reject_if_over": 1.5,
+      "max_tries": 6,
+      "retry": "next seed"
+    },
+    "silence_trim": {
+      "threshold_dbfs": -45,
+      "keep_tail_ms": 120
+    },
+    "temperature": 0.7,
+    "acronyms": {
+      "rule": "spoken form in 'say' or the SPOKEN map; reword loanwords the model mispronounces",
+      "es": {
+        "ADN": "a de ene",
+        "IA": "i a",
+        "reels": "reword -> videos",
+        "ReelDNA": "do not spell in Spanish (sounds like questions); keep the brand on screen"
+      },
+      "en": {
+        "DNA": "D. N. A.",
+        "AI": "A. I.",
+        "ReelDNA": "Reel D. N. A."
+      }
+    },
+    "transcript_check": {
+      "built_in": true,
+      "tool": "npx hyperframes transcribe <wav> -e whisper -m large-v3 -l <lang>",
+      "min_coverage": 0.95,
+      "cut_invented_tail": "after last matched word (+150 ms); glued Whisper tokens split proportionally",
+      "warning": "default model small.en is English-only; never use it for Spanish QA",
+      "order": "transcript first, then duration (floor 2.5 s)",
+      "cut_rule": "cut only when the whole target text was heard",
+      "fuzzy_word_match": 0.75,
+      "check_field": "text the transcript must contain when spoken form differs"
+    },
+    "merge_mode": "--merge regenerates single lines without losing the rest of report.json"
+  },
+  "tools": {
+    "generator": "docs/voiceover/gen_voice.py",
+    "retimer": "docs/voiceover/make_voiced.py"
+  },
+  "settings_presets": {
+    "A_balanced": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.7
+    },
+    "B_calm": {
+      "exaggeration": 0.35,
+      "cfg_weight": 0.3,
+      "temperature": 0.7
+    },
+    "C_expressive": {
+      "exaggeration": 0.7,
+      "cfg_weight": 0.3,
+      "temperature": 0.8
+    }
+  },
+  "chosen_presets": {
+    "es": "B_calm",
+    "en": "C_expressive",
+    "decided_by": "listening test, 2026-11-30"
+  },
+  "retiming": {
+    "tool": "docs/voiceover/make_voiced.py",
+    "lead_s": 0.25,
+    "gap_s": 0.35,
+    "tail_s": 1.6,
+    "hook_slam": "on keyword word timestamp",
+    "sfx_duck": 0.55,
+    "hud_on_accent_card": "switch labels to background color",
+    "keyword_flashes": {
+      "count_rule": "ceil((target_density*new_duration - current_cuts)/2)",
+      "length_s": 0.1,
+      "colors": [
+        "accent",
+        "paper"
+      ],
+      "layer": "HUD composition (top)",
+      "placement": "word timestamp of the keyword",
+      "es": [
+        "gramática",
+        "nuevo",
+        "agente"
+      ],
+      "en": [
+        "grammar",
+        "new",
+        "agent"
+      ],
+      "status": "rejected (looked cheap); replaced by insert_cards"
+    },
+    "insert_cards": {
+      "length_s": 0.4,
+      "font": "League Gothic 230-300 px + JetBrains Mono caption",
+      "enter": "scale 1.16->1, scaleX 1.24->1, 0.32 s expo.out",
+      "exit": "hard cut",
+      "styles": [
+        "accent/black",
+        "paper/accent",
+        "accent/black"
+      ],
+      "lint": [
+        "no letterSpacing tween (use scaleX)",
+        "data-layout-allow-overlap on the card"
+      ],
+      "es": [
+        "GRAMÁTICA.",
+        "NUEVO.",
+        "AGENTE."
+      ],
+      "en": [
+        "GRAMMAR.",
+        "NEW.",
+        "AGENT."
+      ]
+    }
+  }
+}

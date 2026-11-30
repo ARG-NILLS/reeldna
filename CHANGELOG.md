@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Run 02** ([examples/run-02](examples/run-02/README.md)): an engraving reel built from one specific reference's style, in English and Spanish, 60 fps, with 25 CC0 images from The Met, local MusicGen music (CC-BY-NC) and editable sources. Four parity-audited iterations.
+- Draw-on lesson: GSAP rounds `strokeDashoffset`, so `pathLength="1"` strokes pop at 50%; use `pathLength="1000"`.
 - Spanish (Latin American) versions of both videos: `assets/demo/reeldna-trailer.es.mp4` (source `demo/film-es/`) and `examples/run-01/final.es.mp4` (source `examples/run-01/composition.es/`). Same timing, cuts and audio as the originals.
 
 ## 0.3.0 — 2026-11-30 (beta)

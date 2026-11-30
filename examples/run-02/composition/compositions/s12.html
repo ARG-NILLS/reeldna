@@ -1,0 +1,32 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSans-Regular.ttf"); }
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+
+    #root { position: absolute; inset: 0; background: #F2F4F8; overflow: hidden; }
+    .img { position: absolute; display: block; }
+    .print { mix-blend-mode: multiply; }
+    .word { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bricolage"; font-weight: 700; color: #0B0D12; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+    .word .l { display: inline-block; position: relative; }
+    .word .swap { position: absolute; left: 0; top: 0; }
+    .dot { position: absolute; border-radius: 50%; background: #10BA7E; }
+    .mono { position: absolute; font-family: "Geist Mono"; font-size: 24px; letter-spacing: 0.08em; color: #0D9163; }
+
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <div id="s12-a" class="word" style="top:700px;font-size:200px"><span class="l" id="s12-a-l0">A</span><span class="l" id="s12-a-l1">n</span><span class="l" id="s12-a-l2">y</span></div>
+    <div id="s12-w-o" class="word" data-layout-allow-overlap style="top:910px;font-size:200px"><span class="l" id="s12-w-o0">s</span><span class="l" id="s12-w-o1">t</span><span class="l" id="s12-w-o2">y</span><span class="l" id="s12-w-o3">l</span><span class="l" id="s12-w-o4">e</span><span class="l" id="s12-w-o5" style="color:#10BA7E">.</span></div>
+    <div id="s12-w-n" class="word" data-layout-allow-overlap style="top:910px;font-size:200px"><span class="l" id="s12-w-n0">a</span><span class="l" id="s12-w-n1">g</span><span class="l" id="s12-w-n2">e</span><span class="l" id="s12-w-n3">n</span><span class="l" id="s12-w-n4">t</span><span class="l" id="s12-w-n5" style="color:#10BA7E">.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-a .l, #s12-w-o .l", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.025 }, 0);
+    tl.set("#s12-w-n .l", { scaleY: 0, opacity: 0 }, 0);
+    tl.to("#s12-w-o .l", { scaleY: 0, opacity: 0, duration: 0.13, ease: "power2.in", stagger: 0.03 }, 0.72);
+    tl.to("#s12-w-n .l", { scaleY: 1, opacity: 1, duration: 0.2, ease: "expo.out", stagger: 0.03 }, 0.81);
+    tl.to(["#s12-a", "#s12-w-n"], { scale: 0.3, opacity: 0, duration: 0.2, ease: "power3.in" }, 1.48);
+
+    window.__timelines["s12"] = tl;
+  </script>
+</template>

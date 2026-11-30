@@ -1,0 +1,54 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSans-Regular.ttf"); }
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+
+    #root { position: absolute; inset: 0; background: #F2F4F8; overflow: hidden; }
+    .img { position: absolute; display: block; }
+    .print { mix-blend-mode: multiply; }
+    .word { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bricolage"; font-weight: 700; color: #0B0D12; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+    .word .l { display: inline-block; position: relative; }
+    .word .swap { position: absolute; left: 0; top: 0; }
+    .dot { position: absolute; border-radius: 50%; background: #10BA7E; }
+    .mono { position: absolute; font-family: "Geist Mono"; font-size: 24px; letter-spacing: 0.08em; color: #0D9163; }
+
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <img id="s09-a" class="img " src="assets/img/hand_plaster_a.png" style="left:-120px;top:700px;width:1300px;height:640px;object-fit:contain;object-position:50% 50%;" alt="">
+    <div id="s09-ad" class="dot" style="left:885px;top:1045px;width:30px;height:30px;opacity:0"></div>
+    <div id="s09-ar" style="position:absolute;left:845px;top:1005px;width:110px;height:110px;border-radius:50%;border:6px solid #0B0D12;box-sizing:border-box;opacity:0"></div>
+    <img id="s09-b" class="img " src="assets/img/hand_plaster_b.png" style="left:-80px;top:640px;width:1240px;height:760px;object-fit:contain;object-position:50% 50%;opacity:0" alt="">
+    <div id="s09-bo" style="position:absolute;left:770px;top:900px;width:200px;height:130px;border-radius:50%;border:8px solid #10BA7E;box-sizing:border-box;opacity:0;transform:rotate(-16deg)"></div>
+    <img id="s09-g" class="img print" src="assets/img/gears.jpg" style="left:0px;top:0px;width:1080px;height:1920px;object-fit:cover;object-position:55% 50%;opacity:0;z-index:6" alt="">
+    <img id="s09-t" class="img print" src="assets/img/time.jpg" style="left:0px;top:0px;width:1080px;height:1920px;object-fit:cover;object-position:45% 45%;opacity:0;z-index:6" alt="">
+    <img id="s09-c" class="img " src="assets/img/hand_plaster_c.png" style="left:-60px;top:620px;width:1200px;height:800px;object-fit:contain;object-position:50% 50%;opacity:0" alt="">
+    <svg class="draw" id="s09-cm" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0"><path pathLength="1000" stroke-dasharray="1000 1000" d="M 160 1380 L 980 1380 M 160 1350 L 160 1410 M 980 1350 L 980 1410" fill="none" stroke="#0B0D12" stroke-width="6" stroke-linecap="round"/></svg>
+    <div id="s09-cd" class="dot" style="left:700px;top:880px;width:28px;height:28px;opacity:0;background:#8B6CFF"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-a", { x: -90, scale: 1.06 }, { x: 0, scale: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#s09-ad", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2.4)" }, 0.1);
+    tl.fromTo("#s09-ar", { scale: 0.3, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.2, ease: "expo.out" }, 0.16);
+    tl.set("#s09-a", { opacity: 0 }, 0.4);
+    tl.set("#s09-ad", { opacity: 0 }, 0.4);
+    tl.set("#s09-ar", { opacity: 0 }, 0.4);
+    tl.set("#s09-b", { opacity: 1 }, 0.4);
+    tl.fromTo("#s09-b", { x: 80, scale: 1.05 }, { x: 0, scale: 1, duration: 0.4, ease: "power2.out" }, 0.4);
+    tl.fromTo("#s09-bo", { scale: 0.4, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.2, ease: "expo.out" }, 0.5);
+    tl.set("#s09-g", { opacity: 1 }, 0.32);
+    tl.set("#s09-g", { opacity: 0 }, 0.42);
+    tl.set("#s09-t", { opacity: 1 }, 0.72);
+    tl.set("#s09-t", { opacity: 0 }, 0.82);
+    tl.set("#s09-b", { opacity: 0 }, 0.8);
+    tl.set("#s09-bo", { opacity: 0 }, 0.8);
+    tl.set("#s09-c", { opacity: 1 }, 0.8);
+    tl.set("#s09-cm", { opacity: 1 }, 0.8);
+    tl.fromTo("#s09-c", { y: 40, scale: 1.05 }, { y: 0, scale: 1, duration: 0.4, ease: "power2.out" }, 0.8);
+    tl.fromTo("#s09-cm path", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 0.22, ease: "expo.out" }, 0.84);
+    tl.fromTo("#s09-cd", { scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.12, ease: "back.out(2.4)" }, 0.92);
+
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSans-Regular.ttf"); }
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+
+    #root { position: absolute; inset: 0; background: #F2F4F8; overflow: hidden; }
+    .img { position: absolute; display: block; }
+    .print { mix-blend-mode: multiply; }
+    .word { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bricolage"; font-weight: 700; color: #0B0D12; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+    .word .l { display: inline-block; position: relative; }
+    .word .swap { position: absolute; left: 0; top: 0; }
+    .dot { position: absolute; border-radius: 50%; background: #10BA7E; }
+    .mono { position: absolute; font-family: "Geist Mono"; font-size: 24px; letter-spacing: 0.08em; color: #0D9163; }
+
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <img id="s04-h" class="img print" src="assets/img/hands_pen.jpg" style="left:200px;top:260px;width:1100px;height:1560px;object-fit:cover;object-position:60% 50%;clip-path:inset(6% 6% 6% 6%)" alt="">
+    <svg class="draw" id="s04-s" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"><path pathLength="1000" stroke-dasharray="1000 1000" d="M 610 640 C 420 760, 160 820, 120 1080 C 80 1400, 420 1700, 760 1640 C 1120 1580, 1260 1100, 1000 800 C 820 600, 520 560, 300 700" fill="none" stroke="#10BA7E" stroke-width="34" stroke-linecap="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s04-h", { x: 380, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: "expo.out" }, 0);
+    tl.fromTo("#s04-s path", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 0.16);
+    tl.to("#s04-h", { x: -120, opacity: 0, duration: 0.2, ease: "power2.in" }, 0.5);
+    tl.to("#s04-s", { scale: 2.6, rotation: 20, duration: 0.14, ease: "power3.in" }, 0.66);
+
+    window.__timelines["s04"] = tl;
+  </script>
+</template>

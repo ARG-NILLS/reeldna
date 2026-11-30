@@ -1,0 +1,93 @@
+{
+  "flashes": [
+    {
+      "line": "l3",
+      "word": "grammar",
+      "t": 8.48,
+      "color": "AC"
+    },
+    {
+      "line": "l5",
+      "word": "new",
+      "t": 14.62,
+      "color": "TX"
+    },
+    {
+      "line": "l6",
+      "word": "agent",
+      "t": 16.83,
+      "color": "AC"
+    }
+  ],
+  "lang": "en",
+  "total_s": 22.81,
+  "keyword": "read",
+  "keyword_offset_s": 1.42,
+  "scenes": {
+    "s1": {
+      "start": 0.0,
+      "duration": 1.63
+    },
+    "s2": {
+      "start": 1.63,
+      "duration": 1.94
+    },
+    "s3": {
+      "start": 3.57,
+      "duration": 4.14
+    },
+    "s4": {
+      "start": 7.71,
+      "duration": 3.3
+    },
+    "s5": {
+      "start": 11.01,
+      "duration": 1.71
+    },
+    "s6": {
+      "start": 12.72,
+      "duration": 2.98
+    },
+    "s7": {
+      "start": 15.7,
+      "duration": 2.4
+    },
+    "s8": {
+      "start": 18.1,
+      "duration": 4.71
+    }
+  },
+  "voice": {
+    "l1": 0.25,
+    "l2": 3.57,
+    "l3": 7.71,
+    "l4": 11.01,
+    "l5": 12.72,
+    "l6": 15.7,
+    "l7": 18.1
+  },
+  "voice_durations": {
+    "l1": 2.97,
+    "l2": 3.79,
+    "l3": 2.95,
+    "l4": 1.36,
+    "l5": 2.63,
+    "l6": 1.58,
+    "l7": 3.11
+  },
+  "rules": {
+    "gap_s": 0.35,
+    "lead_s": 0.25,
+    "tail_s": 1.6,
+    "min_scene_s": {
+      "s1": 0.9,
+      "s2": 1.3,
+      "s3": 2.0,
+      "s4": 2.0,
+      "s5": 0.8,
+      "s6": 2.7,
+      "s7": 2.4,
+      "s8": 2.8
+    }
+  }
+}

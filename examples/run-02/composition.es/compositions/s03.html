@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSans-Regular.ttf"); }
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+
+    #root { position: absolute; inset: 0; background: #F2F4F8; overflow: hidden; }
+    .img { position: absolute; display: block; }
+    .print { mix-blend-mode: multiply; }
+    .word { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bricolage"; font-weight: 700; color: #0B0D12; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+    .word .l { display: inline-block; position: relative; }
+    .word .swap { position: absolute; left: 0; top: 0; }
+    .dot { position: absolute; border-radius: 50%; background: #10BA7E; }
+    .mono { position: absolute; font-family: "Geist Mono"; font-size: 24px; letter-spacing: 0.08em; color: #0D9163; }
+
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <img id="s03-g" class="img print" src="assets/img/geometria.jpg" style="left:650px;top:220px;width:300px;object-fit:cover;object-position:50% 50%;opacity:0" alt="">
+    <img id="s03-h" class="img print" src="assets/img/durer_horse.jpg" style="left:110px;top:1160px;width:340px;height:470px;object-fit:cover;object-position:50% 45%;opacity:0" alt="">
+    <img id="s03-k" class="img " src="assets/img/bust_a.png" style="left:90px;top:160px;width:330px;height:440px;object-fit:contain;object-position:50% 50%;opacity:0" alt="">
+    <img id="s03-e" class="img print" src="assets/img/eye.jpg" style="left:560px;top:1250px;width:440px;height:220px;object-fit:cover;object-position:0% 50%;opacity:0" alt="">
+    <img id="s03-c" class="img print" src="assets/img/clockwork.jpg" style="left:60px;top:590px;width:300px;height:220px;object-fit:cover;object-position:50% 50%;opacity:0" alt="">
+    <img id="s03-r" class="img print" src="assets/img/runner.jpg" style="left:760px;top:520px;width:260px;height:320px;object-fit:cover;object-position:50% 40%;opacity:0" alt="">
+    <div id="s03-w-o" class="word" data-layout-allow-overlap style="top:830px;font-size:165px"><span class="l" id="s03-w-o0" style="color:#10BA7E">¿</span><span class="l" id="s03-w-o1">c</span><span class="l" id="s03-w-o2">o</span><span class="l" id="s03-w-o3">p</span><span class="l" id="s03-w-o4">i</span><span class="l" id="s03-w-o5">a</span><span class="l" id="s03-w-o6">r</span><span class="l" id="s03-w-o7" style="color:#10BA7E">?</span></div>
+    <div id="s03-w-n" class="word" data-layout-allow-overlap style="top:830px;font-size:165px"><span class="l" id="s03-w-n0">d</span><span class="l" id="s03-w-n1">e</span><span class="l" id="s03-w-n2">s</span><span class="l" id="s03-w-n3">c</span><span class="l" id="s03-w-n4">i</span><span class="l" id="s03-w-n5">f</span><span class="l" id="s03-w-n6">r</span><span class="l" id="s03-w-n7">a</span><span class="l" id="s03-w-n8">r</span><span class="l" id="s03-w-n9" style="color:#10BA7E">.</span></div>
+    <div id="s03-u" style="position:absolute;left:111px;top:1008px;width:858px;height:16px;border-radius:8px;background:#10BA7E;transform-origin:0 50%"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s03-w-o .l", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out", stagger: 0.03 }, 0);
+    tl.fromTo("#s03-g", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.8)" }, 0.1);
+    tl.fromTo("#s03-h", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.8)" }, 0.19);
+    tl.fromTo("#s03-k", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.8)" }, 0.28);
+    tl.fromTo("#s03-e", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.8)" }, 0.37);
+    tl.fromTo("#s03-c", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.8)" }, 0.46);
+    tl.fromTo("#s03-r", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(1.8)" }, 0.55);
+    tl.to("#s03-g", { scale: 1.35, x: -60, y: 40, duration: 0.5, ease: "power2.inOut" }, 0.5);
+    tl.set("#s03-w-n .l", { scaleY: 0, opacity: 0 }, 0);
+    tl.to("#s03-w-o .l", { scaleY: 0, opacity: 0, duration: 0.13, ease: "power2.in", stagger: 0.03 }, 0.62);
+    tl.to("#s03-w-n .l", { scaleY: 1, opacity: 1, duration: 0.2, ease: "expo.out", stagger: 0.03 }, 0.71);
+    tl.fromTo("#s03-u", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "expo.out" }, 0.9);
+    tl.to(["#s03-g", "#s03-h", "#s03-k", "#s03-e", "#s03-c", "#s03-r"], { scale: 0, opacity: 0, duration: 0.14, ease: "power3.in", stagger: 0.025 }, 1.0);
+
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

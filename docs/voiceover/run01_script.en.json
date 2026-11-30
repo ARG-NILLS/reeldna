@@ -1,0 +1,32 @@
+[
+ {
+  "id": "l1",
+  "text": "You sent me three reels, and I read their DNA."
+ },
+ {
+  "id": "l2",
+  "text": "Not their words, not their faces. Just the rhythm."
+ },
+ {
+  "id": "l3",
+  "text": "I measured the grammar: cuts, type and color."
+ },
+ {
+  "id": "l4",
+  "text": "All in one contract."
+ },
+ {
+  "id": "l5",
+  "text": "Then, with that contract, I wrote a new reel."
+ },
+ {
+  "id": "l6",
+  "text": "Install it in any agent."
+ },
+ {
+  "id": "l7",
+  "text": "ReelDNA. Any style, any agent.",
+  "say": "Reel D. N. A. Any style, any agent.",
+  "check": "Any style, any agent."
+ }
+]

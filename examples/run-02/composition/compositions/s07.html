@@ -1,0 +1,33 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSans-Regular.ttf"); }
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+
+    #root { position: absolute; inset: 0; background: #F2F4F8; overflow: hidden; }
+    .img { position: absolute; display: block; }
+    .print { mix-blend-mode: multiply; }
+    .word { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bricolage"; font-weight: 700; color: #0B0D12; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+    .word .l { display: inline-block; position: relative; }
+    .word .swap { position: absolute; left: 0; top: 0; }
+    .dot { position: absolute; border-radius: 50%; background: #10BA7E; }
+    .mono { position: absolute; font-family: "Geist Mono"; font-size: 24px; letter-spacing: 0.08em; color: #0D9163; }
+
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"><line x1="0" y1="560" x2="1080" y2="560" stroke="#0B0D12" stroke-opacity="0.16" stroke-width="2"/><line x1="0" y1="710" x2="1080" y2="710" stroke="#0B0D12" stroke-opacity="0.16" stroke-width="2"/><line x1="0" y1="860" x2="1080" y2="860" stroke="#0B0D12" stroke-opacity="0.16" stroke-width="2"/><line x1="0" y1="1010" x2="1080" y2="1010" stroke="#0B0D12" stroke-opacity="0.16" stroke-width="2"/><line x1="0" y1="1160" x2="1080" y2="1160" stroke="#0B0D12" stroke-opacity="0.16" stroke-width="2"/><line x1="0" y1="1310" x2="1080" y2="1310" stroke="#0B0D12" stroke-opacity="0.16" stroke-width="2"/><line x1="0" y1="1460" x2="1080" y2="1460" stroke="#0B0D12" stroke-opacity="0.16" stroke-width="2"/></svg>
+    <div id="s07-w-o" class="word" data-layout-allow-overlap style="top:760px;font-size:250px"><span class="l" id="s07-w-o0">s</span><span class="l" id="s07-w-o1">t</span><span class="l" id="s07-w-o2">y</span><span class="l" id="s07-w-o3">l</span><span class="l" id="s07-w-o4">e</span></div>
+    <div id="s07-w-n" class="word" data-layout-allow-overlap style="top:760px;font-size:250px"><span class="l" id="s07-w-n0">s</span><span class="l" id="s07-w-n1">k</span><span class="l" id="s07-w-n2">ı<span id="s07-d" class="dot" style="left:50%;top:0.02em;width:0.16em;height:0.16em;margin-left:-0.08em;opacity:0"></span></span><span class="l" id="s07-w-n3">l</span><span class="l" id="s07-w-n4">l</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s07-w-o .l", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "expo.out", stagger: 0.03 }, 0);
+    tl.set("#s07-w-n .l", { scaleY: 0, opacity: 0 }, 0);
+    tl.to("#s07-w-o .l", { scaleY: 0, opacity: 0, duration: 0.13, ease: "power2.in", stagger: 0.03 }, 0.42);
+    tl.to("#s07-w-n .l", { scaleY: 1, opacity: 1, duration: 0.2, ease: "expo.out", stagger: 0.03 }, 0.51);
+    tl.fromTo("#s07-d", { scale: 0, opacity: 1, y: -60 }, { scale: 1, opacity: 1, y: 0, duration: 0.22, ease: "back.out(2.6)" }, 0.68);
+    tl.to("#s07-w-n", { y: -40, opacity: 0, duration: 0.12, ease: "power2.in" }, 0.88);
+
+    window.__timelines["s07"] = tl;
+  </script>
+</template>
