@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Regular.ttf"); }
+    @font-face { font-family: "Bricolage"; src: url("assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: #131722; overflow: hidden; }
+    #s4-file { position: absolute; left: 160px; top: 330px; font-family: "Geist Mono"; font-size: 36px; color: #8f98ad; }
+    #s4-title { position: absolute; left: 160px; top: 400px; width: 620px; font-family: "Bricolage"; font-weight: 700; font-size: 100px; line-height: 1.02; letter-spacing: -0.03em; color: #f2f4f8; }
+    #s4-title span { display: inline-block; }
+    #s4-card { position: absolute; left: 820px; top: 220px; width: 940px; height: 520px; border-radius: 20px; background: #0b0d12; border: 2px solid #232a38; padding: 56px 64px; font-family: "Geist Mono"; font-size: 40px; line-height: 68px; color: #8f98ad; white-space: normal; }
+    .s4-l { display: block; white-space: pre; }
+    .k { color: #f2f4f8; }
+    .v { color: #8b6cff; }
+    .acc { color: #14e39a; }
+    .sw { display: inline-block; width: 30px; height: 30px; border-radius: 6px; background: #14e39a; vertical-align: -3px; margin-left: 14px; }
+  </style>
+  <div data-hf-id="hf-2tvg" id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-u509" id="s4-file">analysis/style_spec.json</div>
+    <div data-hf-id="hf-e5jh" id="s4-title"><span data-hf-id="hf-sxk0">El</span> <span data-hf-id="hf-r8fe">estilo,</span> <span data-hf-id="hf-z3yh">como</span> <span data-hf-id="hf-zhz4">un</span> <span data-hf-id="hf-5mxv">contrato.</span></div>
+    <div data-hf-id="hf-dm8r" id="s4-card">
+      <span data-hf-id="hf-nqgt" class="s4-l" style="--n:1">{</span>
+      <span data-hf-id="hf-wbtp" class="s4-l" style="--n:24">  <span data-hf-id="hf-wnso" class="k">"aspect_ratio"</span>: <span data-hf-id="hf-ruvf" class="v">"16:9"</span>,</span>
+      <span data-hf-id="hf-4z2w" class="s4-l" style="--n:12">  <span data-hf-id="hf-8h7p" class="k">"fps"</span>: <span data-hf-id="hf-stde" class="v">30</span>,</span>
+      <span data-hf-id="hf-y3va" class="s4-l" style="--n:29">  <span data-hf-id="hf-hgh7" class="k">"cut_density_per_sec"</span>: <span data-hf-id="hf-ydc0" class="v">0.7</span>,</span>
+      <span data-hf-id="hf-5alz" class="s4-l" style="--n:22">  <span data-hf-id="hf-5vsy" class="k">"accent"</span>: <span data-hf-id="hf-0he6" class="acc">"#14E39A"</span><span data-hf-id="hf-ig3n" class="sw"></span></span>
+      <span data-hf-id="hf-q4az" class="s4-l" style="--n:1">}</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-file", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s4-title span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.07 }, 0.2);
+    tl.fromTo("#s4-card", { scale: 0.35, opacity: 0.6 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 0);
+    gsap.utils.toArray(".s4-l").forEach((el, i) => {
+      const n = parseInt(getComputedStyle(el).getPropertyValue("--n")) || 10;
+      tl.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.04 + n * 0.012, ease: `steps(${n})` }, 0.3 + i * 0.24);
+    });
+    tl.fromTo(".sw", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.62);
+    tl.fromTo(["#s4-file", "#s4-title"], { opacity: 1 }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in", immediateRender: false }, 2.3);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

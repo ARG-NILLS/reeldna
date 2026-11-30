@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="final.mp4"><img src="render-sheet.png" alt="Frames from the run-01 render: typed hook, slammed statement, serif counterpoint, inverted paper frame, accent flash, lockup" width="100%"></a>
-  <br><sub><a href="final.mp4">final.mp4</a> · 1080×1920 · 30 fps · 15 s · original copy, made by following ReelDNA's 7 phases</sub>
+  <br><sub><a href="final.mp4">final.mp4</a> · <a href="final.es.mp4">final.es.mp4</a> (español) · 1080×1920 · 30 fps · 15 s · original copy, made by following ReelDNA's 7 phases</sub>
 </p>
 
 **Result:** all 7 phases completed, both enforced gates fired as designed, and the render matched the style contract on every measured metric after **one** correction iteration.
@@ -83,6 +83,10 @@ The scripts in `hooks/claude-code/` were invoked at each gate with the JSON a Cl
 - Reused in a fresh workspace with new copy: generated and passed `hyperframes check` with no other changes.
 
 Install it in any agent: `npx skills add ARG-NILLS/reeldna --skill terminal-confession-kinetic --full-depth`.
+
+## Spanish version
+
+[`final.es.mp4`](final.es.mp4) is the same reel with every line in Latin American Spanish (source: [`composition.es/`](composition.es)). Same timing, cuts and sound: it measures the same 0.60 cuts/s, 0.67/s in the hook and −1.6 dBFS peak. All accented glyphs (Í, Á, Ó) render in the three fonts.
 
 ## Honest limits
 

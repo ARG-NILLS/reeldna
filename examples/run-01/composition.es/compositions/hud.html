@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .hl { position: absolute; font-family: "JetBrains Mono"; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8780; }
+    #hud-dot { display: inline-block; width: 12px; height: 12px; border-radius: 6px; background: #E8643A; margin-left: 10px; vertical-align: 1px; }
+    #hud-line { position: absolute; left: 72px; right: 72px; top: 118px; height: 2px; background: #8A8780; opacity: 0.35; }
+    #hud-fill { position: absolute; left: 72px; width: 936px; top: 118px; height: 2px; background: #E8643A; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div id="hud-l" class="hl" style="left:72px;top:76px">reeldna · run 01</div>
+    <div id="hud-r" class="hl" style="right:72px;top:76px">en vivo<span id="hud-dot"></span></div>
+    <div id="hud-line"></div>
+    <div id="hud-fill"></div>
+    <div id="hud-tc" class="hl" style="left:72px;bottom:74px">00:00:00</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hud-fill", { scaleX: 0 }, { scaleX: 1, duration: 15, ease: "none" }, 0);
+    const clock = { f: 0 };
+    tl.to(clock, { f: 450, duration: 15, ease: "none", onUpdate: () => {
+      const f = Math.round(clock.f), s = Math.floor(f / 30), ff = f % 30;
+      document.querySelector("#hud-tc").textContent = "00:" + String(s).padStart(2, "0") + ":" + String(ff).padStart(2, "0");
+    } }, 0);
+    for (let i = 0; i < 14; i++) { tl.set("#hud-dot", { opacity: 0.25 }, i + 0.5); tl.set("#hud-dot", { opacity: 1 }, i + 1); }
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

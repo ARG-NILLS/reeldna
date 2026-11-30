@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="assets/demo/reeldna-trailer.mp4"><img src="assets/demo/reeldna-trailer.gif" alt="Trailer de ReelDNA (22 s)" width="100%"></a>
-  <br><sub>Trailer hecho con el método de ReelDNA: un estilo descompuesto en <a href="demo/film/analysis/style_spec.json"><code>style_spec.json</code></a> y renderizado con HyperFrames. Es una demo de una sola referencia en 16:9, no una corrida completa de 3 referencias. <a href="assets/demo/reeldna-trailer.mp4">MP4 con sonido</a> · <a href="demo/film">código</a></sub>
+  <br><sub>Trailer hecho con el método de ReelDNA: un estilo descompuesto en <a href="demo/film/analysis/style_spec.json"><code>style_spec.json</code></a> y renderizado con HyperFrames. Es una demo de una sola referencia en 16:9, no una corrida completa de 3 referencias. <a href="assets/demo/reeldna-trailer.es.mp4">MP4 en español</a> · <a href="assets/demo/reeldna-trailer.mp4">MP4 en inglés</a> · <a href="demo/film-es">código (ES)</a></sub>
 </p>
 
 <p align="center">

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Spanish (Latin American) versions of both videos: `assets/demo/reeldna-trailer.es.mp4` (source `demo/film-es/`) and `examples/run-01/final.es.mp4` (source `examples/run-01/composition.es/`). Same timing, cuts and audio as the originals.
+
 ## 0.3.0 — 2026-11-30 (beta)
 
 - **First end-to-end run on three real references** ([examples/run-01](examples/run-01/README.md)): measured decomposition, both gates exercised, parity audit caught a cut-density mismatch and one iteration fixed it, style packaged as the `terminal-confession-kinetic` skill and reused in a fresh workspace.

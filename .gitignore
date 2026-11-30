@@ -16,3 +16,7 @@ demo/film/.waveform-cache/
 demo/film/assets/sfx/*.mp3
 !examples/*/final.mp4
 examples/*/composition/assets/sfx/*.mp3
+!assets/demo/*.mp4
+demo/film-es/assets/sfx/*.mp3
+demo/film-es/renders/
+demo/film-es/.waveform-cache/

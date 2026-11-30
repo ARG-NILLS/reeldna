@@ -1,0 +1,22 @@
+{
+  "_source": "Prompt Motion showreel (Samuel Spitz), 1 reference, sampled at 10 timestamps. Structure only, no content reused.",
+  "style_name": "designer-showreel-kinetic",
+  "aspect_ratio": "16:9",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "duration_sec": 15,
+  "hook_pattern": {
+    "duration_sec": 1.5,
+    "visual_trigger": "single accent dot on black, then one slammed kinetic word with an accent underline",
+    "cut_density_per_sec": 0.7
+  },
+  "typography": {
+    "hierarchy": ["giant display word", "outline display word on light ground", "small subtitle"],
+    "animation_style": "slam / whip arrivals, outline-to-fill, per-letter",
+    "safe_zones": "type centred inside 80% title-safe"
+  },
+  "color_palette": { "background": "#0B0D12", "primary_text": "#F2F4F8", "accent": "#14E39A" },
+  "visual_layers": ["flat colour worlds", "geometric shape grid", "3D tilted plane", "kinetic type", "line wipe"],
+  "audio_design": { "pacing": "fast", "sfx_cues": ["whoosh on world change", "pop on stamps", "impact on the mark"], "music_mood": "none available; SFX only" },
+  "viral_mechanics": "a new world every ~1.5-2.5 s, each entered through an object on screen; one accent per frame"
+}

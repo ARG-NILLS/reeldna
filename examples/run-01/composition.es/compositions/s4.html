@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #080808; overflow: hidden; }
+    .stmt { position: absolute; left: 72px; right: 72px; text-align: center; font-family: "League Gothic"; text-transform: uppercase; line-height: 0.86; letter-spacing: 0.005em; color: #F4F1E8; }
+    .stmt .ac { color: #E8643A; }
+    .serif { position: absolute; left: 72px; right: 72px; text-align: center; font-family: "Playfair Display"; font-style: italic; color: #F4F1E8; }
+    .mono { position: absolute; left: 72px; right: 72px; text-align: center; font-family: "JetBrains Mono"; color: #F4F1E8; font-size: 34px; }
+    .typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; }
+    .cur { display: inline-block; width: 0.6em; height: 1.05em; background: #E8643A; vertical-align: -0.15em; margin-left: 0.08em; }
+    .chap { position: absolute; right: 72px; bottom: 74px; font-family: "JetBrains Mono"; font-size: 20px; letter-spacing: 0.14em; color: #8A8780; text-transform: uppercase; }
+    .g { mix-blend-mode: screen; opacity: 0; }
+
+    #s4-s { z-index: 2; } #s4-chap { z-index: 2; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-t" class="mono" style="top:600px"><span class="typed">cortes = 0.60/s</span><span class="cur"></span></div>
+    <div id="s4-p" style="position:absolute;inset:0;background:#F4F1E8;opacity:0"></div>
+    <div id="s4-s" class="stmt" style="top:780px;font-size:230px" >la<br><span class="ac">gramática.</span></div>
+    <div id="s4-chap" class="chap">04/08 medición</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-t .typed", { width: "0ch" }, { width: "15ch", duration: 0.85, ease: "steps(15)" }, 0.05);
+    tl.set("#s4-p", { opacity: 1 }, 1.0); tl.set("#s4-t", { opacity: 0 }, 1.0); tl.set("#s4-s", { color: "#080808" }, 1.0); tl.set("#s4-chap", { color: "#080808" }, 1.0);
+    tl.fromTo("#s4-s", { scale: 1.12, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "expo.out" }, 1.0);
+
+    window.__timelines["s4"] = tl;
+  </script>
+</template>
