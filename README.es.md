@@ -44,9 +44,9 @@ cd reeldna
 bash install.sh
 ```
 
-Después, en Claude Code: `/reverse-video` o *"replicá el estilo de estos 3 reels: <links>"*.
+Después, en Claude Code: `/reeldna` o *"replicá el estilo de estos 3 reels: <links>"*.
 
-`install.sh` copia la skill a `~/.claude/skills/reeldna/` y los hooks a `~/.claude/hooks/reverse-video/`, e imprime el bloque para fusionar en tu `settings.json`. No edita tu configuración por vos.
+`install.sh` copia la skill a `~/.claude/skills/reeldna/` y los hooks a `~/.claude/hooks/reeldna/`, e imprime el bloque para fusionar en tu `settings.json`. No edita tu configuración por vos.
 
 Requisitos y pasos completos: [docs/INSTALL.md](docs/INSTALL.md).
 

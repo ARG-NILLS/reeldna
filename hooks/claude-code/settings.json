@@ -4,20 +4,20 @@
       {
         "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": "bash \"$HOME/.claude/hooks/reverse-video/rea_compose_gate.sh\"" }
+          { "type": "command", "command": "bash \"$HOME/.claude/hooks/reeldna/rea_compose_gate.sh\"" }
         ]
       },
       {
         "matcher": "mcp__higgsfield.*",
         "hooks": [
-          { "type": "command", "command": "bash \"$HOME/.claude/hooks/reverse-video/rea_cache_hint.sh\"" }
+          { "type": "command", "command": "bash \"$HOME/.claude/hooks/reeldna/rea_cache_hint.sh\"" }
         ]
       }
     ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "bash \"$HOME/.claude/hooks/reverse-video/rea_stop_gate.sh\"" }
+          { "type": "command", "command": "bash \"$HOME/.claude/hooks/reeldna/rea_stop_gate.sh\"" }
         ]
       }
     ]

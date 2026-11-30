@@ -6,7 +6,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-14E39A?style=flat-square&labelColor=0B0D12"></a>
   <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill%20%2B%20hooks-8B6CFF?style=flat-square&labelColor=0B0D12">
   <img alt="Engine: HyperFrames" src="https://img.shields.io/badge/engine-HyperFrames-14E39A?style=flat-square&labelColor=0B0D12">
-  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-F2A623?style=flat-square&labelColor=0B0D12">
+  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-F5A524?style=flat-square&labelColor=0B0D12">
 </p>
 
 <p align="center">
@@ -74,10 +74,10 @@ bash install.sh
 Then, inside Claude Code:
 
 ```text
-/reverse-video   (or just: "replicate the style of these 3 reels: <links>")
+/reeldna   (or just: "replicate the style of these 3 reels: <links>")
 ```
 
-`install.sh` copies the skill to `~/.claude/skills/reeldna/` and the hooks to `~/.claude/hooks/reverse-video/`, then prints the snippet to merge into your `settings.json`. It never edits your settings for you.
+`install.sh` copies the skill to `~/.claude/skills/reeldna/` and the hooks to `~/.claude/hooks/reeldna/`, then prints the snippet to merge into your `settings.json`. It never edits your settings for you.
 
 **Requirements:** `ffmpeg` + `ffprobe`, `node`/`npx`, `gallery-dl` (and `yt-dlp` for direct video downloads), plus the HyperFrames skills (`npx skills add heygen-com/hyperframes`). Optional: Higgsfield MCP (images), Fish Audio API (voice), Pixabay API (music).
 

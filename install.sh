@@ -4,13 +4,13 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 CLAUDE="${CLAUDE_HOME:-$HOME/.claude}"
 
-mkdir -p "$CLAUDE/skills/reeldna" "$CLAUDE/hooks/reverse-video"
+mkdir -p "$CLAUDE/skills/reeldna" "$CLAUDE/hooks/reeldna"
 cp "$HERE/skills/reeldna/SKILL.md" "$CLAUDE/skills/reeldna/SKILL.md"
-cp "$HERE"/hooks/claude-code/rea_*.sh "$CLAUDE/hooks/reverse-video/"
-chmod +x "$CLAUDE"/hooks/reverse-video/rea_*.sh
+cp "$HERE"/hooks/claude-code/rea_*.sh "$CLAUDE/hooks/reeldna/"
+chmod +x "$CLAUDE"/hooks/reeldna/rea_*.sh
 
 echo "Installed skill  -> $CLAUDE/skills/reeldna/SKILL.md"
-echo "Installed hooks  -> $CLAUDE/hooks/reverse-video/"
+echo "Installed hooks  -> $CLAUDE/hooks/reeldna/"
 echo
 for t in ffmpeg ffprobe node npx gallery-dl yt-dlp; do
   command -v "$t" >/dev/null 2>&1 && echo "  ok       $t" || echo "  MISSING  $t"

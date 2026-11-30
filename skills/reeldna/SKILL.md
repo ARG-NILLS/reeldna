@@ -1,6 +1,6 @@
 ---
 name: reeldna
-description: Aplica ingeniería inversa a 3 videos de referencia (Reels / motion graphics) para extraer su estilo (contact sheet + style_spec.json) y producir videos nuevos con HyperFrames, voz e imágenes por MCP/API, con auditoría de paridad y empaquetado como skill reutilizable. Usar cuando el usuario pida replicar el estilo de un reel, hacer ingeniería inversa de un video, crear un video con hyperframes o invoque /reverse-video.
+description: Aplica ingeniería inversa a 3 videos de referencia (Reels / motion graphics) para extraer su estilo (contact sheet + style_spec.json) y producir videos nuevos con HyperFrames, voz e imágenes por MCP/API, con auditoría de paridad y empaquetado como skill reutilizable. Usar cuando el usuario pida replicar el estilo de un reel, hacer ingeniería inversa de un video, crear un video con hyperframes o invoque /reeldna.
 ---
 
 # ReelDNA — Reverse Video Motion Studio (REA + RAE)
@@ -69,7 +69,7 @@ Cada capacidad externa tiene una herramienta primaria, su protocolo de conexión
 
 Los hooks viven en `hooks/claude-code/` del kit, NO en el frontmatter de esta skill. Instalación en Claude Code:
 
-1. Copiar `rea_*.sh` a `~/.claude/hooks/reverse-video/`.
+1. Copiar `rea_*.sh` a `~/.claude/hooks/reeldna/`.
 2. Fusionar `hooks/claude-code/settings.json` dentro de `~/.claude/settings.json` (o `.claude/settings.json` del proyecto), sin pisar hooks existentes.
 
 | Hook | Evento / matcher | Efecto |

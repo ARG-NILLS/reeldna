@@ -121,8 +121,8 @@ npx skills add heygen-com/hyperframes
 
 1. Copiar los scripts (usan solo bash/grep; ffprobe opcional):
    ```bash
-   mkdir -p ~/.claude/hooks/reverse-video
-   cp hooks/claude-code/rea_*.sh ~/.claude/hooks/reverse-video/
+   mkdir -p ~/.claude/hooks/reeldna
+   cp hooks/claude-code/rea_*.sh ~/.claude/hooks/reeldna/
    ```
 2. Fusionar el contenido de `hooks/claude-code/settings.json` dentro de `~/.claude/settings.json` (o `.claude/settings.json` del proyecto) **sin pisar hooks existentes**. Formato correcto: cada matcher contiene un arreglo `hooks` con objetos `{ "type": "command", "command": ... }`.
 3. Los hooks bloquean con `exit 2` (única forma de bloquear en Claude Code). Verificá con `/hooks` dentro de Claude Code.
