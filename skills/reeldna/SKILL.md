@@ -107,11 +107,12 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
   3. Measure each reference with `ffprobe` (resolution, fps, duration) and detect cuts with ffmpeg scene detection (e.g. `select='gt(scene,0.3)'`) to compute cut density.
   4. Extract frames: dense in the first 3 seconds (the hook), then 1 fps plus every scene change.
   5. Build `analysis/contact_sheet.png` (chronological grid with timestamps).
-  6. Inspect the sheet and write `analysis/style_spec.json`. Fill measured fields (`aspect_ratio`, `resolution`, `fps`, `cut_density_per_sec`, `duration_sec`) from the measurements, not by eye. Start from `templates/style_spec.template.json`; minimum schema:
+  6. Inspect the sheet and write `analysis/style_spec.json`. Fill measured fields (`aspect_ratio`, `resolution`, `fps`, `cut_density_per_sec`, `duration_sec`) from the measurements, not by eye, and record the Phase 1 choice in `production_mode`. Minimum schema:
 
 ```json
 {
   "style_name": "style-name",
+  "production_mode": "100% HTML motion graphics",
   "aspect_ratio": "9:16",
   "resolution": "1080x1920",
   "fps": 30,
@@ -140,7 +141,7 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 }
 ```
 
-- **Gate 2:** `analysis/contact_sheet.png` and a complete `analysis/style_spec.json` exist. Offer the user a look at both before producing.
+- **Gate 2:** `analysis/contact_sheet.png` exists and `analysis/style_spec.json` is **complete**: every key of the schema above is present, measured fields come from ffprobe/scene detection, and no value is left as a placeholder. (The compose hook checks that `style_name`, `aspect_ratio`, `resolution`, `fps`, `hook_pattern`, `typography` and `color_palette` exist.) Offer the user a look at both before producing.
 
 ### Phase 3 — Environment setup
 1. Install HyperFrames if missing: `npx skills add heygen-com/hyperframes`.
@@ -160,7 +161,7 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 - **Gate 4:** every referenced asset exists on disk; narration (if any) has a measured duration.
 
 ### Phase 5 — Composition in HyperFrames
-1. Create `composition/` with `npx hyperframes init composition` (or the `/hyperframes` skill) and translate `style_spec.json` + timed script + `assets/` paths into it. HyperFrames needs assets inside its project: copy or link what you use into `composition/assets/`.
+1. From `motion/`, create the project non-interactively at the spec's resolution, e.g. `npx hyperframes init composition --non-interactive --example blank --resolution portrait` (`portrait` = 1080x1920, `landscape` = 1920x1080, `square` = 1080x1080; see `npx hyperframes init --help`). Then translate `style_spec.json` + timed script + `assets/` paths into it. HyperFrames needs assets inside its project: copy or link what you use into `composition/assets/`.
 2. Map every beat explicitly (e.g. `0.0–3.0 s` hook, development, close) using the spec's `aspect_ratio`, `resolution`, `fps`, typography, safe zones, transitions and SFX cues.
 3. Run `npx hyperframes check` (fix every error), and offer `npx hyperframes preview` if the user wants to adjust layers or text by hand.
 - **Gate 5:** `npx hyperframes check` passes with no errors and no broken asset paths.
@@ -177,7 +178,7 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 
 ### Phase 7 — Package as a reusable skill
 - **Goal:** go from one hand-made video to dozens with the same style by invoking a skill with a new script.
-1. Create a project-scoped skill at `.claude/skills/<style-name>/SKILL.md` (e.g. `motion-graphic-reel`) with:
+1. Create a project-scoped skill at `<project root>/.claude/skills/<style-name>/SKILL.md` (the project root, not inside `motion/`) (e.g. `motion-graphic-reel`) with:
    - frontmatter `name` and a `description` that says when to use it;
    - the validated `style_spec.json` (copied next to the SKILL.md);
    - the composition used as a template (copied next to it), and which parts change per video (script, voice, images);

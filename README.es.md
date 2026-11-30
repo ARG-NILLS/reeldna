@@ -18,7 +18,7 @@
 > **Vos das:** 3 videos de referencia + un guion.
 > **Recibís:** una contact sheet, `style_spec.json` (el contrato de estilo), un `final.mp4` renderizado y una skill reutilizable que hace el próximo video solo con un guion nuevo.
 
-Es un **plugin de Claude Code**: una Agent Skill (`SKILL.md`) más tres hooks de guardia. Sin servidor MCP, sin binarios, sin telemetría, sin cuentas.
+Es un **plugin de Claude Code**: una Agent Skill (`SKILL.md`) más tres hooks de guardia. Sin servidor MCP, sin binarios, sin cuentas, y ReelDNA no recolecta nada (HyperFrames tiene su propia telemetría desactivable: `npx hyperframes telemetry`).
 
 ## Instalación
 
@@ -28,7 +28,7 @@ claude plugin install reeldna@reeldna
 npx skills add heygen-com/hyperframes   # el motor de render que usa ReelDNA
 ```
 
-Abrí una sesión nueva de Claude Code y pedí `/reeldna` o *"replicá el estilo de estos 3 reels: <links>"*. El agente te pide el guion y un modo de producción: **híbrido con imágenes**, **100% motion graphics HTML** (sin créditos) o **edición de video propio**.
+Abrí una sesión nueva de Claude Code y pedí *"replicá el estilo de estos 3 reels: <links>"* (o invocala con `/reeldna:reeldna` si instalaste el plugin, `/reeldna` con la instalación manual). El agente te pide el guion y un modo de producción: **híbrido con imágenes**, **100% motion graphics HTML** (sin créditos) o **edición de video propio**.
 
 Requiere `ffmpeg`/`ffprobe`, `node`/`npx` y Python 3 (`pip install gallery-dl yt-dlp`). Instalación manual, Windows y otros agentes: [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -56,7 +56,7 @@ Los hooks solo actúan dentro de un workspace de ReelDNA (un proyecto con `motio
 
 ## Estado
 
-**Beta.** Los hooks tienen tests en CI y el plugin se instala limpio. El pipeline completo de 7 fases todavía **no se validó de punta a punta con 3 referencias reales**. Los hooks de Hermes y OpenClaw son experimentales. La skill está escrita en inglés y el agente te responde en tu idioma.
+**Beta.** Los hooks tienen tests (`tests/hooks.test.sh`) y el plugin se instala limpio. El pipeline completo de 7 fases todavía **no se validó de punta a punta con 3 referencias reales**. Los hooks de Hermes y OpenClaw son experimentales. La skill está escrita en inglés y el agente te responde en tu idioma.
 
 ## Uso responsable
 

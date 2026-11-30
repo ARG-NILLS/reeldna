@@ -11,9 +11,10 @@ Driven by an Elephant-Goldfish review (4 fresh-context reviewers).
 - `install.sh` prints the snippet with the real install path (honors `CLAUDE_HOME`).
 - Hermes guard is advisory (it blocked every tool, including writing the spec). OpenClaw manifest lists only the event it handles.
 - **SKILL.md in English**, with a responsible-use section, measured spec fields (`resolution`, cut density via scene detection), `npx hyperframes` commands verified against v0.8, a concrete Phase 7 packaging recipe, and Phase 1 no longer creating `composition/`.
-- `tests/hooks.test.sh` (17 cases) and GitHub Actions CI (ShellCheck, JSON, tests, installer smoke test).
+- `tests/hooks.test.sh` (19 cases) and GitHub Actions CI (ShellCheck, JSON, tests, installer smoke test).
 - `SECURITY.md`, `CODE_OF_CONDUCT.md`, PR template. Docs rewritten: README (plugin install, scope, honest demo caption), INSTALL (no stale inline copies), COMPATIBILITY (corrected claims).
 - Removed HyperFrames boilerplate (`demo/film/AGENTS.md`, `CLAUDE.md`).
+- Re-audit follow-ups: compose gate guards only the workspace's `composition/` and requires the spec's core keys; spec gains `production_mode`; Phase 5 uses `hyperframes init --non-interactive --resolution`; README adds a 5-minute path, the plugin slash name, telemetry and takedown notes, and no longer claims the gates are unskippable.
 
 ## 0.1.1 — 2026-11-30 (beta)
 

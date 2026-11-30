@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="ReelDNA — reverse-engineer any reel's editing style into a reusable AI agent skill" width="100%">
+  <img src="assets/banner.svg" alt="ReelDNA — reverse-engineer a reel's editing style into a reusable AI agent skill" width="100%">
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 > **You give it:** 3 reference videos + a script.
 > **It gives you:** a contact sheet, `style_spec.json` (the style contract), a rendered `final.mp4`, and a reusable skill that makes the next video from just a new script.
 
-It is a **Claude Code plugin**: one Agent Skill (`SKILL.md`) plus three guard hooks. No MCP server, no binaries, no telemetry, no accounts.
+It is a **Claude Code plugin**: one Agent Skill (`SKILL.md`) plus three guard hooks. No MCP server, no binaries, no accounts, and ReelDNA itself collects nothing (HyperFrames has its own opt-out telemetry: `npx hyperframes telemetry`).
 
 ## Install
 
@@ -39,12 +39,27 @@ npx skills add heygen-com/hyperframes   # the render engine ReelDNA drives
 Start a new Claude Code session and ask:
 
 ```text
-/reeldna   (or just: "replicate the style of these 3 reels: <link> <link> <link>")
+replicate the style of these 3 reels: <link> <link> <link>
 ```
+
+Or invoke it directly: `/reeldna:reeldna` with the plugin, `/reeldna` with the manual install (plugin skills are namespaced).
 
 The agent first asks for your script and a production mode: **hybrid with images**, **100% HTML motion graphics** (no credits), or **edit your own footage**.
 
 Needs `ffmpeg`/`ffprobe`, `node`/`npx` and Python 3 (`pip install gallery-dl yt-dlp`). Manual install, Windows notes and other agents: [docs/INSTALL.md](docs/INSTALL.md).
+
+### Try it in 5 minutes (no downloads, no credits)
+
+Skip the reference analysis and start from the example spec:
+
+```bash
+mkdir -p motion/analysis
+curl -fsSL https://raw.githubusercontent.com/ARG-NILLS/reeldna/main/examples/style_spec.example.json   -o motion/analysis/style_spec.json
+```
+
+Then ask Claude Code: *"Use ReelDNA in 100% HTML motion graphics mode with the existing motion/analysis/style_spec.json and make a 10-second reel from this script: ..."*
+
+You get a vertical `motion/output/final.mp4` built from the spec, and you can watch both gates work along the way.
 
 ## How it works
 
@@ -60,7 +75,7 @@ Needs `ffmpeg`/`ffprobe`, `node`/`npx` and Python 3 (`pip install gallery-dl yt-
 6. **Render + parity audit:** resolution, fps and hook cut density measured against the spec.
 7. **Package:** the validated style becomes its own skill for the next videos.
 
-The amber **gate** steps are enforced by hooks, so the agent cannot skip them:
+The amber **gate** steps are enforced by hooks on the agent's file-writing tools and on finishing a turn. They are guardrails for a cooperative agent, not a sandbox (a shell command can still write files):
 
 | Hook | Event | What it does |
 |---|---|---|
@@ -89,7 +104,7 @@ reeldna/
 │   └── openclaw/            # experimental
 ├── templates/               # style_spec.template.json
 ├── examples/                # a fictional style_spec.example.json to start from
-├── tests/hooks.test.sh      # 17 hook behavior tests (CI)
+├── tests/hooks.test.sh      # 19 hook behavior tests
 ├── demo/film/               # the trailer's HyperFrames source
 ├── BRAND/                   # logo, palette, type
 └── install.sh               # manual install (alternative to the plugin)
@@ -99,7 +114,7 @@ reeldna/
 
 | Agent | Skill | Hooks |
 |---|---|---|
-| Claude Code | yes | yes, tested in CI |
+| Claude Code | yes | yes, covered by `tests/hooks.test.sh` |
 | Codex CLI / Cursor / Gemini CLI | yes (`SKILL.md` format) | no |
 | Hermes Agent / OpenClaw | yes | experimental, schema not verified |
 
@@ -112,6 +127,8 @@ Details: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 ## Responsible use
 
 ReelDNA extracts **structure, timing and visual language**: never scripts, voices, music, logos or footage from the references. The skill tells the agent to download only references you're allowed to analyze, respect each platform's terms, never bypass logins or protections, keep references out of the output and the repo, and announce any paid generation before running it.
+
+Creators: if you believe ReelDNA was used to copy your work rather than learn from its structure, open an issue and we will help however we can.
 
 ## Credits
 

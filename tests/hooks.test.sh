@@ -28,7 +28,10 @@ expect "compose gate blocks Windows-style path"     2 rea_compose_gate.sh "$P" "
 expect "compose gate allows writing the spec"       0 rea_compose_gate.sh "$P" "$(w "$M/analysis/style_spec.json" 'see composition/ later')"
 expect "compose gate ignores content mentions"      0 rea_compose_gate.sh "$P" "$(w "$M/notes.md" 'edit composition/index.html')"
 expect "compose gate ignores tools without a path"  0 rea_compose_gate.sh "$P" '{"tool_name":"Write","tool_input":{}}'
-echo '{"style_name":"t"}' > "$M/analysis/style_spec.json"
+expect "compose gate ignores other composition/ dirs" 0 rea_compose_gate.sh "$P" "$(w "$P/music/composition/a.txt")"
+echo '{}' > "$M/analysis/style_spec.json"
+expect "compose gate blocks an empty spec"          2 rea_compose_gate.sh "$P" "$(w "$M/composition/index.html")"
+cp "$(dirname "$0")/../templates/style_spec.template.json" "$M/analysis/style_spec.json"
 expect "compose gate allows composition with spec"  0 rea_compose_gate.sh "$P" "$(w "$M/composition/index.html")"
 
 echo "stop gate with a composition"

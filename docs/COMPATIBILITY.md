@@ -8,7 +8,7 @@
 | Cache hint | tested | experimental | no | no |
 | One-command install | `claude plugin install` | manual | manual | manual copy |
 
-**"Tested"** means `tests/hooks.test.sh` feeds the scripts crafted hook JSON on stdin and checks the exit codes (17 cases, run in CI). The scripts have not yet been exercised through a complete real 7-phase session.
+**"Tested"** means `tests/hooks.test.sh` feeds the scripts crafted hook JSON on stdin and checks the exit codes (19 cases; CI runs them on every push). The scripts have not yet been exercised through a complete real 7-phase session.
 
 **Hermes and OpenClaw:** their hook schemas were not verified against their documentation. Treat those files as starting points and confirm the event names and return format before relying on them.
 

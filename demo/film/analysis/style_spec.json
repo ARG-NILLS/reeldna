@@ -2,6 +2,7 @@
   "_source": "Prompt Motion showreel (Samuel Spitz), 1 reference, sampled at 10 timestamps. Structure only, no content reused.",
   "style_name": "designer-showreel-kinetic",
   "aspect_ratio": "16:9",
+  "resolution": "1920x1080",
   "fps": 30,
   "duration_sec": 15,
   "hook_pattern": {

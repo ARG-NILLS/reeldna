@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report security issues privately through GitHub: **Security → Report a vulnerability** on this repository. Do not open a public issue.
+Please report security issues privately through GitHub: **Security → Report a vulnerability** on this repository. If that button is not available, open an issue that only says you have a security report and asks for a private channel; do not include details. Do not disclose the issue publicly.
 
 You can expect a first reply within 7 days. Include the affected file, what an attacker could do, and steps to reproduce.
 
