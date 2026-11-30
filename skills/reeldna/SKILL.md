@@ -92,7 +92,7 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 
 ### Phase 1 — Reference curation and scoping
 - **Goal:** one coherent visual language before any code or prompt.
-- **Ask the user for:** 3 reference videos with a consistent style (links or local files), a script (or permission to draft one), and the production mode:
+- **Ask the user for:** 3 reference videos with a consistent style (links or local files), a script (or permission to draft one), and the production mode. Good places to find references: the user's own saved reels, Pinterest boards, or the [Prompt Motion](https://prompt-motion.com/) library, which publishes motion-graphics videos together with the prompt that made them (useful as both visual reference and brief). Modes:
   - `hybrid with images` (generated or local images + motion graphics),
   - `100% HTML motion graphics` (no image generation, no credits),
   - `edit own footage` (overlays and typography on the user's clip).

@@ -147,7 +147,7 @@ Creators: if you believe ReelDNA was used to copy your work rather than learn fr
 
 - 7-step workflow adapted from Lorena Bordonaba's [Ingeniería inversa para editar vídeos con Claude](https://www.youtube.com/watch?v=7Z8BTSx8TNs).
 - Principles from [REA](https://github.com/songshikang0111/awesome-REA-cases/blob/main/INDEX.en.md) and [RAE](https://medium.com/@technicalbot/rae-termux-reverse-engineer-any-website-793c4f8fc292).
-- Trailer structure decomposed (not copied) from the [Prompt Motion showreel](https://prompt-motion.com/samuel-spitz-974923) by Samuel Spitz; no footage or audio from it is used.
+- The trailer is original work by ReelDNA. Its brief and shot grammar come from a public prompt in the [Prompt Motion](https://prompt-motion.com/) library ([showreel prompt by Samuel Spitz](https://prompt-motion.com/samuel-spitz-974923)); no footage, frames or audio from it are used.
 - Rendering by [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache-2.0). Trailer SFX from the HyperFrames bundled library (Pixabay Content License, not redistributed; see [CREDITS](demo/film/assets/sfx/CREDITS.md)).
 - Type: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), [Geist Mono](https://github.com/vercel/geist-font) (SIL OFL 1.1).
 

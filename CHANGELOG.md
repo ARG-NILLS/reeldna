@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Credits: the trailer is stated as original work, inspired by a public prompt in the Prompt Motion library.
+- SKILL.md Phase 1 suggests where to find references (own reels, Pinterest, Prompt Motion).
+
 ## 0.2.1 — 2026-11-30 (beta)
 
 - **Agent-agnostic positioning.** ReelDNA is documented as an open Agent Skill for any AI agent. Primary install is `npx skills add ARG-NILLS/reeldna` (verified for Codex, Cursor, Gemini CLI, GitHub Copilot, Antigravity, Windsurf and Claude Code; 70+ agents supported by the installer). The Claude Code plugin is the option that adds enforced gates.
