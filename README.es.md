@@ -66,7 +66,7 @@ Todos los agentes siguen las fases y compuertas de `SKILL.md`; donde el agente s
 
 ## Estado
 
-**Beta.** La skill se instala en todos los agentes que probamos, los hooks tienen tests (`tests/hooks.test.sh`) y el plugin de Claude Code se instala limpio. El pipeline completo de 7 fases todavía **no se validó de punta a punta con 3 referencias reales**. Los hooks de Hermes y OpenClaw son experimentales. La skill está escrita en inglés y el agente te responde en tu idioma.
+**Beta.** La skill se instala en todos los agentes que probamos, los hooks tienen tests (`tests/hooks.test.sh`) y el plugin de Claude Code se instala limpio. El pipeline de 7 fases ya se validó una vez de punta a punta con 3 referencias reales: [Run 01](examples/run-01/README.md). Las compuertas funcionaron, la auditoría detectó una diferencia real que se corrigió en una iteración y el estilo quedó empaquetado como skill. Los hooks de Hermes y OpenClaw son experimentales. La skill está escrita en inglés y el agente te responde en tu idioma.
 
 ## Uso responsable
 

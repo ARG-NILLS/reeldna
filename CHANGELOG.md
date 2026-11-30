@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-11-30 (beta)
 
+- **First end-to-end run on three real references** ([examples/run-01](examples/run-01/README.md)): measured decomposition, both gates exercised, parity audit caught a cut-density mismatch and one iteration fixed it, style packaged as the `terminal-confession-kinetic` skill and reused in a fresh workspace.
 - Credits: the trailer is stated as original work, inspired by a public prompt in the Prompt Motion library.
 - SKILL.md Phase 1 suggests where to find references (own reels, Pinterest, Prompt Motion).
+- BRAND: documents the origin of `reference/logo-concepts.png` (concept board supplied by the project owner).
 
 ## 0.2.1 — 2026-11-30 (beta)
 

@@ -1,0 +1,51 @@
+{
+  "style_name": "terminal-confession-kinetic",
+  "production_mode": "100% HTML motion graphics",
+  "_sources": "3 vertical reels from the Prompt Motion library (kloss-xyz, ndhabarde11, micheleharmonic), analyzed locally for structure only. No footage, frames, audio or copy reused.",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "_measured": {
+    "references": {
+      "ref1": {"resolution": "1080x1920", "fps": 30, "duration_sec": 153.6, "analyzed_sec": 30, "cuts": 9, "cut_density_per_sec": 0.30, "hook_cuts_0_3s": 2},
+      "ref2": {"resolution": "1080x1920", "fps": 60, "duration_sec": 15.1, "analyzed_sec": 15.1, "cuts": 9, "cut_density_per_sec": 0.60, "hook_cuts_0_3s": 3},
+      "ref3": {"resolution": "1080x1920", "fps": 30, "duration_sec": 38.1, "analyzed_sec": 30, "cuts": 44, "cut_density_per_sec": 1.47, "hook_cuts_0_3s": 0}
+    },
+    "method": "ffprobe for format; ffmpeg select='gt(scene,0.3)' for cuts (hard cuts and full-frame changes only; type changes on a held background are not counted); histogram of 108x192 frames for colors",
+    "aggregate": "median overall cut density 0.60/s, median hook density 0.67/s; dominant background #080808 in all three; warm accent #C86848-#F86828 in ref1 and ref2"
+  },
+  "duration_sec": 15,
+  "hook_pattern": {
+    "duration_sec": 3.0,
+    "visual_trigger": "Near-empty black frame; a single lowercase monospace line types itself with a blinking block cursor, then a two-line heavy condensed statement slams in at full width (first line off-white, second line in the accent, ending with a period).",
+    "cut_density_per_sec": 0.67
+  },
+  "typography": {
+    "hierarchy": [
+      "statement: heavy condensed grotesk, all caps, 160-260 px, tight leading 0.86, ends with a period",
+      "voice: italic serif, sentence case, 72-110 px, the human counterpoint",
+      "system: monospace lowercase 30-36 px with block cursor; HUD labels in monospace 20 px, letter-spaced"
+    ],
+    "animation_style": "typewriter for mono lines (about 14 chars/s); slam-in for statements (scale 1.12 to 1, 0.18 s, expo out); italic serif fades and rises 24 px; exits by hard cut or 0.12 s RGB-split glitch",
+    "safe_zones": "HUD bars inside the top 7% and bottom 7%; key text inside the central 80% (title-safe); nothing important in the bottom 20% where platform captions sit"
+  },
+  "color_palette": {
+    "background": "#080808",
+    "primary_text": "#F4F1E8",
+    "accent": "#E8643A",
+    "muted": "#8A8780",
+    "flash": "#E8643A"
+  },
+  "visual_layers": [
+    "flat near-black background",
+    "HUD frame: top bar (product label left, 'live' dot right), thin progress line, bottom bar (timecode left, chapter 'NN/NN LABEL' right)",
+    "kinetic statement type",
+    "one full-bleed accent flash frame at the turning point"
+  ],
+  "audio_design": {
+    "pacing": "fast hook, then 1.5-3 s holds per statement",
+    "sfx_cues": ["key ticks during typing", "low impact on each statement slam", "short glitch burst on RGB-split exits", "riser into the final lockup"],
+    "music_mood": "minimal dark pulse; optional"
+  },
+  "viral_mechanics": "Opens on a quiet machine-voice line that creates curiosity, pays it off within 1 s with a giant statement, alternates machine (mono) and human (serif) voices, uses one accent color as the only emphasis, and keeps a live HUD so it reads as a real system speaking."
+}

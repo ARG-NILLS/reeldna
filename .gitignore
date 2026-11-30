@@ -14,3 +14,5 @@ Thumbs.db
 demo/film/renders/
 demo/film/.waveform-cache/
 demo/film/assets/sfx/*.mp3
+!examples/*/final.mp4
+examples/*/composition/assets/sfx/*.mp3

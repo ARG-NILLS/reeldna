@@ -70,4 +70,4 @@ All three are SIL Open Font License 1.1. Wordmark text in the SVGs is converted 
 | `logo/app-icon.svg` | Avatar, favicon, social icon |
 | `logo/lockup-{horizontal,stacked}-{gradient,green,electric,white}.svg` | Mark + wordmark on dark |
 | `logo/lockup-horizontal-on-light.svg` | Light backgrounds |
-| `reference/logo-concepts.png` | Original concept render (with glow), reference only |
+| `reference/logo-concepts.png` | Concept board supplied by the project owner (MOMENTUM) as the brief for the mark. Reference only: every production file in `logo/` was redrawn from scratch as flat vectors. Released with the repo under the MIT license |
