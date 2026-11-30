@@ -1,7 +1,7 @@
 {
   "name": "reeldna",
-  "version": "0.2.0",
-  "description": "Reverse-engineer a reel's editing style into style_spec.json and render new videos in that style with HyperFrames. Skill + guard hooks.",
+  "version": "0.2.1",
+  "description": "Reverse-engineer a reel's editing style into style_spec.json and render new videos in that style with HyperFrames. Agent Skill for any AI agent; this plugin adds enforced gates for Claude Code.",
   "author": {
     "name": "ARG-NILLS",
     "url": "https://github.com/ARG-NILLS"
