@@ -1,0 +1,26 @@
+{
+  "description": "ReelDNA gates: style spec before composing, valid final.mp4 before finishing, reuse cached images before spending credits.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-code/rea_compose_gate.sh\"" }
+        ]
+      },
+      {
+        "matcher": "mcp__higgsfield.*",
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-code/rea_cache_hint.sh\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-code/rea_stop_gate.sh\"" }
+        ]
+      }
+    ]
+  }
+}

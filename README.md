@@ -4,14 +4,15 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-14E39A?style=flat-square&labelColor=0B0D12"></a>
-  <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill%20%2B%20hooks-8B6CFF?style=flat-square&labelColor=0B0D12">
+  <a href="https://github.com/ARG-NILLS/reeldna/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ARG-NILLS/reeldna/ci.yml?branch=main&style=flat-square&labelColor=0B0D12&label=hook%20tests"></a>
+  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin%20%C2%B7%20skill%20%2B%20hooks-8B6CFF?style=flat-square&labelColor=0B0D12">
   <img alt="Engine: HyperFrames" src="https://img.shields.io/badge/engine-HyperFrames-14E39A?style=flat-square&labelColor=0B0D12">
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-F5A524?style=flat-square&labelColor=0B0D12">
 </p>
 
 <p align="center">
   <a href="assets/demo/reeldna-trailer.mp4"><img src="assets/demo/reeldna-trailer.gif" alt="ReelDNA trailer (22 s)" width="100%"></a>
-  <br><sub>The trailer above is a ReelDNA run: one reference showreel → <code>style_spec.json</code> → HyperFrames. <a href="assets/demo/reeldna-trailer.mp4">MP4 with sound</a> · <a href="demo/film">source</a></sub>
+  <br><sub>Trailer made with ReelDNA's method: a style decomposed into <a href="demo/film/analysis/style_spec.json"><code>style_spec.json</code></a>, then composed and rendered with HyperFrames. A single-reference, 16:9 demo, not a full 3-reference run. <a href="assets/demo/reeldna-trailer.mp4">MP4 with sound</a> · <a href="demo/film">source</a></sub>
 </p>
 
 <p align="center">
@@ -20,12 +21,30 @@
 
 ---
 
-**ReelDNA** teaches your AI coding agent to watch three reference reels, extract the *grammar* that makes them work (cut rhythm, typography, palette, transitions, hook), and produce brand-new videos in that style, with no manual editor.
-
-It is an **Agent Skill** (`SKILL.md`) plus **guard hooks**. It is not an MCP server and it ships no binaries.
+**ReelDNA** teaches your AI coding agent to watch three reference reels, extract the *grammar* that makes them work (cut rhythm, typography, palette, transitions, hook), and produce brand-new videos in that style, without a manual editor.
 
 > **You give it:** 3 reference videos + a script.
-> **It gives you:** `style_spec.json` (the style contract) and a rendered `final.mp4`, then packages the style as a reusable skill.
+> **It gives you:** a contact sheet, `style_spec.json` (the style contract), a rendered `final.mp4`, and a reusable skill that makes the next video from just a new script.
+
+It is a **Claude Code plugin**: one Agent Skill (`SKILL.md`) plus three guard hooks. No MCP server, no binaries, no telemetry, no accounts.
+
+## Install
+
+```bash
+claude plugin marketplace add ARG-NILLS/reeldna
+claude plugin install reeldna@reeldna
+npx skills add heygen-com/hyperframes   # the render engine ReelDNA drives
+```
+
+Start a new Claude Code session and ask:
+
+```text
+/reeldna   (or just: "replicate the style of these 3 reels: <link> <link> <link>")
+```
+
+The agent first asks for your script and a production mode: **hybrid with images**, **100% HTML motion graphics** (no credits), or **edit your own footage**.
+
+Needs `ffmpeg`/`ffprobe`, `node`/`npx` and Python 3 (`pip install gallery-dl yt-dlp`). Manual install, Windows notes and other agents: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## How it works
 
@@ -33,84 +52,78 @@ It is an **Agent Skill** (`SKILL.md`) plus **guard hooks**. It is not an MCP ser
   <img src="assets/pipeline.svg" alt="ReelDNA pipeline: 3 references, contact sheet, style_spec.json, HyperFrames, final.mp4" width="100%">
 </p>
 
-The amber **gate** steps are enforced by hooks: the agent cannot compose without a `style_spec.json`, and cannot finish without a valid `final.mp4`.
+1. **Curate:** 3 references of one style, one production mode.
+2. **Decompose:** ffprobe measurements, scene-cut detection, frames, contact sheet, `style_spec.json`.
+3. **Set up:** HyperFrames plus only the connectors your mode needs.
+4. **Audio first:** voice and word timings before animation timing; reuse local assets before generating.
+5. **Compose:** HyperFrames composition built from the spec, checked with `hyperframes check`.
+6. **Render + parity audit:** resolution, fps and hook cut density measured against the spec.
+7. **Package:** the validated style becomes its own skill for the next videos.
 
-The method combines two ideas:
+The amber **gate** steps are enforced by hooks, so the agent cannot skip them:
 
-| Layer | Idea | In ReelDNA |
+| Hook | Event | What it does |
 |---|---|---|
-| **REA** (Reverse Engineer Anything) | Decompose without source code, verify parity | Frames → contact sheet → measurable `style_spec.json` → audit of the render against it |
-| **RAE** (Reverse API Engineer) | Wrap every external tool as a deterministic contract with a fallback | `gallery-dl`, `ffmpeg`, HyperFrames, Higgsfield MCP, Fish Audio, Pixabay, each with a local fallback |
+| `rea_compose_gate.sh` | `PreToolUse` · `Write\|Edit\|MultiEdit\|NotebookEdit` | Blocks writing under `composition/` until `analysis/style_spec.json` exists |
+| `rea_stop_gate.sh` | `Stop` | Once a composition exists, blocks finishing until `output/final.mp4` is a real video (ffprobe) |
+| `rea_cache_hint.sh` | `PreToolUse` · `mcp__higgsfield.*` | Reminds the agent to reuse `assets/images/` before spending credits |
+
+The hooks only act inside a ReelDNA workspace (a project with `motion/`, or a `.reeldna` marker). In every other project they exit immediately.
+
+## Why not just HyperFrames?
+
+[HyperFrames](https://github.com/heygen-com/hyperframes) renders HTML to video and ships great authoring skills. ReelDNA sits one step earlier: it turns *someone else's style* into a measurable contract, forces the agent to respect it (gates), audits the render against it, and packages it so you can make the 2nd to the 50th video in the same style.
+
+**Best fit:** motion graphics, kinetic typography and narrated explainer reels, optionally over your own footage. Live-action editing styles can be analyzed but only reproduced as far as HTML compositing allows.
 
 ## What's inside
 
 ```text
-ReelDNA/
-├── skills/reeldna/SKILL.md        # the brain: 7-phase workflow + rules
+reeldna/
+├── .claude-plugin/          # plugin + marketplace manifests
+├── skills/reeldna/SKILL.md  # the 7-phase workflow + rules
 ├── hooks/
-│   ├── claude-code/               # 3 guard scripts + settings.json (tested)
-│   ├── hermes/                    # experimental
-│   └── openclaw/                  # experimental
-├── templates/style_spec.template.json
-├── examples/style_spec.example.json
-├── docs/                          # install + compatibility
-└── install.sh                     # one-command install for Claude Code
+│   ├── hooks.json           # plugin hook wiring
+│   ├── claude-code/         # 3 guard scripts + manual settings.json snippet
+│   ├── hermes/              # experimental
+│   └── openclaw/            # experimental
+├── templates/               # style_spec.template.json
+├── examples/                # a fictional style_spec.example.json to start from
+├── tests/hooks.test.sh      # 17 hook behavior tests (CI)
+├── demo/film/               # the trailer's HyperFrames source
+├── BRAND/                   # logo, palette, type
+└── install.sh               # manual install (alternative to the plugin)
 ```
-
-| Hook | Event | What it does |
-|---|---|---|
-| `rea_compose_gate.sh` | `PreToolUse` · `Write\|Edit` | Blocks writing to `composition/` if `analysis/style_spec.json` is missing |
-| `rea_cache_hint.sh` | `PreToolUse` · `mcp__higgsfield.*` | Reminds the agent to reuse `assets/images/` before spending credits |
-| `rea_stop_gate.sh` | `Stop` | Blocks finishing unless `output/final.mp4` exists, is non-empty and has a video stream (`ffprobe`) |
-
-## Quick start
-
-```bash
-git clone https://github.com/ARG-NILLS/reeldna.git
-cd reeldna
-bash install.sh
-```
-
-Then, inside Claude Code:
-
-```text
-/reeldna   (or just: "replicate the style of these 3 reels: <links>")
-```
-
-`install.sh` copies the skill to `~/.claude/skills/reeldna/` and the hooks to `~/.claude/hooks/reeldna/`, then prints the snippet to merge into your `settings.json`. It never edits your settings for you.
-
-**Requirements:** `ffmpeg` + `ffprobe`, `node`/`npx`, `gallery-dl` (and `yt-dlp` for direct video downloads), plus the HyperFrames skills (`npx skills add heygen-com/hyperframes`). Optional: Higgsfield MCP (images), Fish Audio API (voice), Pixabay API (music).
-
-Full steps: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Compatibility
 
-| Agent | Skill | Hooks | Status |
-|---|---|---|---|
-| Claude Code | yes | yes | Hook scripts tested with simulated inputs |
-| OpenAI Codex CLI / Cursor / Gemini CLI | yes (`SKILL.md`) | no | Skill only, untested |
-| Hermes Agent | yes | experimental | Hook schema not verified |
-| OpenClaw | yes | experimental | Hook schema not verified |
+| Agent | Skill | Hooks |
+|---|---|---|
+| Claude Code | yes | yes, tested in CI |
+| Codex CLI / Cursor / Gemini CLI | yes (`SKILL.md` format) | no |
+| Hermes Agent / OpenClaw | yes | experimental, schema not verified |
+
+Details: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Status, honestly
 
-This is a **beta**. The hook scripts are tested; the full 7-phase pipeline has **not yet been validated end-to-end** on a public set of references. Issues and PRs with real-world runs are very welcome.
+**Beta.** The hooks are covered by tests and the plugin installs cleanly. The full 7-phase pipeline has **not yet been validated end-to-end on three real references**; the trailer is a single-reference demo. Real-world run reports are the most useful contribution ([template](.github/ISSUE_TEMPLATE/run_report.md)).
 
 ## Responsible use
 
-ReelDNA extracts **structure, timing and visual language**, never scripts, brands or protected material from the references. Only use references you are allowed to analyze, and respect the terms of every platform you download from.
+ReelDNA extracts **structure, timing and visual language**: never scripts, voices, music, logos or footage from the references. The skill tells the agent to download only references you're allowed to analyze, respect each platform's terms, never bypass logins or protections, keep references out of the output and the repo, and announce any paid generation before running it.
 
 ## Credits
 
-- The 7-step workflow is adapted from Lorena Bordonaba's video [Ingeniería inversa para editar vídeos con Claude](https://www.youtube.com/watch?v=7Z8BTSx8TNs).
+- 7-step workflow adapted from Lorena Bordonaba's [Ingeniería inversa para editar vídeos con Claude](https://www.youtube.com/watch?v=7Z8BTSx8TNs).
 - Principles from [REA](https://github.com/songshikang0111/awesome-REA-cases/blob/main/INDEX.en.md) and [RAE](https://medium.com/@technicalbot/rae-termux-reverse-engineer-any-website-793c4f8fc292).
-- Banner and diagrams use [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) and [Geist Mono](https://github.com/vercel/geist-font) (SIL OFL 1.1), converted to outlines.
-- Trailer structure extracted (not copied) from the [Prompt Motion showreel prompt](https://prompt-motion.com/samuel-spitz-974923) by Samuel Spitz. Sound effects: HyperFrames bundled offline set.
-- Rendering by [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen); check its license before redistributing derived work.
+- Trailer structure decomposed (not copied) from the [Prompt Motion showreel](https://prompt-motion.com/samuel-spitz-974923) by Samuel Spitz; no footage or audio from it is used.
+- Rendering by [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache-2.0). Trailer SFX from the HyperFrames bundled library (Pixabay Content License, not redistributed; see [CREDITS](demo/film/assets/sfx/CREDITS.md)).
+- Type: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), [Geist Mono](https://github.com/vercel/geist-font) (SIL OFL 1.1).
 
-## Brand
+## Contributing
 
-Logo, palette and type rules live in [`BRAND/`](BRAND/BRAND.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and the [security policy](SECURITY.md). Brand rules live in [`BRAND/`](BRAND/BRAND.md).
 
 ## License
 

@@ -1,27 +1,28 @@
 {
-  "style_name": "nombre-del-estilo",
+  "style_name": "style-name",
   "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
   "fps": 30,
   "hook_pattern": {
     "duration_sec": 3.0,
-    "visual_trigger": "descripción exacta del gancho visual y tipográfico",
+    "visual_trigger": "exact description of the visual and typographic hook",
     "cut_density_per_sec": 1.5
   },
   "typography": {
-    "hierarchy": ["título impactante", "subtítulo narrativo", "etiqueta destacada"],
+    "hierarchy": ["headline", "narrative subtitle", "highlight label"],
     "animation_style": "pop-in / kinetic / typewriter / slide",
-    "safe_zones": "márgenes libres para UI de Reels/Shorts"
+    "safe_zones": "margins kept clear for Reels/Shorts UI"
   },
   "color_palette": {
     "background": "#000000",
     "primary_text": "#FFFFFF",
     "accent": "#14E39A"
   },
-  "visual_layers": ["fondo", "imagen/recorte", "tipografía cinética", "overlays"],
+  "visual_layers": ["background", "image/cutout", "kinetic type", "overlays"],
   "audio_design": {
-    "pacing": "rápido",
-    "sfx_cues": ["click en aparición de texto", "whoosh en transición de escena"],
-    "music_mood": "descripción del clima musical"
+    "pacing": "fast / calm",
+    "sfx_cues": ["click on text entrance", "whoosh on scene transition"],
+    "music_mood": "description of the musical mood"
   },
-  "viral_mechanics": "qué hace que el formato retenga atención sin copiar contenido ajeno"
+  "viral_mechanics": "what keeps attention, described abstractly, without copying content"
 }

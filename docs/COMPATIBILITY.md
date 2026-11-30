@@ -2,11 +2,14 @@
 
 | Component | Claude Code | Hermes | OpenClaw | Codex / Cursor / Gemini CLI |
 |---|---|---|---|---|
-| `SKILL.md` | yes | yes | yes | yes (untested) |
-| Compose gate | tested (simulated input) | experimental | experimental | no |
-| Stop gate | tested (simulated input) | experimental | experimental | no |
-| Cache hint | tested (simulated input) | no | no | no |
+| `SKILL.md` | yes | yes (untested) | yes (untested) | yes (untested) |
+| Compose gate (blocks) | tested | no (warning only) | no | no |
+| Stop gate (blocks) | tested | no | experimental | no |
+| Cache hint | tested | experimental | no | no |
+| One-command install | `claude plugin install` | manual | manual | manual copy |
 
-"Tested" means the script was fed crafted JSON on stdin and returned the expected exit code. It has not been exercised inside a long real session.
+**"Tested"** means `tests/hooks.test.sh` feeds the scripts crafted hook JSON on stdin and checks the exit codes (17 cases, run in CI). The scripts have not yet been exercised through a complete real 7-phase session.
 
-Hermes and OpenClaw hook schemas were not verified against their documentation. Treat those files as starting points.
+**Hermes and OpenClaw:** their hook schemas were not verified against their documentation. Treat those files as starting points and confirm the event names and return format before relying on them.
+
+**Windows:** the hooks need `bash`. Claude Code on Windows runs hooks through Git Bash, where they work (developed and tested there).

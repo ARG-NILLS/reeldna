@@ -1,221 +1,205 @@
 ---
 name: reeldna
-description: Aplica ingeniería inversa a 3 videos de referencia (Reels / motion graphics) para extraer su estilo (contact sheet + style_spec.json) y producir videos nuevos con HyperFrames, voz e imágenes por MCP/API, con auditoría de paridad y empaquetado como skill reutilizable. Usar cuando el usuario pida replicar el estilo de un reel, hacer ingeniería inversa de un video, crear un video con hyperframes o invoque /reeldna.
+description: Reverse-engineers the editing style of 3 reference videos (reels, shorts, motion graphics) into a contact sheet and a style_spec.json, then produces new videos in that style with HyperFrames, optional voice/image/music services, a parity audit and packaging as a reusable skill. Use when the user asks to replicate or copy the style of a reel, reverse-engineer a video edit, make a video "like these references", or invokes /reeldna. Works in any language; reply in the user's language.
 ---
 
-# ReelDNA — Reverse Video Motion Studio (REA + RAE)
+# ReelDNA — reverse-engineer a reel's style, render new videos in it
 
-Sistema operativo paso a paso para que un agente de IA replique cualquier estilo de edición de video (Motion Graphics, Reels narrativos, piezas con B-roll o edición de video propio) aplicando ingeniería inversa sistemática, sin abrir editores manuales tradicionales.
+Step-by-step operating procedure for an AI agent to replicate an editing style (motion graphics, narrated reels, B-roll pieces, or the user's own footage) through systematic reverse engineering, without a manual video editor.
 
-Basado en el flujo de 7 pasos documentado en [Ingeniería inversa para editar vídeos con Claude (Lorena Bordonaba)](https://www.youtube.com/watch?v=7Z8BTSx8TNs) y estructurado con los principios de [REA (Reverse Engineer Anything)](https://github.com/songshikang0111/awesome-REA-cases/blob/main/INDEX.en.md) y [RAE (Reverse API Engineer)](https://medium.com/@technicalbot/rae-termux-reverse-engineer-any-website-793c4f8fc292).
+Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con Claude (Lorena Bordonaba)](https://www.youtube.com/watch?v=7Z8BTSx8TNs), structured with the principles of [REA — Reverse Engineer Anything](https://github.com/songshikang0111/awesome-REA-cases/blob/main/INDEX.en.md) and [RAE — Reverse API Engineer](https://medium.com/@technicalbot/rae-termux-reverse-engineer-any-website-793c4f8fc292).
+
+**Scope.** The renderer is HyperFrames (HTML → MP4), so the strongest fit is motion graphics and kinetic typography, optionally layered over the user's own footage. Live-action editing styles can be analyzed, but only reproduced to the extent HTML compositing allows; say so when it applies.
 
 ---
 
-## 1. Arquitectura de Principios (REA + RAE)
+## 0. Responsible use (always applies)
 
-El agente **debe** operar bajo estas dos capas de ingeniería en cada ejecución:
+- Extract **structure, timing and visual grammar** only. Never reproduce the references' scripts, voices, music, logos, characters, footage or any other protected material in the output.
+- Only download references the user says they are allowed to analyze. Respect each platform's terms of service; if a download requires bypassing a login, paywall or technical protection, stop and ask the user to provide the file instead.
+- Keep downloaded references in `references/` for analysis only. Never commit them, ship them, or reuse their frames in the new video.
+- Tell the user before any action that spends money or credits (image generation, paid TTS), with an estimate when one is available.
 
-| Capa | Principio Operativo | Aplicación Concreta en este Flujo |
+---
+
+## 1. Principles (REA + RAE)
+
+| Layer | Principle | Concrete application |
 | :--- | :--- | :--- |
-| **REA (Reverse Engineer Anything)** | **Descomposición sin código fuente** | Nunca imitar "de memoria". Descargar 3 referencias coherentes, extraer frames y construir un `contact_sheet.png` + `style_spec.json` con métricas observables (ritmo de corte, tipografía, paleta, entradas/salidas). |
-| **REA (Reverse Engineer Anything)** | **Paridad conductual verificable** | No copiar contenido ni guiones ajenos: abstraer la *gramática visual* que hace que el formato funcione y auditar el render final contra `style_spec.json` antes de entregar. |
-| **RAE (Reverse API Engineer)** | **Encapsulación de herramientas (CLI / API / MCP)** | Tratar cada plataforma externa (Pinterest, Higgsfield, Fish Audio, Pixabay, HyperFrames) como una interfaz determinista con contrato de entrada/salida, manejo de autenticación y *fallback* local. |
-| **RAE (Reverse API Engineer)** | **Control de estado y presupuesto vía Hooks** | Aplicar compuertas (`PreToolUse`, `PostToolUse`, `Stop`) para optimizar consumo de tokens/créditos, reutilizar caché local de assets y evitar renders rotos. |
+| **REA** | Decompose without source code | Never imitate "from memory". Analyze 3 coherent references, extract frames, build `contact_sheet.png` + `style_spec.json` with observable metrics (cut rhythm, typography, palette, entrances/exits). |
+| **REA** | Verifiable behavioral parity | Abstract the visual grammar that makes the format work, then audit the final render against `style_spec.json` before delivering. |
+| **RAE** | Wrap every tool as a contract | Treat each external service (gallery-dl, Higgsfield, Fish Audio, Pixabay, HyperFrames) as a deterministic interface with inputs, outputs, auth and a local fallback. |
+| **RAE** | State and budget control via hooks | Guard hooks enforce phase order (`PreToolUse`) and a valid render before finishing (`Stop`), and remind the agent to reuse cached assets before spending credits. |
 
 ---
 
-## 2. Estructura de Directorios del Proyecto
+## 2. Workspace layout
 
-> Todas las rutas `./references`, `./analysis`, `./assets`, `./composition`, `./output` de esta skill son relativas a la raíz del workspace de video (`./motion/`). Los hooks detectan `./motion` automáticamente.
+All paths below are relative to the video workspace root, **`./motion/`** inside the user's project. The hooks only activate in a project that has `./motion/` (or a `.reeldna` marker file at its root, to use the project root as the workspace), so they stay silent elsewhere.
 
-Antes de ejecutar cualquier descarga o generación, el agente debe inicializar esta estructura en la carpeta de trabajo (por ejemplo, `./motion/`):
+In Phase 1, create everything **except `composition/`**, which is created in Phase 5:
 
 ```text
 motion/
-├── references/          # Videos de referencia descargados (3 muestras del mismo estilo)
+├── references/          # 3 reference videos of the same style (analysis only, never committed)
 ├── analysis/
-│   ├── frames/          # Frames extraídos por escena o intervalo
-│   ├── contact_sheet.png# Hoja de contacto visual consolidada
-│   └── style_spec.json  # Contrato técnico de estilo (REA)
+│   ├── frames/          # extracted frames
+│   ├── contact_sheet.png
+│   └── style_spec.json  # the style contract
 ├── assets/
-│   ├── images/          # Imágenes locales, descargadas de tableros o generadas por MCP
-│   ├── icons/           # Íconos y recursos gráficos reutilizables
-│   ├── voice/           # Locución propia o generada vía Fish Audio API
-│   └── audio/           # Música y SFX (media-use / Pixabay API)
-├── composition/         # Proyecto HTML/CSS/JS de HyperFrames
-├── output/              # Renders finales (.mp4) y previews
-└── .claude/skills/      # Skill empaquetada a nivel proyecto (antes de promover a global)
+│   ├── images/          # local, downloaded or generated images
+│   ├── icons/
+│   ├── voice/           # user recording or generated narration
+│   └── audio/           # music and SFX
+├── composition/         # HyperFrames project (Phase 5)
+└── output/              # final.mp4 and previews
 ```
 
 ---
 
-## 3. Matriz de Integraciones y Contratos RAE
+## 3. Integrations and fallbacks
 
-Cada capacidad externa tiene una herramienta primaria, su protocolo de conexión y un *fallback* obligatorio si el servicio no está disponible o el usuario prefiere no consumir créditos.
-
-| Capacidad | Herramienta Primaria | Protocolo / Instalación | Fallback Determinista |
+| Capability | Primary tool | Setup | Deterministic fallback |
 | :--- | :--- | :--- | :--- |
-| **Descarga de referencias y recursos** | [`gallery-dl`](https://github.com/mikf/gallery-dl) | CLI local (`pip install gallery-dl` / `yt-dlp`) sobre enlaces de Pinterest, Instagram o tableros públicos | Archivos cargados manualmente por el usuario en `./references/` o `./assets/` |
-| **Descomposición y métricas A/V** | `ffmpeg` + `ffprobe` | CLI local para extracción de frames, contact sheet y medición de duración | Inspección de escenas provista por el entorno del agente |
-| **Motor de montaje y render** | [HyperFrames](https://github.com/heygen-com/hyperframes) | Skill CLI: `npx skills add heygen-com/hyperframes` (`hyperframes preview` / `hyperframes render`) | Ninguno (dependencia mínima obligatoria del pipeline) |
-| **SFX y recursos rápidos** | [`/media-use`](https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/SKILL.md) | Incluida en el paquete de HyperFrames (clicks, whooshes, transiciones, íconos) | Librería local en `./assets/audio/` |
-| **Generación visual en vivo** | [Higgsfield MCP](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) ([Nano Banana / Pro](https://higgsfield.ai/es/nano-banana-intro)) | Conector MCP: `https://mcp.higgsfield.ai/mcp` (autenticación OAuth; **consume créditos MCP**, ver [reglas de créditos](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp)) | Modo **100% Motion Graphics HTML/CSS** en HyperFrames o carpeta local `./assets/images/` |
-| **Voz en off (TTS / Clonación)** | [Fish Audio](https://fish.audio/text-to-speech/) ([Drama 3](https://opper.ai/fish-audio/fish-drama-3)) | [API REST](https://docs.fish.audio/api-reference/introduction) (env `FISH_AUDIO_API_KEY`; etiquetas expresivas `[pausa]`, `[énfasis]` entre corchetes; ~$10/millón de bytes) | Audio grabado por el usuario en `./assets/voice/` |
-| **Música y audio libre** | Pixabay Audio API | API abierta vía HTTP (env `PIXABAY_API_KEY`) para búsqueda y descarga automatizada | Pistas locales en `./assets/audio/` o `/media-use` |
+| Download references/resources | [`gallery-dl`](https://github.com/mikf/gallery-dl), `yt-dlp` | `pip install gallery-dl yt-dlp` (needs Python 3) | Files the user drops into `references/` or `assets/` |
+| Decomposition and A/V metrics | `ffmpeg` + `ffprobe` | Local CLI | The agent environment's own media inspection |
+| Composition and render | [HyperFrames](https://github.com/heygen-com/hyperframes) | `npx skills add heygen-com/hyperframes` installs the `/hyperframes` and `/media-use` skills; the CLI runs as `npx hyperframes <command>` | None (required) |
+| SFX, icons | [`/media-use`](https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/SKILL.md) | Ships with HyperFrames | Local library in `assets/audio/` |
+| Image generation | [Higgsfield MCP](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) (Nano Banana / Pro) | MCP connector `https://mcp.higgsfield.ai/mcp`, OAuth; **spends credits** ([rules](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp)) | 100% HTML/CSS motion graphics, or `assets/images/` |
+| Voice-over (TTS / cloning) | [Fish Audio](https://fish.audio/text-to-speech/) | [REST API](https://docs.fish.audio/api-reference/introduction), env `FISH_AUDIO_API_KEY`; paid | User recording in `assets/voice/`, or `npx hyperframes tts` (local) |
+| Transcription / word timing | `npx hyperframes transcribe` | Ships with HyperFrames | Manual timestamps from the script |
+| Royalty-free music | Pixabay API | env `PIXABAY_API_KEY` | Local tracks in `assets/audio/` or `/media-use` |
 
 ---
 
-## 4. Hooks del Agente (archivos reales, no pseudo-config)
+## 4. Guard hooks
 
-Los hooks viven en `hooks/claude-code/` del kit, NO en el frontmatter de esta skill. Instalación en Claude Code:
+The hooks are part of the ReelDNA plugin (`hooks/hooks.json`) or installed manually (`install.sh` + a `settings.json` snippet). This skill never edits the user's settings files itself; if hooks are missing, tell the user how to install them (see the repository's `docs/INSTALL.md`).
 
-1. Copiar `rea_*.sh` a `~/.claude/hooks/reeldna/`.
-2. Fusionar `hooks/claude-code/settings.json` dentro de `~/.claude/settings.json` (o `.claude/settings.json` del proyecto), sin pisar hooks existentes.
-
-| Hook | Evento / matcher | Efecto |
+| Hook | Event / matcher | Effect |
 | :--- | :--- | :--- |
-| `rea_compose_gate.sh` | PreToolUse `Write\|Edit` | Bloquea (exit 2) escribir en `composition/` si falta `analysis/style_spec.json`. |
-| `rea_cache_hint.sh` | PreToolUse `mcp__higgsfield.*` | No bloquea; avisa que reutilices `assets/images/` antes de gastar créditos. |
-| `rea_stop_gate.sh` | Stop | Bloquea el cierre (exit 2) si hay `composition/` y falta un `output/final.mp4` válido (tamaño > 0 y pista de video por ffprobe). Respeta `stop_hook_active` para no entrar en bucle. |
+| `rea_compose_gate.sh` | PreToolUse `Write\|Edit\|MultiEdit\|NotebookEdit` | Blocks (exit 2) writing a file under `composition/` while `analysis/style_spec.json` is missing. Only the target path is checked. |
+| `rea_cache_hint.sh` | PreToolUse `mcp__higgsfield.*` | Never blocks; reminds you to reuse `assets/images/` before spending credits. |
+| `rea_stop_gate.sh` | Stop | Once `composition/index.html` exists, blocks ending the turn (exit 2) until `output/final.mp4` exists and has a video stream (ffprobe, or an MP4 header check). If blocked and you genuinely need the user's input, explain why and end the turn again: the loop guard lets the second attempt through. |
 
-Las fases 2 y 4 (contact sheet, duración de audio con ffprobe, ruteo de modelos) son disciplina del agente descrita en las fases, no hooks automáticos.
+Phases 2 and 4 checks (contact sheet, measured audio duration) are your discipline, not hooks.
 
 ---
 
-## 5. Flujo de Ejecución Paso a Paso (7 Fases)
+## 5. The 7 phases
 
-El agente debe avanzar secuencialmente respetando cada compuerta (*Gate*). **Prohibido saltar fases.**
+Move through the phases in order and respect every gate. **Do not skip phases.**
 
-### Fase 1 — Curaduría de Referencias y Scoping
-- **Objetivo:** Definir un único lenguaje visual coherente antes de escribir código o prompts.
-- **Entrada requerida del usuario:** 3 enlaces de video de referencia con un estilo consistente (ej. resultados de Pinterest bajo términos como `Reel Motion Graphics`, o archivos locales).
-- **Regla REA:** Si el usuario entrega estilos contradictorios, detenerse y pedir confirmación sobre qué estilo priorizar. Un proyecto = un estilo.
-- **Compuerta (Gate 1):** 3 referencias válidas confirmadas + modo de producción elegido (`híbrido con imágenes`, `100% HTML motion graphics`, o `edición de video propio`).
+### Phase 1 — Reference curation and scoping
+- **Goal:** one coherent visual language before any code or prompt.
+- **Ask the user for:** 3 reference videos with a consistent style (links or local files), a script (or permission to draft one), and the production mode:
+  - `hybrid with images` (generated or local images + motion graphics),
+  - `100% HTML motion graphics` (no image generation, no credits),
+  - `edit own footage` (overlays and typography on the user's clip).
+- **REA rule:** if the references contradict each other, stop and ask which style wins. One project = one style.
+- **Gate 1:** 3 valid references confirmed + production mode chosen. Create the workspace (Section 2).
 
-### Fase 2 — Ingesta y Descomposición REA (Contact Sheet + Style Spec)
-- **Optimización de costo:** Usar un modelo rápido / de razonamiento corto para ejecutar la descarga y extracción técnica.
-- **Acciones:**
-  1. Verificar e instalar `gallery-dl` (y `yt-dlp` si algún reel requiere extracción de video directo) y `ffmpeg`.
-  2. Descargar las 3 referencias en `./references/`.
-  3. Extraer frames representativos (alta densidad en los primeros 3 segundos para capturar el *hook*, luego 1 fps + cambios de escena).
-  4. Generar `./analysis/contact_sheet.png` (grilla cronológica con timestamps).
-  5. Inspeccionar la hoja de contacto y redactar `./analysis/style_spec.json` con este esquema mínimo:
+### Phase 2 — Ingest and REA decomposition
+- **Cost:** use a fast/cheap model for downloading and frame extraction if your environment supports model routing.
+- **Actions:**
+  1. Check for `gallery-dl`, `yt-dlp` and `ffmpeg`; if missing, tell the user what you will install and install it (or ask them to).
+  2. Download the 3 references into `references/` (Section 0 applies).
+  3. Measure each reference with `ffprobe` (resolution, fps, duration) and detect cuts with ffmpeg scene detection (e.g. `select='gt(scene,0.3)'`) to compute cut density.
+  4. Extract frames: dense in the first 3 seconds (the hook), then 1 fps plus every scene change.
+  5. Build `analysis/contact_sheet.png` (chronological grid with timestamps).
+  6. Inspect the sheet and write `analysis/style_spec.json`. Fill measured fields (`aspect_ratio`, `resolution`, `fps`, `cut_density_per_sec`, `duration_sec`) from the measurements, not by eye. Start from `templates/style_spec.template.json`; minimum schema:
 
 ```json
 {
-  "style_name": "nombre-del-estilo",
+  "style_name": "style-name",
   "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
   "fps": 30,
   "hook_pattern": {
     "duration_sec": 3.0,
-    "visual_trigger": "descripción exacta del gancho visual y tipográfico",
+    "visual_trigger": "exact description of the visual and typographic hook",
     "cut_density_per_sec": 1.5
   },
   "typography": {
-    "hierarchy": ["título impactante", "subtítulo narrativo", "etiqueta destacada"],
+    "hierarchy": ["headline", "narrative subtitle", "highlight label"],
     "animation_style": "pop-in / kinetic / typewriter / slide",
-    "safe_zones": "márgenes libres para UI de Reels/Shorts"
+    "safe_zones": "margins kept clear for platform UI"
   },
   "color_palette": {
     "background": "#000000",
     "primary_text": "#FFFFFF",
     "accent": "#14E39A"
   },
-  "visual_layers": ["fondo", "imagen/recorte", "tipografía cinética", "overlays"],
+  "visual_layers": ["background", "image/cutout", "kinetic type", "overlays"],
   "audio_design": {
-    "pacing": "rápido / pausado",
-    "sfx_cues": ["click en aparición de texto", "whoosh en transición de escena"],
-    "music_mood": "descripción del clima musical"
+    "pacing": "fast / calm",
+    "sfx_cues": ["click on text entrance", "whoosh on scene transition"],
+    "music_mood": "description of the musical mood"
   },
-  "viral_mechanics": "qué hace que el formato retenga atención sin copiar contenido ajeno"
+  "viral_mechanics": "what keeps attention, described abstractly, without copying content"
 }
 ```
 
-- **Compuerta (Gate 2):** Existen `./analysis/contact_sheet.png` y `./analysis/style_spec.json` completos. Mostrar la preview al usuario si solicita validar el análisis antes de producir.
+- **Gate 2:** `analysis/contact_sheet.png` and a complete `analysis/style_spec.json` exist. Offer the user a look at both before producing.
 
-### Fase 3 — Preparación del Entorno de Edición (RAE Setup)
-- **Acciones:**
-  1. Instalar el paquete mínimo obligatorio de [HyperFrames](https://hyperframes.heygen.com/guides/skills):
-     ```bash
-     npx skills add heygen-com/hyperframes
-     ```
-  2. Verificar disponibilidad de las skills `/hyperframes` (composición y render HTML→MP4) y `/media-use` (SFX, música e íconos).
-  3. Validar conectores opcionales según el modo elegido en Fase 1:
-     - **Imágenes vía MCP:** Comprobar conexión activa con `https://mcp.higgsfield.ai/mcp` (autenticación OAuth completada).
-     - **Voz vía API:** Comprobar `FISH_AUDIO_API_KEY` (o ruta del audio local provisto por el usuario).
-     - **Audio libre:** Comprobar `PIXABAY_API_KEY` si se delegará la descarga de música de fondo.
-- **Compuerta (Gate 3):** HyperFrames operativo y conectores necesarios verificados (o *fallbacks* locales declarados).
+### Phase 3 — Environment setup
+1. Install HyperFrames if missing: `npx skills add heygen-com/hyperframes`.
+2. Confirm the `/hyperframes` and `/media-use` skills are available and `npx hyperframes --help` runs.
+3. Check only the connectors the chosen mode needs: Higgsfield MCP (OAuth done), `FISH_AUDIO_API_KEY` or a local voice file, `PIXABAY_API_KEY` if music will be downloaded.
+- **Gate 3:** HyperFrames works and each needed connector is verified, or its local fallback is declared.
 
-### Fase 4 — Guion, Generación de Voz y Adquisición de Assets
-- **Regla de orden (Audio-First):** Siempre generar o cargar la voz **antes** de cerrar los tiempos de animación, para que cada corte y palabra clave se sincronice al milisegundo con la locución.
-- **Acciones:**
-  1. **Guion:** Usar el guion del usuario (o redactar uno adaptado al ritmo de `style_spec.json` si el usuario pide un guion de prueba).
-  2. **Locución (Voz):**
-     - Si se usa **Fish Audio (Drama 3)**: insertar etiquetas expresivas entre corchetes para naturalidad (pausas, énfasis, cambios de tono), invocar la API con la voz elegida/clonada y guardar en `./assets/voice/narration.mp3`.
-     - Medir duración exacta y timestamps de frases con `ffprobe` / transcripción para mapear cada escena.
-  3. **Assets Visuales (con Hook de caché):**
-     - Revisar `./assets/images/` y `./assets/icons/` primero.
-     - Si faltan imágenes y está activo **Higgsfield MCP**: generar usando **Nano Banana / Nano Banana Pro** con prompts coherentes con `color_palette` y `visual_layers` de `style_spec.json`.
-     - Si el modo es **100% Motion Graphics HTML**: omitir generación de imágenes y resolver todo con SVG, CSS y tipografía animada en HyperFrames.
-     - Si el modo es **edición de video propio**: ingestar el clip del usuario y sincronizar overlays/tipografías sobre su pista base.
-  4. **Efectos de Sonido y Música:**
-     - Solicitar SFX puntuales (*clicks*, *whooshes*, *pops*) mediante `/media-use` alineados a `sfx_cues`.
-     - Opcionalmente descargar música libre con la API de Pixabay en `./assets/audio/`.
-- **Compuerta (Gate 4):** Todos los assets referenciados existen en disco y `./assets/voice/narration.mp3` (si aplica) tiene duración medida.
+### Phase 4 — Script, voice and assets
+- **Audio first:** produce or load the voice **before** fixing animation timing, so every cut lands on the narration.
+1. **Script:** use the user's script, or draft one paced to `style_spec.json` if they asked for a test script.
+2. **Voice:** generate with Fish Audio (expressive tags in brackets) or use the user's recording; save as `assets/voice/narration.mp3`. Measure its duration with `ffprobe` and get word timestamps with `npx hyperframes transcribe`.
+3. **Visual assets:** check `assets/images/` and `assets/icons/` first. Then, by mode:
+   - hybrid: generate missing images with Higgsfield (Nano Banana / Pro), prompts consistent with `color_palette` and `visual_layers`; announce credit use first;
+   - 100% HTML: no image generation; solve everything with SVG, CSS and animated type;
+   - own footage: ingest the user's clip and plan overlays on top of it.
+4. **SFX and music:** request SFX matching `sfx_cues` through `/media-use`; optionally fetch music via Pixabay into `assets/audio/`.
+- **Gate 4:** every referenced asset exists on disk; narration (if any) has a measured duration.
 
-### Fase 5 — Composición y Montaje en HyperFrames
-- **Acciones:**
-  1. Traducir `style_spec.json` + guion sincronizado + rutas de `./assets/` a una composición en `./composition/` usando `/hyperframes`.
-  2. Mapear explícitamente cada beat temporal (ej. `0.0s–3.0s` Hook, `3.0s–X.Xs` Desarrollo, cierre) respetando tipografías, safe zones de video vertical (`9:16`), transiciones y cues de SFX.
-  3. Abrir la interfaz visual en navegador para revisión interactiva si el usuario desea ajustar capas o textos manualmente:
-     ```bash
-     hyperframes preview
-     ```
-- **Compuerta (Gate 5):** Composición compilada sin errores de consola ni rutas de assets rotas.
+### Phase 5 — Composition in HyperFrames
+1. Create `composition/` with `npx hyperframes init composition` (or the `/hyperframes` skill) and translate `style_spec.json` + timed script + `assets/` paths into it. HyperFrames needs assets inside its project: copy or link what you use into `composition/assets/`.
+2. Map every beat explicitly (e.g. `0.0–3.0 s` hook, development, close) using the spec's `aspect_ratio`, `resolution`, `fps`, typography, safe zones, transitions and SFX cues.
+3. Run `npx hyperframes check` (fix every error), and offer `npx hyperframes preview` if the user wants to adjust layers or text by hand.
+- **Gate 5:** `npx hyperframes check` passes with no errors and no broken asset paths.
 
-### Fase 6 — Auditoría de Paridad REA y Render Final
-- **Acciones:**
-  1. Ejecutar el render final a MP4:
-     ```bash
-     hyperframes render --output ./output/final.mp4
-     ```
-  2. **Checklist de Paridad REA (obligatorio antes de entregar):**
-     - [ ] El archivo `./output/final.mp4` existe y tiene tamaño > 0 bytes.
-     - [ ] Resolución y relación de aspecto coinciden con `style_spec.json` (ej. `1080x1920`, 30 fps).
-     - [ ] El gancho de los primeros 3 segundos replica la densidad visual y tipográfica del contrato.
-     - [ ] El audio (voz + SFX + música) no satura y está sincronizado con los cortes visuales.
-     - [ ] Cero textos cortados, superposiciones ilegibles o imágenes faltantes.
-  3. Si falla cualquier punto, corregir en `./composition/` y re-renderizar (máximo 2 iteraciones automáticas antes de pedir feedback al usuario).
+### Phase 6 — Parity audit and final render
+1. Render: `npx hyperframes render composition --output output/final.mp4` (run from `motion/`; adapt flags to the installed HyperFrames version, see `npx hyperframes render --help`).
+2. **Parity checklist (required before delivering):**
+   - [ ] `output/final.mp4` exists and is larger than 0 bytes.
+   - [ ] `ffprobe` resolution, aspect ratio and fps equal the spec's `resolution`, `aspect_ratio` and `fps`.
+   - [ ] Cut density of the first 3 s (ffmpeg scene detection) is within ±25% of `hook_pattern.cut_density_per_sec`.
+   - [ ] Audio (voice + SFX + music) does not clip and is in sync with the cuts.
+   - [ ] No cut-off text, unreadable overlaps or missing images (check stills with `npx hyperframes snapshot`).
+3. If any item fails, fix `composition/` and re-render (at most 2 automatic iterations, then ask the user).
 
-### Fase 7 — Empaquetado como Skill Reutilizable y Escalado en Masa
-- **Objetivo:** Pasar de producir 1 video artesanal a producir decenas con consistencia total invocando solo el nombre de la skill + un nuevo guion.
-- **Acciones:**
-  1. Empaquetar el flujo validado y el `style_spec.json` como una skill dedicada (ej. `motion-graphic-reel`) usando un generador estructurado de skills (como Anthropic Skill Creator o el estándar `SKILL.md` del agente).
-  2. **Promoción de Scope:** Por defecto, la skill se guarda en el scope de proyecto (`.claude/skills/`). Cuando el usuario confirme que el estilo funciona, instalarla en **scope local/global** para poder invocarla desde cualquier carpeta o proyecto futuro.
-  3. **Escalado sin desperdicio de créditos (Biblioteca Permanente):**
-     - Conectar tableros públicos de Pinterest de recursos reutilizables (ej. `recursos-reels` con íconos, texturas y elementos recurrentes) y descargarlos en lote con `gallery-dl` dentro de `./assets/` para reutilizarlos en múltiples videos.
-     - Mantener la librería de SFX (`/media-use`) y música (Pixabay API) indexada localmente para producción en serie.
+### Phase 7 — Package as a reusable skill
+- **Goal:** go from one hand-made video to dozens with the same style by invoking a skill with a new script.
+1. Create a project-scoped skill at `.claude/skills/<style-name>/SKILL.md` (e.g. `motion-graphic-reel`) with:
+   - frontmatter `name` and a `description` that says when to use it;
+   - the validated `style_spec.json` (copied next to the SKILL.md);
+   - the composition used as a template (copied next to it), and which parts change per video (script, voice, images);
+   - Phases 4–6 above as its procedure, minus reference analysis.
+2. **Scope promotion:** keep it in the project until the user confirms the style works, then offer to move it to `~/.claude/skills/` so it is available everywhere.
+3. **Asset library:** keep reusable icons, textures, SFX and music in `assets/` so later videos reuse them instead of regenerating.
 
 ---
 
-## 6. Prompts Maestros Listos para Usar por Fase
+## 6. Ready-to-use prompts
 
-El agente o el usuario pueden disparar cada etapa con instrucciones directas:
-
-1. **Extracción REA (Modelo Rápido):**
-   > *"Instala `gallery-dl` y descarga estos 3 videos de referencia en `./references/`. Descomponlos en escenas, genera `./analysis/contact_sheet.png` y crea `./analysis/style_spec.json` detallando ritmo de cortes, tipografía, paleta, transiciones y mecánicas visuales para replicar el estilo sin copiar el contenido."*
-
-2. **Producción Completa (Modelo Principal):**
-   > *"Usando `./analysis/style_spec.json` y este guion en español: `[PEGAR GUION]`, genera la voz con Fish Audio (Drama 3) usando etiquetas expresivas, crea las imágenes faltantes con Nano Banana vía Higgsfield MCP (reutilizando primero lo que ya esté en `./assets/`), arma el montaje sincronizado con HyperFrames, agrega SFX con `/media-use` y renderiza `./output/final.mp4`."*
-
-3. **Empaquetado y Escalado Global:**
-   > *"Empaqueta todo el proceso y el contrato de estilo validado como una skill llamada `motion-graphic-reel` para generar nuevos videos solo pasándote un guion. Luego instálala en scope local/global para usarla desde cualquier proyecto."*
+1. **Extraction (fast model):**
+   > "Download these 3 reference videos into `motion/references/`, measure them with ffprobe, build `analysis/contact_sheet.png` and write `analysis/style_spec.json` with cut rhythm, typography, palette, transitions and attention mechanics, without copying their content."
+2. **Full production (main model):**
+   > "Using `analysis/style_spec.json` and this script: `[PASTE SCRIPT]`, generate the voice, reuse or generate the images, compose in HyperFrames, add SFX with `/media-use`, and render `output/final.mp4`."
+3. **Packaging:**
+   > "Package this process and the validated style as a skill called `motion-graphic-reel` that makes a new video from just a script."
 
 ---
 
-## 7. Reglas de Seguridad, Calidad y Anti-Errores
+## 7. Quality and safety rules
 
-- **No copiar propiedad intelectual:** La ingeniería inversa extrae estructura, timing y lenguaje visual, jamás guiones, marcas ni material protegido de las referencias.
-- **Control estricto de créditos:** Informar antes de disparar lotes masivos de generación de imágenes vía Higgsfield MCP y priorizar siempre la carpeta local `./assets/` o animaciones puras en HTML/CSS.
-- **Cero alucinación de rutas o comandos:** Verificar siempre la existencia real de cada archivo en `./assets/` y la salida de `ffprobe` / `hyperframes render` antes de reportar éxito.
-- **Iteración limpia:** Si una herramienta externa falla (rate limit, token vencido, URL privada de Pinterest), activar de inmediato el *fallback* definido en la Sección 3 e informar la causa exacta al usuario.
+- **No hallucinated paths or commands:** verify every file in `assets/` exists and read the real output of `ffprobe` and `npx hyperframes render` before reporting success.
+- **Credits:** announce batch image generation before starting; prefer local assets and pure HTML/CSS animation.
+- **Clean failure:** when an external tool fails (rate limit, expired token, private URL), switch to the Section 3 fallback at once and tell the user the exact cause.

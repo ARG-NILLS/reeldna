@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="assets/demo/reeldna-trailer.mp4"><img src="assets/demo/reeldna-trailer.gif" alt="Trailer de ReelDNA (22 s)" width="100%"></a>
-  <br><sub>Este trailer es una corrida de ReelDNA: un showreel de referencia → <code>style_spec.json</code> → HyperFrames. <a href="assets/demo/reeldna-trailer.mp4">MP4 con sonido</a> · <a href="demo/film">código</a></sub>
+  <br><sub>Trailer hecho con el método de ReelDNA: un estilo descompuesto en <a href="demo/film/analysis/style_spec.json"><code>style_spec.json</code></a> y renderizado con HyperFrames. Es una demo de una sola referencia en 16:9, no una corrida completa de 3 referencias. <a href="assets/demo/reeldna-trailer.mp4">MP4 con sonido</a> · <a href="demo/film">código</a></sub>
 </p>
 
 <p align="center">
@@ -15,10 +15,22 @@
 
 **ReelDNA** le enseña a tu agente de IA a mirar tres reels de referencia, extraer la *gramática* que los hace funcionar (ritmo de cortes, tipografía, paleta, transiciones, gancho) y producir videos nuevos con ese estilo, sin editor manual.
 
-Es una **Agent Skill** (`SKILL.md`) más **hooks de guardia**. No es un servidor MCP ni trae binarios.
-
 > **Vos das:** 3 videos de referencia + un guion.
-> **Recibís:** `style_spec.json` (el contrato de estilo) y un `final.mp4` renderizado. Después el estilo se empaqueta como skill reutilizable.
+> **Recibís:** una contact sheet, `style_spec.json` (el contrato de estilo), un `final.mp4` renderizado y una skill reutilizable que hace el próximo video solo con un guion nuevo.
+
+Es un **plugin de Claude Code**: una Agent Skill (`SKILL.md`) más tres hooks de guardia. Sin servidor MCP, sin binarios, sin telemetría, sin cuentas.
+
+## Instalación
+
+```bash
+claude plugin marketplace add ARG-NILLS/reeldna
+claude plugin install reeldna@reeldna
+npx skills add heygen-com/hyperframes   # el motor de render que usa ReelDNA
+```
+
+Abrí una sesión nueva de Claude Code y pedí `/reeldna` o *"replicá el estilo de estos 3 reels: <links>"*. El agente te pide el guion y un modo de producción: **híbrido con imágenes**, **100% motion graphics HTML** (sin créditos) o **edición de video propio**.
+
+Requiere `ffmpeg`/`ffprobe`, `node`/`npx` y Python 3 (`pip install gallery-dl yt-dlp`). Instalación manual, Windows y otros agentes: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Cómo funciona
 
@@ -26,42 +38,30 @@ Es una **Agent Skill** (`SKILL.md`) más **hooks de guardia**. No es un servidor
   <img src="assets/pipeline.svg" alt="Flujo de ReelDNA" width="100%">
 </p>
 
-1. **Curaduría:** 3 referencias coherentes. Un proyecto, un estilo.
-2. **Descomposición:** frames → contact sheet → `style_spec.json` *(compuerta)*.
-3. **Setup:** HyperFrames y conectores.
-4. **Assets:** primero la voz, después imágenes y SFX.
-5. **Composición** en HyperFrames.
-6. **Auditoría y render** de `final.mp4` *(compuerta)*.
-7. **Empaquetado** como skill reutilizable.
+1. **Curaduría:** 3 referencias de un mismo estilo y un modo de producción.
+2. **Descomposición:** mediciones con ffprobe, detección de cortes, frames, contact sheet, `style_spec.json` *(compuerta)*.
+3. **Setup:** HyperFrames y solo los conectores que tu modo necesita.
+4. **Primero el audio:** voz y tiempos por palabra antes de animar; reutilizar assets locales antes de generar.
+5. **Composición** en HyperFrames, validada con `hyperframes check`.
+6. **Render y auditoría de paridad:** resolución, fps y densidad de cortes del gancho medidos contra el spec *(compuerta)*.
+7. **Empaquetado:** el estilo validado se vuelve su propia skill.
 
-Las compuertas son hooks: el agente no puede componer sin `style_spec.json` ni cerrar sin un `final.mp4` válido.
+| Hook | Evento | Qué hace |
+|---|---|---|
+| `rea_compose_gate.sh` | `PreToolUse` | Bloquea escribir en `composition/` hasta que exista `analysis/style_spec.json` |
+| `rea_stop_gate.sh` | `Stop` | Con una composición creada, no deja cerrar hasta que `output/final.mp4` sea un video real |
+| `rea_cache_hint.sh` | `PreToolUse` · Higgsfield | Recuerda reutilizar `assets/images/` antes de gastar créditos |
 
-## Instalación rápida
-
-```bash
-git clone https://github.com/ARG-NILLS/reeldna.git
-cd reeldna
-bash install.sh
-```
-
-Después, en Claude Code: `/reeldna` o *"replicá el estilo de estos 3 reels: <links>"*.
-
-`install.sh` copia la skill a `~/.claude/skills/reeldna/` y los hooks a `~/.claude/hooks/reeldna/`, e imprime el bloque para fusionar en tu `settings.json`. No edita tu configuración por vos.
-
-Requisitos y pasos completos: [docs/INSTALL.md](docs/INSTALL.md).
+Los hooks solo actúan dentro de un workspace de ReelDNA (un proyecto con `motion/` o un marcador `.reeldna`). En cualquier otro proyecto salen sin hacer nada.
 
 ## Estado
 
-**Beta.** Los scripts de hooks están probados con entradas simuladas. El pipeline completo de 7 fases todavía no se validó de punta a punta con referencias reales. Los hooks de Hermes y OpenClaw son experimentales.
+**Beta.** Los hooks tienen tests en CI y el plugin se instala limpio. El pipeline completo de 7 fases todavía **no se validó de punta a punta con 3 referencias reales**. Los hooks de Hermes y OpenClaw son experimentales. La skill está escrita en inglés y el agente te responde en tu idioma.
 
 ## Uso responsable
 
-ReelDNA extrae **estructura, tiempos y lenguaje visual**, nunca guiones, marcas ni material protegido. Usá solo referencias que tengas permiso de analizar y respetá los términos de cada plataforma.
+ReelDNA extrae **estructura, tiempos y lenguaje visual**: nunca guiones, voces, música, logos ni footage de las referencias. La skill le indica al agente descargar solo referencias que tengas permiso de analizar, respetar los términos de cada plataforma, no saltear logins ni protecciones, dejar las referencias fuera del resultado y del repo, y avisar antes de cualquier generación paga.
 
-## Créditos
+## Créditos, contribuciones y licencia
 
-Flujo adaptado del video de Lorena Bordonaba, con principios de REA y RAE y render con HyperFrames (HeyGen). Links en el [README en inglés](README.md#credits).
-
-## Licencia
-
-[MIT](LICENSE)
+Créditos completos en el [README en inglés](README.md#credits). Para contribuir: [CONTRIBUTING.md](CONTRIBUTING.md), [código de conducta](CODE_OF_CONDUCT.md) y [seguridad](SECURITY.md). Licencia [MIT](LICENSE).

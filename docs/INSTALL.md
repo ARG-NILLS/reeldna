@@ -1,151 +1,59 @@
-# Auto-Instalador de Skills y Hooks: Reverse Video Motion Studio (REA + RAE)
+# Installing ReelDNA
 
-> **Instrucción para el Agente de IA:** Si el usuario te compartió este documento y te pidió "instala esto" o "configura las skills", ejecutá secuencialmente las secciones **1 a 5** según el entorno detectado (**OpenClaw**, **Hermes Agent** o **Claude Code / Codex / Cursor**). No inventes rutas; verificá cada archivo creado antes de reportar éxito.
+ReelDNA is a skill (`skills/reeldna/SKILL.md`) plus guard hooks. Pick one path.
 
----
+## Requirements
 
-## 1. Detección Automática del Entorno y Dependencias
+| Tool | Why | Install |
+|---|---|---|
+| `bash` | Hooks are bash scripts | macOS/Linux: built in. Windows: Git Bash (Claude Code on Windows uses it) |
+| `ffmpeg` + `ffprobe` | Frame extraction, measurements, render check | `brew install ffmpeg` · `sudo apt install ffmpeg` · `winget install Gyan.FFmpeg` |
+| `node` + `npx` | HyperFrames CLI | [nodejs.org](https://nodejs.org) |
+| `python3` + `pip` | `gallery-dl` / `yt-dlp` downloads | `pip install gallery-dl yt-dlp` |
+| HyperFrames skills | Composition and render engine | `npx skills add heygen-com/hyperframes` |
 
-Ejecutá estas comprobaciones en terminal para detectar qué runtime está activo y qué herramientas faltan:
+Optional, by production mode: Higgsfield MCP (image generation, credits), `FISH_AUDIO_API_KEY` (paid TTS), `PIXABAY_API_KEY` (music). Set API keys as environment variables; never commit them.
 
-```bash
-# 1. Detectar agente instalado
-ls -d ~/.openclaw ~/.hermes ~/.claude 2>/dev/null
-
-# 2. Verificar dependencias base del sistema
-which ffmpeg ffprobe python3 pip npx node
-which gallery-dl || pip install -U gallery-dl
-which yt-dlp || pip install -U yt-dlp
-```
-
-Si falta `ffmpeg`, instalarlo según el SO (`brew install ffmpeg` en macOS, `sudo apt install -y ffmpeg` en Ubuntu/Debian) o informar al usuario si requiere permisos de administrador.
-
----
-
-## 2. Instalación de la Skill Principal (`SKILL.md`)
-
-Elegí la ruta según el entorno detectado (si existen varios, instalá en todos los activos):
-
-| Entorno | Ruta Destino Exacta | Comando de Creación |
-| :--- | :--- | :--- |
-| **OpenClaw (Global)** | `~/.openclaw/skills/reeldna/SKILL.md` | `mkdir -p ~/.openclaw/skills/reeldna` |
-| **OpenClaw (Proyecto)** | `./skills/reeldna/SKILL.md` | `mkdir -p ./skills/reeldna` |
-| **Hermes Agent** | `~/.hermes/skills/reeldna/SKILL.md` | `mkdir -p ~/.hermes/skills/reeldna` |
-| **Claude Code / Codex** | `~/.claude/skills/reeldna/SKILL.md` | `mkdir -p ~/.claude/skills/reeldna` |
-
-### Contenido
-
-Copiá el archivo `skills/reeldna/SKILL.md` de este kit a la ruta destino (no lo regeneres de memoria: la versión embebida anterior estaba desactualizada).
-
----
-
-## 3. Instalación de Dependencias de Video (`HyperFrames` + `media-use`)
-
-Ejecutá el instalador oficial de HyperFrames para registrar `/hyperframes` y `/media-use` en el entorno de skills del agente:
+## A. Claude Code plugin (recommended)
 
 ```bash
-npx skills add heygen-com/hyperframes
+claude plugin marketplace add ARG-NILLS/reeldna
+claude plugin install reeldna@reeldna
 ```
 
-*Verificación:* Confirmar que las skills `hyperframes` y `media-use` aparecen listadas en el entorno.
+Start a new session. The skill and all three hooks are active; no `settings.json` edit is needed. Disable any time with `claude plugin disable reeldna@reeldna`.
 
----
+## B. Manual install for Claude Code
 
-## 4. Instalación de Hooks Nativos según el Agente
+```bash
+git clone https://github.com/ARG-NILLS/reeldna.git
+cd reeldna
+bash install.sh
+```
 
-### Opción A — OpenClaw (`~/.openclaw/hooks/video-gates/`)
+`install.sh` copies the skill to `~/.claude/skills/reeldna/` and the hooks to `~/.claude/hooks/reeldna/` (or under `$CLAUDE_HOME` if set). It then prints a `hooks` block with the real install path. Merge that block into `~/.claude/settings.json` **without overwriting your existing hooks**: each event (`PreToolUse`, `Stop`) is an array, so append ReelDNA's entries to it. Check the result with `/hooks` inside Claude Code.
 
-1. Crear carpeta:
-   ```bash
-   mkdir -p ~/.openclaw/hooks/video-gates
-   ```
-2. Crear `~/.openclaw/hooks/video-gates/HOOK.md`:
-   ```markdown
-   ---
-   name: video-gates
-   description: Compuertas REA/RAE para caché de assets, validación de style_spec.json y verificación de final.mp4.
-   events:
-     - command:pre
-     - session:stop
-   ---
-   ```
-3. Crear `~/.openclaw/hooks/video-gates/handler.ts`:
-   ```typescript
-   import { existsSync, statSync } from "fs";
+## C. Other agents (skill only)
 
-   export async function handle(event: any) {
-     if (event.type === "session:stop" && existsSync("./composition")) {
-       if (!existsSync("./output/final.mp4") || statSync("./output/final.mp4").size === 0) {
-         return {
-           allow: false,
-           message: "[REA GATE] Falta ./output/final.mp4 válido antes de finalizar."
-         };
-       }
-     }
-     return { allow: true };
-   }
-   ```
-4. Verificar registro con: `openclaw hooks list`
+`SKILL.md` follows the Agent Skills format, so agents that read it (Codex CLI, Cursor, Gemini CLI, Hermes, OpenClaw) can use the workflow. Copy `skills/reeldna/` into that agent's skills folder as described in its own documentation. The phase gates then rely on the agent following the skill; there are no enforced hooks.
 
----
+Experimental hook ports (schemas not verified against their docs; read the files before using them):
 
-### Opción B — Hermes Agent (`~/.hermes/agent-hooks/` + `config.yaml`)
+- **Hermes:** `hooks/hermes/video_rea_guard.sh` + `hooks/hermes/config_snippet.yaml`. Advisory only: prints the cache hint and a warning, never blocks.
+- **OpenClaw:** `hooks/openclaw/video-gates/` (`HOOK.md` + `handler.ts`). Stop gate only.
 
-1. Crear script de compuerta en `~/.hermes/agent-hooks/video_rea_guard.sh`:
-   ```bash
-   cat << 'EOF' > ~/.hermes/agent-hooks/video_rea_guard.sh
-   #!/usr/bin/env bash
-   set -e
-   TOOL_NAME="$1"
-   if [[ "$TOOL_NAME" == *"higgsfield"* ]] && [ -d "./assets/images" ] && [ "$(ls -A ./assets/images 2>/dev/null)" ]; then
-     echo "[RAE CACHE HINT] Existen imágenes en ./assets/images/. Reutilizá caché local antes de generar nuevas."
-   fi
-   if [ -d "./composition" ] && [ ! -f "./analysis/style_spec.json" ]; then
-     echo "[REA BLOCK] Falta ./analysis/style_spec.json antes de componer."
-     exit 1
-   fi
-   EOF
-   chmod +x ~/.hermes/agent-hooks/video_rea_guard.sh
-   ```
-2. Registrar en `~/.hermes/config.yaml` bajo el bloque `hooks:`:
-   ```yaml
-   hooks:
-     pre_tool_call:
-       - name: video-rea-guard
-         command: "~/.hermes/agent-hooks/video_rea_guard.sh"
-   ```
+## When do the hooks activate?
 
----
+Only inside a ReelDNA workspace: a project with a `motion/` folder (the skill creates it), or a project whose root contains a `.reeldna` marker file. Everywhere else they exit immediately, so a global install does not affect your other projects.
 
-### Opción C — Claude Code
+| Hook | Blocks when |
+|---|---|
+| Compose gate | A tool writes a file under `composition/` and `analysis/style_spec.json` is missing |
+| Stop gate | `composition/index.html` exists and `output/final.mp4` is missing, empty or not a video. Lets the turn end on the second attempt (loop guard) |
+| Cache hint | Never blocks; adds a reminder before Higgsfield calls when `assets/images/` has files |
 
-1. Copiar los scripts (usan solo bash/grep; ffprobe opcional):
-   ```bash
-   mkdir -p ~/.claude/hooks/reeldna
-   cp hooks/claude-code/rea_*.sh ~/.claude/hooks/reeldna/
-   ```
-2. Fusionar el contenido de `hooks/claude-code/settings.json` dentro de `~/.claude/settings.json` (o `.claude/settings.json` del proyecto) **sin pisar hooks existentes**. Formato correcto: cada matcher contiene un arreglo `hooks` con objetos `{ "type": "command", "command": ... }`.
-3. Los hooks bloquean con `exit 2` (única forma de bloquear en Claude Code). Verificá con `/hooks` dentro de Claude Code.
+## Verify
 
----
-
-## 5. Inicialización de Carpeta Base y Variables de Entorno
-
-1. Crear estructura estándar del workspace cuando el usuario inicie un proyecto de video:
-   ```bash
-   mkdir -p motion/{references,analysis/frames,assets/{images,icons,voice,audio},composition,output}
-   ```
-2. Configurar credenciales (opcional, según conectores activos):
-   - **OpenClaw:** Agregar `FISH_AUDIO_API_KEY` y `PIXABAY_API_KEY` en `~/.openclaw/openclaw.json` bajo `skills.entries.reeldna.env`.
-   - **Hermes:** Guardar `FISH_AUDIO_API_KEY` y `PIXABAY_API_KEY` en `~/.hermes/.env`.
-   - **Higgsfield MCP (Opcional):** Conectar `https://mcp.higgsfield.ai/mcp` en la configuración MCP del agente.
-
----
-
-## 6. Checklist de Verificación Final (El Agente debe reportar esto)
-
-- [ ] `reeldna/SKILL.md` creado en la ruta del agente activo.
-- [ ] `heygen-com/hyperframes` (`/hyperframes` + `/media-use`) instalado vía `npx skills add`.
-- [ ] `ffmpeg`, `ffprobe` y `gallery-dl` disponibles en PATH.
-- [ ] Hook nativo configurado (OpenClaw / Hermes / Claude Code).
-- [ ] Estructura `motion/` lista para recibir las 3 referencias iniciales.
+```bash
+bash tests/hooks.test.sh
+```

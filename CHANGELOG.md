@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30 (beta)
+
+Driven by an Elephant-Goldfish review (4 fresh-context reviewers).
+
+- **Claude Code plugin:** install with `claude plugin marketplace add ARG-NILLS/reeldna` + `claude plugin install reeldna@reeldna`. Hooks are wired by `hooks/hooks.json`; no `settings.json` edit needed.
+- **Hooks only act in a ReelDNA workspace** (`motion/` or a `.reeldna` marker). Before, any project with `assets/` or `composition/` triggered them.
+- **Stop gate** fires only once `composition/index.html` exists (it used to block from the empty scaffold on). Without ffprobe it now checks the MP4 header instead of accepting any file.
+- **Compose gate** checks only the target path (it used to grep the whole tool input, including file content) and also covers `MultiEdit` and `NotebookEdit`.
+- `install.sh` prints the snippet with the real install path (honors `CLAUDE_HOME`).
+- Hermes guard is advisory (it blocked every tool, including writing the spec). OpenClaw manifest lists only the event it handles.
+- **SKILL.md in English**, with a responsible-use section, measured spec fields (`resolution`, cut density via scene detection), `npx hyperframes` commands verified against v0.8, a concrete Phase 7 packaging recipe, and Phase 1 no longer creating `composition/`.
+- `tests/hooks.test.sh` (17 cases) and GitHub Actions CI (ShellCheck, JSON, tests, installer smoke test).
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, PR template. Docs rewritten: README (plugin install, scope, honest demo caption), INSTALL (no stale inline copies), COMPATIBILITY (corrected claims).
+- Removed HyperFrames boilerplate (`demo/film/AGENTS.md`, `CLAUDE.md`).
+
 ## 0.1.1 — 2026-11-30 (beta)
 
 - Fixed: the slash command is `/reeldna` (docs said `/reverse-video`, which does not exist).

@@ -1,7 +1,6 @@
 ---
 name: video-gates
-description: Compuertas REA/RAE para caché de assets, validación de style_spec.json y verificación de final.mp4.
+description: EXPERIMENTAL ReelDNA stop gate for OpenClaw. Blocks session stop when a composition exists without a valid output/final.mp4.
 events:
-  - command:pre
   - session:stop
 ---

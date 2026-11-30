@@ -1,0 +1,13 @@
+{
+  "name": "reeldna",
+  "version": "0.2.0",
+  "description": "Reverse-engineer a reel's editing style into style_spec.json and render new videos in that style with HyperFrames. Skill + guard hooks.",
+  "author": {
+    "name": "ARG-NILLS",
+    "url": "https://github.com/ARG-NILLS"
+  },
+  "homepage": "https://github.com/ARG-NILLS/reeldna",
+  "repository": "https://github.com/ARG-NILLS/reeldna",
+  "license": "MIT",
+  "keywords": ["video", "motion-graphics", "reels", "hyperframes", "reverse-engineering", "skill", "hooks"]
+}

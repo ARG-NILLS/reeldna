@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck ffmpeg
+
+      - name: ShellCheck
+        run: shellcheck -x -S warning install.sh tests/*.sh hooks/claude-code/*.sh hooks/hermes/*.sh
+
+      - name: JSON is valid
+        run: |
+          git ls-files '*.json' | while read -r f; do
+            python3 -c 'import json,sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$f" || { echo "invalid: $f"; exit 1; }
+          done
+
+      - name: Hook behavior tests
+        run: bash tests/hooks.test.sh
+
+      - name: Installer smoke test
+        run: CLAUDE_HOME="$RUNNER_TEMP/claude" bash install.sh && test -x "$RUNNER_TEMP/claude/hooks/reeldna/rea_stop_gate.sh"
