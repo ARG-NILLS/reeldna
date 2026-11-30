@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Agent-agnostic positioning.** ReelDNA is documented as an open Agent Skill for any AI agent. Primary install is `npx skills add ARG-NILLS/reeldna` (verified for Codex, Cursor, Gemini CLI, GitHub Copilot, Antigravity, Windsurf and Claude Code; 70+ agents supported by the installer). The Claude Code plugin is the option that adds enforced gates.
+- `SKILL.md` no longer assumes Claude Code: gates are the agent's own discipline everywhere, enforced by hooks where supported; Phase 7 packaging works with any agent's skills folder or `npx skills`.
+- Banner and social preview: "a reel's editing style into a reusable skill for any AI agent", chip "Any AI agent".
+- INSTALL and COMPATIBILITY rewritten per agent, with a section on porting the gates.
+
 ## 0.2.0 — 2026-11-30 (beta)
 
 Driven by an Elephant-Goldfish review (4 fresh-context reviewers).

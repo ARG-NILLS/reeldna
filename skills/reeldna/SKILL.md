@@ -29,7 +29,7 @@ Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con
 | **REA** | Decompose without source code | Never imitate "from memory". Analyze 3 coherent references, extract frames, build `contact_sheet.png` + `style_spec.json` with observable metrics (cut rhythm, typography, palette, entrances/exits). |
 | **REA** | Verifiable behavioral parity | Abstract the visual grammar that makes the format work, then audit the final render against `style_spec.json` before delivering. |
 | **RAE** | Wrap every tool as a contract | Treat each external service (gallery-dl, Higgsfield, Fish Audio, Pixabay, HyperFrames) as a deterministic interface with inputs, outputs, auth and a local fallback. |
-| **RAE** | State and budget control via hooks | Guard hooks enforce phase order (`PreToolUse`) and a valid render before finishing (`Stop`), and remind the agent to reuse cached assets before spending credits. |
+| **RAE** | State and budget control via gates | Phase gates (enforced by hooks where the agent supports them) keep the phase order, require a valid render before finishing, and push reuse of cached assets before spending credits. |
 
 ---
 
@@ -74,13 +74,13 @@ motion/
 
 ## 4. Guard hooks
 
-The hooks are part of the ReelDNA plugin (`hooks/hooks.json`) or installed manually (`install.sh` + a `settings.json` snippet). This skill never edits the user's settings files itself; if hooks are missing, tell the user how to install them (see the repository's `docs/INSTALL.md`).
+The gates in Section 5 apply in every agent: you must respect them yourself. Agents with lifecycle hooks can also **enforce** them; today ReelDNA ships enforcement for Claude Code (plugin `hooks/hooks.json`, or `install.sh` + a `settings.json` snippet). Never edit the user's agent settings yourself; if they want enforcement, point them to the repository's `docs/INSTALL.md`. The hook names below are those of the Claude Code version.
 
 | Hook | Event / matcher | Effect |
 | :--- | :--- | :--- |
 | `rea_compose_gate.sh` | PreToolUse `Write\|Edit\|MultiEdit\|NotebookEdit` | Blocks (exit 2) writing a file under `composition/` while `analysis/style_spec.json` is missing. Only the target path is checked. |
 | `rea_cache_hint.sh` | PreToolUse `mcp__higgsfield.*` | Never blocks; reminds you to reuse `assets/images/` before spending credits. |
-| `rea_stop_gate.sh` | Stop | Once `composition/index.html` exists, blocks ending the turn (exit 2) until `output/final.mp4` exists and has a video stream (ffprobe, or an MP4 header check). If blocked and you genuinely need the user's input, explain why and end the turn again: the loop guard lets the second attempt through. |
+| `rea_stop_gate.sh` | Stop | Once `composition/index.html` exists, blocks ending the turn until `output/final.mp4` exists and has a video stream (ffprobe, or an MP4 header check). If blocked and you genuinely need the user's input, explain why and end the turn again: the loop guard lets the second attempt through. |
 
 Phases 2 and 4 checks (contact sheet, measured audio duration) are your discipline, not hooks.
 
@@ -100,7 +100,7 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 - **Gate 1:** 3 valid references confirmed + production mode chosen. Create the workspace (Section 2).
 
 ### Phase 2 — Ingest and REA decomposition
-- **Cost:** use a fast/cheap model for downloading and frame extraction if your environment supports model routing.
+- **Cost:** use a fast/cheap model or subagent for downloading and frame extraction if your agent supports model routing.
 - **Actions:**
   1. Check for `gallery-dl`, `yt-dlp` and `ffmpeg`; if missing, tell the user what you will install and install it (or ask them to).
   2. Download the 3 references into `references/` (Section 0 applies).
@@ -178,12 +178,12 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 
 ### Phase 7 — Package as a reusable skill
 - **Goal:** go from one hand-made video to dozens with the same style by invoking a skill with a new script.
-1. Create a project-scoped skill at `<project root>/.claude/skills/<style-name>/SKILL.md` (the project root, not inside `motion/`) (e.g. `motion-graphic-reel`) with:
+1. Create a project-scoped skill in your agent's project skills folder at the project root (not inside `motion/`), e.g. `.agents/skills/<style-name>/SKILL.md`, `.claude/skills/…` or `.windsurf/skills/…`; or package it in a folder and install it with `npx skills add <path>` (e.g. `motion-graphic-reel`) with:
    - frontmatter `name` and a `description` that says when to use it;
    - the validated `style_spec.json` (copied next to the SKILL.md);
    - the composition used as a template (copied next to it), and which parts change per video (script, voice, images);
    - Phases 4–6 above as its procedure, minus reference analysis.
-2. **Scope promotion:** keep it in the project until the user confirms the style works, then offer to move it to `~/.claude/skills/` so it is available everywhere.
+2. **Scope promotion:** keep it in the project until the user confirms the style works, then offer to install it user-wide (your agent's global skills folder, or `npx skills add <path> -g`) so it is available in every project.
 3. **Asset library:** keep reusable icons, textures, SFX and music in `assets/` so later videos reuse them instead of regenerating.
 
 ---

@@ -1,13 +1,17 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="ReelDNA — reverse-engineer a reel's editing style into a reusable AI agent skill" width="100%">
+  <img src="assets/banner.svg" alt="ReelDNA — reverse-engineer a reel's editing style into a reusable skill for any AI agent" width="100%">
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-14E39A?style=flat-square&labelColor=0B0D12"></a>
   <a href="https://github.com/ARG-NILLS/reeldna/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/ARG-NILLS/reeldna/ci.yml?branch=main&style=flat-square&labelColor=0B0D12&label=hook%20tests"></a>
-  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin%20%C2%B7%20skill%20%2B%20hooks-8B6CFF?style=flat-square&labelColor=0B0D12">
+  <img alt="Agent Skill: works with 70+ AI agents" src="https://img.shields.io/badge/Agent%20Skill-70%2B%20AI%20agents-8B6CFF?style=flat-square&labelColor=0B0D12">
   <img alt="Engine: HyperFrames" src="https://img.shields.io/badge/engine-HyperFrames-14E39A?style=flat-square&labelColor=0B0D12">
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-F5A524?style=flat-square&labelColor=0B0D12">
+</p>
+
+<p align="center">
+  <sub><b>Works with</b> Codex · Cursor · Gemini CLI · GitHub Copilot · Claude Code · Windsurf · Antigravity · OpenCode · Cline · Goose · Kiro · Roo · Zed · <a href="docs/COMPATIBILITY.md">and more</a></sub>
 </p>
 
 <p align="center">
@@ -21,32 +25,40 @@
 
 ---
 
-**ReelDNA** teaches your AI coding agent to watch three reference reels, extract the *grammar* that makes them work (cut rhythm, typography, palette, transitions, hook), and produce brand-new videos in that style, without a manual editor.
+**ReelDNA** teaches your AI agent to watch three reference reels, extract the *grammar* that makes them work (cut rhythm, typography, palette, transitions, hook), and produce brand-new videos in that style, without a manual editor.
 
 > **You give it:** 3 reference videos + a script.
 > **It gives you:** a contact sheet, `style_spec.json` (the style contract), a rendered `final.mp4`, and a reusable skill that makes the next video from just a new script.
 
-It is a **Claude Code plugin**: one Agent Skill (`SKILL.md`) plus three guard hooks. No MCP server, no binaries, no accounts, and ReelDNA itself collects nothing (HyperFrames has its own opt-out telemetry: `npx hyperframes telemetry`).
+It is an **open [Agent Skill](https://agentskills.io)** (`SKILL.md`), so it runs in any AI coding agent that reads skills, plus optional **guard hooks** that enforce the workflow where the agent supports them. No MCP server, no binaries, no accounts, and ReelDNA itself collects nothing (HyperFrames has its own opt-out telemetry: `npx hyperframes telemetry`).
 
 ## Install
+
+**Any AI agent** (Codex, Cursor, Gemini CLI, Copilot, Claude Code, Windsurf, Antigravity, OpenCode and 70+ more):
+
+```bash
+npx skills add ARG-NILLS/reeldna         # detects your agents and installs the skill for them
+npx skills add heygen-com/hyperframes    # the render engine ReelDNA drives
+```
+
+Pick specific agents with `-a` (e.g. `-a codex -a cursor`) or install user-wide with `-g`. The installer is the open-source [`skills` CLI](https://github.com/vercel-labs/skills).
+
+**Claude Code, with enforced gates** (adds the three hooks on top of the skill):
 
 ```bash
 claude plugin marketplace add ARG-NILLS/reeldna
 claude plugin install reeldna@reeldna
-npx skills add heygen-com/hyperframes   # the render engine ReelDNA drives
 ```
 
-Start a new Claude Code session and ask:
+Then ask your agent:
 
 ```text
 replicate the style of these 3 reels: <link> <link> <link>
 ```
 
-Or invoke it directly: `/reeldna:reeldna` with the plugin, `/reeldna` with the manual install (plugin skills are namespaced).
+The agent first asks for your script and a production mode: **hybrid with images**, **100% HTML motion graphics** (no credits), or **edit your own footage**. You can also invoke the skill by name where your agent supports it (`/reeldna`; `/reeldna:reeldna` with the Claude Code plugin).
 
-The agent first asks for your script and a production mode: **hybrid with images**, **100% HTML motion graphics** (no credits), or **edit your own footage**.
-
-Needs `ffmpeg`/`ffprobe`, `node`/`npx` and Python 3 (`pip install gallery-dl yt-dlp`). Manual install, Windows notes and other agents: [docs/INSTALL.md](docs/INSTALL.md).
+Needs `ffmpeg`/`ffprobe`, `node`/`npx` and Python 3 (`pip install gallery-dl yt-dlp`). Manual install, Windows notes and per-agent details: [docs/INSTALL.md](docs/INSTALL.md).
 
 ### Try it in 5 minutes (no downloads, no credits)
 
@@ -54,12 +66,12 @@ Skip the reference analysis and start from the example spec:
 
 ```bash
 mkdir -p motion/analysis
-curl -fsSL https://raw.githubusercontent.com/ARG-NILLS/reeldna/main/examples/style_spec.example.json   -o motion/analysis/style_spec.json
+curl -fsSL https://raw.githubusercontent.com/ARG-NILLS/reeldna/main/examples/style_spec.example.json -o motion/analysis/style_spec.json
 ```
 
-Then ask Claude Code: *"Use ReelDNA in 100% HTML motion graphics mode with the existing motion/analysis/style_spec.json and make a 10-second reel from this script: ..."*
+Then ask your agent: *"Use ReelDNA in 100% HTML motion graphics mode with the existing motion/analysis/style_spec.json and make a 10-second reel from this script: ..."*
 
-You get a vertical `motion/output/final.mp4` built from the spec, and you can watch both gates work along the way.
+You get a vertical `motion/output/final.mp4` built from the spec.
 
 ## How it works
 
@@ -75,7 +87,7 @@ You get a vertical `motion/output/final.mp4` built from the spec, and you can wa
 6. **Render + parity audit:** resolution, fps and hook cut density measured against the spec.
 7. **Package:** the validated style becomes its own skill for the next videos.
 
-The amber **gate** steps are enforced by hooks on the agent's file-writing tools and on finishing a turn. They are guardrails for a cooperative agent, not a sandbox (a shell command can still write files):
+Every agent follows the phases and gates written in `SKILL.md`. Where the agent supports lifecycle hooks (today: the Claude Code plugin), the amber **gate** steps are also **enforced** on its file-writing tools and on finishing a turn. They are guardrails for a cooperative agent, not a sandbox (a shell command can still write files):
 
 | Hook | Event | What it does |
 |---|---|---|
@@ -95,11 +107,11 @@ The hooks only act inside a ReelDNA workspace (a project with `motion/`, or a `.
 
 ```text
 reeldna/
-├── .claude-plugin/          # plugin + marketplace manifests
-├── skills/reeldna/SKILL.md  # the 7-phase workflow + rules
+├── skills/reeldna/SKILL.md  # the skill: 7-phase workflow + rules (any agent)
+├── .claude-plugin/          # Claude Code plugin + marketplace manifests
 ├── hooks/
-│   ├── hooks.json           # plugin hook wiring
-│   ├── claude-code/         # 3 guard scripts + manual settings.json snippet
+│   ├── hooks.json           # hook wiring for the Claude Code plugin
+│   ├── claude-code/         # 3 guard scripts (bash) + manual settings.json snippet
 │   ├── hermes/              # experimental
 │   └── openclaw/            # experimental
 ├── templates/               # style_spec.template.json
@@ -107,22 +119,23 @@ reeldna/
 ├── tests/hooks.test.sh      # 19 hook behavior tests
 ├── demo/film/               # the trailer's HyperFrames source
 ├── BRAND/                   # logo, palette, type
-└── install.sh               # manual install (alternative to the plugin)
+└── install.sh               # manual Claude Code install (alternative to the plugin)
 ```
 
 ## Compatibility
 
-| Agent | Skill | Hooks |
+| Agent | Skill (`npx skills add`) | Enforced gates |
 |---|---|---|
-| Claude Code | yes | yes, covered by `tests/hooks.test.sh` |
-| Codex CLI / Cursor / Gemini CLI | yes (`SKILL.md` format) | no |
-| Hermes Agent / OpenClaw | yes | experimental, schema not verified |
+| Codex · Cursor · Gemini CLI · GitHub Copilot · Antigravity · Windsurf | ✅ install verified | instructions only |
+| Claude Code | ✅ install verified (or plugin) | ✅ hooks, covered by `tests/hooks.test.sh` |
+| OpenCode · Cline · Goose · Kiro · Roo · Zed and 60+ more | ✅ supported by the installer | instructions only |
+| Hermes Agent · OpenClaw | ✅ supported by the installer | 🧪 experimental hook ports |
 
 Details: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Status, honestly
 
-**Beta.** The hooks are covered by tests and the plugin installs cleanly. The full 7-phase pipeline has **not yet been validated end-to-end on three real references**; the trailer is a single-reference demo. Real-world run reports are the most useful contribution ([template](.github/ISSUE_TEMPLATE/run_report.md)).
+**Beta.** The skill installs into every agent we tried, the hooks are covered by tests and the Claude Code plugin installs cleanly. The full 7-phase pipeline has **not yet been validated end-to-end on three real references**; the trailer is a single-reference demo. Real-world run reports are the most useful contribution ([template](.github/ISSUE_TEMPLATE/run_report.md)).
 
 ## Responsible use
 

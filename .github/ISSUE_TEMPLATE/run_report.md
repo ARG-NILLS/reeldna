@@ -5,7 +5,7 @@ title: "[run] "
 labels: run-report
 ---
 
-**Agent and version:** (e.g. Claude Code x.y)
+**Agent and version:** (e.g. Codex CLI x.y, Cursor x.y, Gemini CLI x.y, Claude Code x.y)
 **OS:**
 **Reference type:** (reel / motion graphics / own video). Do not paste copyrighted links if you are unsure.
 **Phase reached:** 1-7
