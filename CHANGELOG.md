@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-11-30 (beta)
 
+- **Run 02 narrated** with the official ReelDNA voices (Chatterbox, EN preset C, ES preset B), each line on its scene, music ducked; every clip verified alone by transcript.
+- Trailer (EN + ES) re-rendered with the draw-on fix: the mark's ring and strands now draw progressively instead of popping.
 - **Run 02** ([examples/run-02](examples/run-02/README.md)): an engraving reel built from one specific reference's style, in English and Spanish, 60 fps, with 25 CC0 images from The Met, local MusicGen music (CC-BY-NC) and editable sources. Four parity-audited iterations.
+- **Local narrator research** ([docs/voiceover](docs/voiceover/LOG.md)): Chatterbox Multilingual (MIT) on GPU, quality gate (duration + transcript + fuzzy tail cut), retimer that fits scenes to the voice, per-language presets; documented for folding into the skill.
 - Draw-on lesson: GSAP rounds `strokeDashoffset`, so `pathLength="1"` strokes pop at 50%; use `pathLength="1000"`.
 - Spanish (Latin American) versions of both videos: `assets/demo/reeldna-trailer.es.mp4` (source `demo/film-es/`) and `examples/run-01/final.es.mp4` (source `examples/run-01/composition.es/`). Same timing, cuts and audio as the originals.
 

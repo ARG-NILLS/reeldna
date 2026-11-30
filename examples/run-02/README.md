@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="final.en.mp4"><img src="render-sheet.png" alt="Frames from run-02: the ring framing an engraved eye, a full-bleed Dürer skull, word morphs, a contact sheet, measured engravings, the 3D mark, Rodin hands, a double helix over engravings, the ReelDNA lockup" width="100%"></a>
-  <br><sub><a href="final.en.mp4">final.en.mp4</a> · <a href="final.es.mp4">final.es.mp4</a> · 1080×1920 · 60 fps · 14.5 s · light mode · music + SFX</sub>
+  <br><sub><a href="final.en.mp4">final.en.mp4</a> · <a href="final.es.mp4">final.es.mp4</a> · 1080×1920 · 60 fps · 14.5 s · light mode · narrator + music + SFX</sub>
 </p>
 
 **Brief:** make a ReelDNA reel by copying the *style* of one specific Prompt Motion piece, using the repo's own resources (mark, palette, type), in English and Spanish.
@@ -62,17 +62,36 @@ v4 deliberately trades cut parity for pace (requested), so it cuts harder than t
 - **Letter-swap morphs garbled words of different widths** ("style." → "agerıt"). Fix: two complete words layered, old letters fold out and new letters unfold in.
 - Lint lessons: declare `opacity` in the *to*-vars of anything revealed from hidden; never mix a CSS `transform` with a GSAP transform tween.
 
+## Official narrator
+
+Both versions are narrated with the ReelDNA voice presets from [`docs/voiceover`](../../docs/voiceover/LOG.md): **Chatterbox Multilingual** (MIT, local GPU), English preset **C (expressive)**, Spanish preset **B (calm)**. Each line sits on its scene; the edit is unchanged (14.5 s).
+
+| Scene | English | Spanish |
+|---|---|---|
+| 0.6 s ring | Three reels in. | Tres videos. |
+| ~1.9 s copy → decode | I don't copy them. I decode them. | No copio. Descifro. |
+| 4.0 s measured shots | Every cut, measured. | (visual only) |
+| 5.5 s style → skill | Style becomes a skill. | El estilo se vuelve skill. |
+| 8.6 s helix | Then it renders, again and again. | Y se renderiza sin fin. |
+| 10.7 s any agent | Any style. Any agent. | Cualquier estilo. Cualquier agente. |
+| 13.0 s lockup | ReelDNA. | ReelDNA. (same English take, so the brand always sounds the same) |
+
+How it was made to fit: the Spanish voice is slower, so two lines were shortened, "Cada corte, medido." was dropped (the scene shows it) and the Spanish takes were sped up 12 % (`atempo`, pitch unchanged). Music ducks to 0.32 and SFX to 60 % under the voice.
+
+QA: every take passed the transcript gate; two takes still carried leftovers in the mix ("Now my…" in EN, a repeated word in ES), so they were regenerated and **every clip was re-checked alone**. On the full mix, Whisper mishears a word under the music ("Style" → "dialed") and hallucinates a repeat on the long Spanish track; the voice-only stem and the isolated segment read correctly. Placements: [`narration.en.json`](narration.en.json), [`narration.es.json`](narration.es.json).
+
 ## Audio
 
 - **Music:** generated locally with **MusicGen medium** ([`tools/gen_music.py`](tools/gen_music.py)), 3 takes; take 1 chosen for the strongest pulse (121 BPM, measured with librosa). Placed at +0.15 s so beats land on the main cuts, including the logo hit at 13.0 s. **MusicGen weights are CC-BY-NC 4.0: fine for this repo and demos, not for paid advertising.** The `.wav` is not committed.
 - **SFX:** HyperFrames' offline library (Pixabay Content License), not committed; restore as in [`demo/film/assets/sfx/CREDITS.md`](../../demo/film/assets/sfx/CREDITS.md).
-- Final mix: −14.5 LUFS, peak −1.4 dBFS.
+- Final mix with narrator: −18.0 LUFS (EN) / −16.9 LUFS (ES), peak −1.7 / −1.6 dBFS.
 
 ## Files
 
 | Path | What |
 |---|---|
-| `final.en.mp4`, `final.es.mp4` | Renders (H.264, CRF 25 for the repo) |
+| `final.en.mp4`, `final.es.mp4` | Narrated renders (H.264, CRF 25 for the repo) |
+| `narration.en.json`, `narration.es.json` | Narration lines, files and start times |
 | `composition/` | Editable HyperFrames project (EN) with the 25 images and fonts |
 | `composition.es/` | Spanish project (shares `composition/assets`; see its `assets/README.md`) |
 | `tools/build_run02.py` | Generator for both languages: `python build_run02.py en` / `es` (expects a `motion/` workspace next to it) |

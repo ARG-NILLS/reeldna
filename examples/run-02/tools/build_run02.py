@@ -359,6 +359,26 @@ SFX = [("a-pop1", "sfx_003", 0.6, 0.5), ("a-wh1", "sfx_001", 1.5, 0.55), ("a-pop
        ("a-wh5", "sfx_001", 8.6, 0.4), ("a-imp2", "sfx_004", 10.4, 0.55), ("a-pop8", "sfx_003", 11.36, 0.4), ("a-riser", "sfx_005", 2.97, 0.25),
        ("a-imp3", "sfx_004", 13.0, 0.7)]
 BGM = '      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0.15" data-duration="14.35" data-track-index="2" data-volume="0.62" data-fade-in="0.25" data-fade-out="0.9"></audio>'
+# ---- official narration (optional): motion/vo_<lang>.json -> [{"id","file","duration_s"}] ----
+VO_ANCHORS = {"v1": 0.6, "v2": 1.75, "v3": 4.0, "v4": 5.5, "v5": 8.6, "v6": 10.7, "v7": 13.0}
+vo_path = os.path.join(HERE, "motion", f"vo_{LANG}.json")
+VO = ""
+if os.path.exists(vo_path):
+    import json as _json
+    lines = _json.load(open(vo_path, encoding="utf-8"))
+    t_prev = 0.0
+    os.makedirs(os.path.join(C, "assets", "vo"), exist_ok=True)
+    tags = []
+    for n, ln in enumerate(lines):
+        st = round(max(VO_ANCHORS[ln["id"]], t_prev + 0.12), 2)
+        t_prev = st + ln["duration_s"]
+        shutil.copy(ln["file"], os.path.join(C, "assets", "vo", f'{ln["id"]}.wav'))
+        tags.append(f'      <audio id="vo-{ln["id"]}" class="clip" src="assets/vo/{ln["id"]}.wav" data-start="{st}" data-track-index="{40 + n}" data-volume="1"></audio>')
+        ln["start"] = st
+    _json.dump(lines, open(vo_path.replace(".json", ".placed.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    VO = "\n".join(tags)
+    BGM = BGM.replace('data-volume="0.62"', 'data-volume="0.32"')  # music bed ducked under the narrator
+    SFX = [(i, f, t, round(v * 0.6, 2)) for i, f, t, v in SFX]
 audio = BGM + "\n" + "\n".join(f'      <audio id="{i}" class="clip" src="assets/sfx/{f}.mp3" data-start="{t}" data-track-index="{n + 3}" data-volume="{v}"></audio>'
                   for n, (i, f, t, v) in enumerate(SFX))
 index = f"""<!doctype html>
@@ -378,6 +398,7 @@ index = f"""<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-fps="{FPS}" data-width="{W}" data-height="{H}">
 {hosts}
 {audio}
+{VO}
     </div>
     <script>
       window.__timelines["main"] = gsap.timeline({{ paused: true }});
