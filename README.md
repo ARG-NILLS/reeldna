@@ -32,6 +32,21 @@
 
 It is an **open [Agent Skill](https://agentskills.io)** (`SKILL.md`), so it runs in any AI coding agent that reads skills, plus optional **guard hooks** that enforce the workflow where the agent supports them. No MCP server, no binaries, no accounts, and ReelDNA itself collects nothing (HyperFrames has its own opt-out telemetry: `npx hyperframes telemetry`).
 
+## Made with ReelDNA
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.en.mp4"><img src="assets/demo/run02-preview.en.gif" alt="Run 02, English: engraving reel narrated by the ReelDNA voice (preview, no sound)" width="300"></a></td>
+    <td align="center" width="50%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.es.mp4"><img src="assets/demo/run02-preview.es.gif" alt="Run 02, Spanish: engraving reel narrated by the ReelDNA voice (preview, no sound)" width="300"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Run 02 · English</b> · 22 s · 9:16<br><sub><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.en.mp4">▶ Watch with sound</a></sub></td>
+    <td align="center"><b>Run 02 · Español</b> · 22 s · 9:16<br><sub><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.es.mp4">▶ Ver con sonido</a></sub></td>
+  </tr>
+</table>
+
+A vertical reel for Stories, Reels, TikTok and Shorts. The agent copied the editing style of one reference reel and rebuilt it with ReelDNA's own brand. The images are public-domain engravings from The Met, the music was generated locally with MusicGen, and the narration is a local Chatterbox voice. Each line was chosen from 8–12 takes, scored for speech quality and checked against the script. How it was made: [examples/run-02](examples/run-02/README.md).
+
 ## Install
 
 **Any AI agent** (Codex, Cursor, Gemini CLI, Copilot, Claude Code, Windsurf, Antigravity, OpenCode and 70+ more):
@@ -148,6 +163,7 @@ Creators: if you believe ReelDNA was used to copy your work rather than learn fr
 - 7-step workflow adapted from Lorena Bordonaba's [Ingeniería inversa para editar vídeos con Claude](https://www.youtube.com/watch?v=7Z8BTSx8TNs).
 - Principles from [REA](https://github.com/songshikang0111/awesome-REA-cases/blob/main/INDEX.en.md) and [RAE](https://medium.com/@technicalbot/rae-termux-reverse-engineer-any-website-793c4f8fc292).
 - The trailer is original work by ReelDNA. Its brief and shot grammar come from a public prompt in the [Prompt Motion](https://prompt-motion.com/) library ([showreel prompt by Samuel Spitz](https://prompt-motion.com/samuel-spitz-974923)); no footage, frames or audio from it are used.
+- Run 02: engravings from [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-procedures/image-resources) (CC0, [ledger](examples/run-02/image_credits.json)); music generated locally with MusicGen (CC-BY-NC weights, not redistributed); narration by [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) (MIT), run locally with its built-in voice.
 - Rendering by [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache-2.0). Trailer SFX from the HyperFrames bundled library (Pixabay Content License, not redistributed; see [CREDITS](demo/film/assets/sfx/CREDITS.md)).
 - Type: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), [Geist Mono](https://github.com/vercel/geist-font) (SIL OFL 1.1).
 

@@ -20,6 +20,21 @@
 
 Es una **[Agent Skill](https://agentskills.io) abierta** (`SKILL.md`): funciona en cualquier agente de IA que lea skills, con **hooks de guardia** opcionales que hacen cumplir el flujo donde el agente los soporta. Sin servidor MCP, sin binarios, sin cuentas, y ReelDNA no recolecta nada (HyperFrames tiene su propia telemetría desactivable: `npx hyperframes telemetry`).
 
+## Hecho con ReelDNA
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.es.mp4"><img src="assets/demo/run02-preview.es.gif" alt="Run 02, español: reel de grabados narrado por la voz de ReelDNA (vista previa, sin sonido)" width="300"></a></td>
+    <td align="center" width="50%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.en.mp4"><img src="assets/demo/run02-preview.en.gif" alt="Run 02, inglés: reel de grabados narrado por la voz de ReelDNA (vista previa, sin sonido)" width="300"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Run 02 · Español</b> · 22 s · 9:16<br><sub><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.es.mp4">▶ Ver con sonido</a></sub></td>
+    <td align="center"><b>Run 02 · English</b> · 22 s · 9:16<br><sub><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.en.mp4">▶ Watch with sound</a></sub></td>
+  </tr>
+</table>
+
+Un reel vertical para historias, Reels, TikTok y Shorts. El agente copió el estilo de edición de un reel de referencia y lo reconstruyó con la marca propia de ReelDNA. Las imágenes son grabados de dominio público de The Met, la música se generó localmente con MusicGen y la narración es una voz local de Chatterbox. Cada frase se eligió entre 8 y 12 tomas, puntuadas por calidad de voz y verificadas contra el guion. Cómo se hizo: [examples/run-02](examples/run-02/README.md).
+
 ## Instalación
 
 **Cualquier agente de IA** (Codex, Cursor, Gemini CLI, Copilot, Claude Code, Windsurf, Antigravity, OpenCode y más de 70):
