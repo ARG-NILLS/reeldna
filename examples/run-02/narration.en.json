@@ -2,50 +2,64 @@
  {
   "id": "v1",
   "file": "composition/assets/vo/v1.wav",
-  "duration_s": 1.15,
-  "text": "Three reels in.",
-  "start": 0.6
+  "duration_s": 2.16,
+  "text": "Every reel has a DNA.",
+  "start": 0.7
  },
  {
   "id": "v2",
   "file": "composition/assets/vo/v2.wav",
-  "duration_s": 1.74,
-  "text": "I don't copy them. I decode them.",
-  "start": 1.87
+  "duration_s": 1.58,
+  "text": "Don't copy it. Decode it.",
+  "start": 3.26
  },
  {
   "id": "v3",
   "file": "composition/assets/vo/v3.wav",
-  "duration_s": 1.29,
-  "text": "Every cut, measured.",
-  "start": 4.0
+  "duration_s": 3.03,
+  "text": "ReelDNA studies every frame,",
+  "start": 5.24
  },
  {
   "id": "v4",
   "file": "composition/assets/vo/v4.wav",
-  "duration_s": 2.2,
-  "text": "Style becomes a skill.",
-  "start": 5.5
+  "duration_s": 1.22,
+  "text": "measures every cut,",
+  "start": 8.67
  },
  {
   "id": "v5",
   "file": "composition/assets/vo/v5.wav",
-  "duration_s": 1.29,
-  "text": "Then it renders, again and again.",
-  "start": 8.6
+  "duration_s": 1.8,
+  "text": "and turns the style into a skill.",
+  "start": 10.29
  },
  {
   "id": "v6",
   "file": "composition/assets/vo/v6.wav",
-  "duration_s": 1.53,
-  "text": "Any style. Any agent.",
-  "start": 10.7
+  "duration_s": 1.0,
+  "text": "Build it once,",
+  "start": 12.49
  },
  {
   "id": "v7",
   "file": "composition/assets/vo/v7.wav",
-  "duration_s": 1.43,
+  "duration_s": 1.92,
+  "text": "reuse it in every new video.",
+  "start": 13.89
+ },
+ {
+  "id": "v8",
+  "file": "composition/assets/vo/v8.wav",
+  "duration_s": 1.8,
+  "text": "Any style. Any agent.",
+  "start": 16.89
+ },
+ {
+  "id": "v9",
+  "file": "composition/assets/vo/v9.wav",
+  "duration_s": 1.33,
   "text": "ReelDNA.",
-  "start": 13.0
+  "start": 19.09
  }
 ]

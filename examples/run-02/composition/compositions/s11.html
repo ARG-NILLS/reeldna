@@ -23,6 +23,8 @@
     tl.set(".m-ring, .m-rail", { strokeDashoffset: 0 }, 0);
     tl.fromTo("#s11-mark", { scale: 1.5, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.2, ease: "expo.out" }, 0);
 
-    window.__timelines["s11"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 1.1579, ease: "none" }), 0);
+    window.__timelines["s11"] = __w;
   </script>
 </template>

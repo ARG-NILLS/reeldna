@@ -2,43 +2,64 @@
  {
   "id": "v1",
   "file": "composition.es/assets/vo/v1.wav",
-  "duration_s": 1.55,
-  "text": "Tres videos.",
-  "start": 0.6
+  "duration_s": 1.57,
+  "text": "Todo reel tiene un ADN.",
+  "start": 0.7
  },
  {
   "id": "v2",
   "file": "composition.es/assets/vo/v2.wav",
-  "duration_s": 2.2,
-  "text": "No copio. Descifro.",
-  "start": 2.27
+  "duration_s": 1.79,
+  "text": "No lo copies. Descífralo.",
+  "start": 2.67
+ },
+ {
+  "id": "v3",
+  "file": "composition.es/assets/vo/v3.wav",
+  "duration_s": 2.84,
+  "text": "ReelDNA estudia cada cuadro,",
+  "start": 4.86
  },
  {
   "id": "v4",
   "file": "composition.es/assets/vo/v4.wav",
-  "duration_s": 1.25,
-  "text": "El estilo se vuelve skill.",
-  "start": 5.5
+  "duration_s": 1.04,
+  "text": "mide cada corte,",
+  "start": 8.1
  },
  {
   "id": "v5",
   "file": "composition.es/assets/vo/v5.wav",
-  "duration_s": 1.25,
-  "text": "Y se renderiza sin fin.",
-  "start": 8.6
+  "duration_s": 1.95,
+  "text": "y convierte el estilo en una skill.",
+  "start": 9.54
  },
  {
   "id": "v6",
   "file": "composition.es/assets/vo/v6.wav",
-  "duration_s": 2.34,
-  "text": "Cualquier estilo. Cualquier agente.",
-  "start": 10.7
+  "duration_s": 1.11,
+  "text": "Lo creás una vez,",
+  "start": 11.89
  },
  {
   "id": "v7",
   "file": "composition.es/assets/vo/v7.wav",
-  "duration_s": 1.43,
+  "duration_s": 1.51,
+  "text": "y lo usás en cada video nuevo.",
+  "start": 13.4
+ },
+ {
+  "id": "v8",
+  "file": "composition.es/assets/vo/v8.wav",
+  "duration_s": 2.08,
+  "text": "Cualquier estilo. Cualquier agente.",
+  "start": 16.4
+ },
+ {
+  "id": "v9",
+  "file": "composition.es/assets/vo/v9.wav",
+  "duration_s": 1.33,
   "text": "ReelDNA.",
-  "start": 13.16
+  "start": 18.88
  }
 ]

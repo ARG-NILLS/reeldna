@@ -25,6 +25,8 @@
     tl.fromTo("#s13-mark .m-rail", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 0.36, ease: "power3.inOut", stagger: 0.03 }, 0.18);
     tl.fromTo("#s13-mark .m-rung", { scale: 0 }, { scale: 1, duration: 0.2, ease: "expo.out", stagger: 0.004 }, 0.42);
 
-    window.__timelines["s13"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 1.3773, ease: "none" }), 0);
+    window.__timelines["s13"] = __w;
   </script>
 </template>

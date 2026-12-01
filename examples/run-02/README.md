@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="final.en.mp4"><img src="render-sheet.png" alt="Frames from run-02: the ring framing an engraved eye, a full-bleed Dürer skull, word morphs, a contact sheet, measured engravings, the 3D mark, Rodin hands, a double helix over engravings, the ReelDNA lockup" width="100%"></a>
-  <br><sub><a href="final.en.mp4">final.en.mp4</a> · <a href="final.es.mp4">final.es.mp4</a> · 1080×1920 · 60 fps · 14.5 s · light mode · narrator + music + SFX</sub>
+  <br><sub><a href="final.en.mp4">final.en.mp4</a> · <a href="final.es.mp4">final.es.mp4</a> · 1080×1920 · 60 fps · ~22 s narrated · light mode · narrator + music + SFX</sub>
 </p>
 
 **Brief:** make a ReelDNA reel by copying the *style* of one specific Prompt Motion piece, using the repo's own resources (mark, palette, type), in English and Spanish.
@@ -64,27 +64,31 @@ v4 deliberately trades cut parity for pace (requested), so it cuts harder than t
 
 ## Official narrator
 
-Both versions are narrated with the ReelDNA voice presets from [`docs/voiceover`](../../docs/voiceover/LOG.md): **Chatterbox Multilingual** (MIT, local GPU), English preset **C (expressive)**, Spanish preset **B (calm)**. Each line sits on its scene; the edit is unchanged (14.5 s).
+Both versions are narrated with the official ReelDNA voice presets (local **Chatterbox Multilingual**, MIT): English preset **C (expressive)**, Spanish preset **B (calm)**. One clear line per part of the film:
 
-| Scene | English | Spanish |
+| Part | English | Spanish |
 |---|---|---|
-| 0.6 s ring | Three reels in. | Tres videos. |
-| ~1.9 s copy → decode | I don't copy them. I decode them. | No copio. Descifro. |
-| 4.0 s measured shots | Every cut, measured. | (visual only) |
-| 5.5 s style → skill | Style becomes a skill. | El estilo se vuelve skill. |
-| 8.6 s helix | Then it renders, again and again. | Y se renderiza sin fin. |
-| 10.7 s any agent | Any style. Any agent. | Cualquier estilo. Cualquier agente. |
-| 13.0 s lockup | ReelDNA. | ReelDNA. (same English take, so the brand always sounds the same) |
+| Ring of images | Every reel has a DNA. | Todo reel tiene un ADN. |
+| copy? → decode. | Don't copy it. Decode it. | No lo copies. Descífralo. |
+| Pen stroke + contact sheet | ReelDNA studies every frame, | ReelDNA estudia cada cuadro, |
+| Measured shots | measures every cut, | mide cada corte, |
+| style → skıll | and turns the style into a skill. | y convierte el estilo en una skill. |
+| Construction + 3D mark | Build it once, | Lo creás una vez, |
+| Hands + helix over engravings | reuse it in every new video. | y lo usás en cada video nuevo. |
+| Black flash + Any agent | Any style. Any agent. | Cualquier estilo. Cualquier agente. |
+| Mark + lockup | ReelDNA. | ReelDNA. |
 
-How it was made to fit: the Spanish voice is slower, so two lines were shortened, "Cada corte, medido." was dropped (the scene shows it) and the Spanish takes were sped up 12 % (`atempo`, pitch unchanged). Music ducks to 0.32 and SFX to 60 % under the voice.
+**How the voice was chosen (no human listening in the loop):** 8–12 takes per line; each take scored with torchaudio's reference-free **SQUIM** estimator (PESQ + SI-SDR) and the best ones checked by a strict Whisper large-v3 transcript (every word, in order, nothing extra; invented tails cut). Chosen takes score PESQ 3.6–4.25. The brand is always the same English "Reel DNA" take (also spliced into the Spanish line), because Spanish synthesis mispronounced it ("Reeldona"). Tool: [`docs/voiceover/gen_voice_pro.py`](../../docs/voiceover/gen_voice_pro.py).
 
-QA: every take passed the transcript gate; two takes still carried leftovers in the mix ("Now my…" in EN, a repeated word in ES), so they were regenerated and **every clip was re-checked alone**. On the full mix, Whisper mishears a word under the music ("Style" → "dialed") and hallucinates a repeat on the long Spanish track; the voice-only stem and the isolated segment read correctly. Placements: [`narration.en.json`](narration.en.json), [`narration.es.json`](narration.es.json).
+**Audio-first retiming:** nine natural lines need ~16 s of speech, more than the 14.5 s cut, so the film is retimed to the voice. Each line owns a group of scenes; a group lasts max(original length, line + breath) and its scenes are **time-stretched**, not frozen (each scene timeline plays through a proxy tween). SFX are remapped through the same time warp; the riser re-aims at the lockup. Result: every line starts with its scene, and the narrated cut runs 22.0 s (EN) / 21.8 s (ES). Placements: [`narration.en.json`](narration.en.json), [`narration.es.json`](narration.es.json).
+
+**Verification:** every clip re-checked alone by transcript; the Spanish full mix transcribes word-perfect. The English full mix and voice-only stem show two stray syllables at line boundaries that do not exist in the clips themselves (each ends on its last word, no breath tail): a Whisper artefact on long sequences. Nobody has listened to the final mix yet.
 
 ## Audio
 
 - **Music:** generated locally with **MusicGen medium** ([`tools/gen_music.py`](tools/gen_music.py)), 3 takes; take 1 chosen for the strongest pulse (121 BPM, measured with librosa). Placed at +0.15 s so beats land on the main cuts, including the logo hit at 13.0 s. **MusicGen weights are CC-BY-NC 4.0: fine for this repo and demos, not for paid advertising.** The `.wav` is not committed.
 - **SFX:** HyperFrames' offline library (Pixabay Content License), not committed; restore as in [`demo/film/assets/sfx/CREDITS.md`](../../demo/film/assets/sfx/CREDITS.md).
-- Final mix with narrator: −18.0 LUFS (EN) / −16.9 LUFS (ES), peak −1.7 / −1.6 dBFS.
+- Final mix with narrator: −15.8 LUFS (EN) / −16.6 LUFS (ES), peak −1.6 / −1.5 dBFS. Music regenerated at 24 s (same prompt and seed) to cover the longer cut.
 
 ## Files
 

@@ -29,6 +29,8 @@
     tl.fromTo("#s08-r", { rotationY: 0, rotationX: 0, scale: 1 }, { rotationY: 360, rotationX: 18, scale: 1.12, duration: 0.42, ease: "power3.inOut" }, 0.46);
     tl.to("#s08-r", { rotationX: 0, scale: 1, duration: 0.02 }, 0.88);
 
-    window.__timelines["s08"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 1.6778, ease: "none" }), 0);
+    window.__timelines["s08"] = __w;
   </script>
 </template>

@@ -69,6 +69,8 @@
     tl.to(["#s02-ring", "#s02-mask"], { scale: 1, duration: 0.16, ease: "expo.out" }, 0.55);
     tl.to(["#s02-ring", "#s02-mask", "#s02-d5"], { scale: 3.4, duration: 0.17, ease: "power3.in" }, 0.93);
 
-    window.__timelines["s02"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 1.7909, ease: "none" }), 0);
+    window.__timelines["s02"] = __w;
   </script>
 </template>

@@ -26,6 +26,8 @@
     tl.fromTo("#s14-word", { clipPath: "inset(0% 100% 0% 0%)", x: -40 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.42, ease: "expo.out" }, 0.3);
     tl.fromTo("#s14-t", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.62);
 
-    window.__timelines["s14"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 1.3773, ease: "none" }), 0);
+    window.__timelines["s14"] = __w;
   </script>
 </template>

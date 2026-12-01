@@ -27,6 +27,8 @@
     tl.to("#s12-w-n .l", { scaleY: 1, opacity: 1, duration: 0.2, ease: "expo.out", stagger: 0.03 }, 0.81);
     tl.to(["#s12-a", "#s12-w-n"], { scale: 0.3, opacity: 0, duration: 0.2, ease: "power3.in" }, 1.48);
 
-    window.__timelines["s12"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 1.3053, ease: "none" }), 0);
+    window.__timelines["s12"] = __w;
   </script>
 </template>

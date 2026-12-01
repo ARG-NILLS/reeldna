@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 — 2026-11-30 (beta)
+
+- **Run 02 official narration, rebuilt.** New scene-by-scene script (EN + ES), one clear line per part of the reel.
+- **Pro take selection** ([docs/voiceover/gen_voice_pro.py](docs/voiceover/gen_voice_pro.py)): 8–12 Chatterbox takes per line, ranked by reference-free speech quality (torchaudio SQUIM: PESQ + SI-SDR), then gated by a strict Whisper large-v3 transcript check (every word in order, nothing invented; runaway tails cut).
+- **Audio-first retiming:** each line owns its scenes; a scene group stretches to fit its line (motion slows through a proxy tween, never freezes) and sound effects follow the warp.
+- Brand name always uses the same English take, also inside the Spanish lines.
+- Music regenerated at 24 s with the same prompt and seed; mixes at −15.8 / −16.6 LUFS.
+
 ## 0.4.0 — 2026-11-30 (beta)
 
 - **Run 02 narrated** with the official ReelDNA voices (Chatterbox, EN preset C, ES preset B), each line on its scene, music ducked; every clip verified alone by transcript.

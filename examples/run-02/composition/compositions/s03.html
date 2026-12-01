@@ -41,6 +41,8 @@
     tl.fromTo("#s03-u", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "expo.out" }, 0.9);
     tl.to(["#s03-g", "#s03-h", "#s03-k", "#s03-e", "#s03-c", "#s03-r"], { scale: 0, opacity: 0, duration: 0.14, ease: "power3.in", stagger: 0.025 }, 1.0);
 
-    window.__timelines["s03"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 1.6500, ease: "none" }), 0);
+    window.__timelines["s03"] = __w;
   </script>
 </template>

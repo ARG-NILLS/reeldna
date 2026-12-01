@@ -25,6 +25,8 @@
     tl.to("#s04-h", { x: -120, opacity: 0, duration: 0.2, ease: "power2.in" }, 0.5);
     tl.to("#s04-s", { scale: 2.6, rotation: 20, duration: 0.14, ease: "power3.in" }, 0.66);
 
-    window.__timelines["s04"] = tl;
+    const __w = gsap.timeline({ paused: true });
+    __w.add(tl.tweenFromTo(0, tl.duration(), { duration: tl.duration() * 2.1437, ease: "none" }), 0);
+    window.__timelines["s04"] = __w;
   </script>
 </template>

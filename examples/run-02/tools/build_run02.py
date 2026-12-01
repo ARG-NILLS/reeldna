@@ -359,26 +359,65 @@ SFX = [("a-pop1", "sfx_003", 0.6, 0.5), ("a-wh1", "sfx_001", 1.5, 0.55), ("a-pop
        ("a-wh5", "sfx_001", 8.6, 0.4), ("a-imp2", "sfx_004", 10.4, 0.55), ("a-pop8", "sfx_003", 11.36, 0.4), ("a-riser", "sfx_005", 2.97, 0.25),
        ("a-imp3", "sfx_004", 13.0, 0.7)]
 BGM = '      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0.15" data-duration="14.35" data-track-index="2" data-volume="0.62" data-fade-in="0.25" data-fade-out="0.9"></audio>'
-# ---- official narration (optional): motion/vo_<lang>.json -> [{"id","file","duration_s"}] ----
-VO_ANCHORS = {"v1": 0.6, "v2": 1.75, "v3": 4.0, "v4": 5.5, "v5": 8.6, "v6": 10.7, "v7": 13.0}
+# ---- official narration, audio-first: the cut is retimed to the voice ----
+# Each narration line owns a group of scenes. A group lasts max(original length, line + breath); its scenes are
+# time-stretched proportionally (scene timelines are played through a proxy tween, so motion slows, never freezes).
+GROUPS = [("v1", ["s02"]), ("v2", ["s03"]), ("v3", ["s04", "s05"]), ("v4", ["s06"]), ("v5", ["s07"]),
+          ("v6", ["s08"]), ("v7", ["s09", "s10"]), ("v8", ["s11", "s12"]), ("v9", ["s13", "s14"])]
+LEAD, BREATH, HOLD_END = 0.10, 0.30, 1.30
 vo_path = os.path.join(HERE, "motion", f"vo_{LANG}.json")
 VO = ""
 if os.path.exists(vo_path):
     import json as _json
-    lines = _json.load(open(vo_path, encoding="utf-8"))
-    t_prev = 0.0
+    lines = {l["id"]: l for l in _json.load(open(vo_path, encoding="utf-8"))}
+    old = {sid: (st, du) for sid, st, du, _ in S}
+    html_of = {sid: h for sid, _, _, h in S}
+    new_start, factor = {"s01": 0.0}, {"s01": 1.0}
+    t = old["s01"][1]
+    warp_pts = [(0.0, 0.0), (old["s01"][1], t)]
+    for vid, sids in GROUPS:
+        g_old = sum(old[x][1] for x in sids)
+        need = lines[vid]["duration_s"] + LEAD + BREATH + (HOLD_END if vid == "v9" else 0.0)
+        f = max(1.0, need / g_old)
+        lines[vid]["start"] = round(t + LEAD, 2)
+        for x in sids:
+            new_start[x], factor[x] = round(t, 3), f
+            t += old[x][1] * f
+            warp_pts.append((old[x][0] + old[x][1], round(t, 3)))
+    TOTAL = round(t, 2)
+
+    def warp(x):  # old absolute time -> new absolute time (piecewise linear over scene boundaries)
+        for (o0, n0), (o1, n1) in zip(warp_pts, warp_pts[1:]):
+            if o0 <= x <= o1:
+                return round(n0 + (x - o0) * (n1 - n0) / max(1e-9, o1 - o0), 3)
+        return x
+
+    S2 = []
+    for sid, st, du, h in S:
+        f = factor[sid]
+        if f > 1.0:  # play the scene's own timeline through a proxy so every tween slows by f
+            h = h.replace(f'    window.__timelines["{sid}"] = tl;',
+                          f'    const __w = gsap.timeline({{ paused: true }});\n'
+                          f'    __w.add(tl.tweenFromTo(0, tl.duration(), {{ duration: tl.duration() * {f:.4f}, ease: "none" }}), 0);\n'
+                          f'    window.__timelines["{sid}"] = __w;')
+            open(os.path.join(C, "compositions", f"{sid}.html"), "w", encoding="utf-8", newline="\n").write(h)
+        S2.append((sid, round(new_start[sid], 2), round(du * f, 2), h))
+    S = S2
+    hosts = chr(10).join(
+        f'      <div id="{sid}" class="clip" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{st}" data-duration="{du}" data-track-index="1" data-track-kind="graphics"></div>'
+        for sid, st, du, _ in S)
     os.makedirs(os.path.join(C, "assets", "vo"), exist_ok=True)
     tags = []
-    for n, ln in enumerate(lines):
-        st = round(max(VO_ANCHORS[ln["id"]], t_prev + 0.12), 2)
-        t_prev = st + ln["duration_s"]
-        shutil.copy(ln["file"], os.path.join(C, "assets", "vo", f'{ln["id"]}.wav'))
-        tags.append(f'      <audio id="vo-{ln["id"]}" class="clip" src="assets/vo/{ln["id"]}.wav" data-start="{st}" data-track-index="{40 + n}" data-volume="1"></audio>')
-        ln["start"] = st
-    _json.dump(lines, open(vo_path.replace(".json", ".placed.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    VO = "\n".join(tags)
-    BGM = BGM.replace('data-volume="0.62"', 'data-volume="0.32"')  # music bed ducked under the narrator
-    SFX = [(i, f, t, round(v * 0.6, 2)) for i, f, t, v in SFX]
+    for n, (vid, _) in enumerate(GROUPS):
+        ln = lines[vid]
+        shutil.copy(ln["file"], os.path.join(C, "assets", "vo", f"{vid}.wav"))
+        tags.append(f'      <audio id="vo-{vid}" class="clip" src="assets/vo/{vid}.wav" data-start="{ln["start"]}" data-track-index="{40 + n}" data-volume="1"></audio>')
+    _json.dump(list(lines.values()), open(vo_path.replace(".json", ".placed.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    VO = chr(10).join(tags)
+    SFX = [(i, fl, (round(new_start["s13"] + 0.1 - 10.03, 2) if i == "a-riser" else warp(tt)), round(v * 0.6, 2)) for i, fl, tt, v in SFX]
+    SFX = [x for x in SFX if x[2] >= 0]
+    BGM = (f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0.15" data-duration="{round(TOTAL - 0.15, 2)}" '
+           f'data-track-index="2" data-volume="0.32" data-fade-in="0.25" data-fade-out="1.2"></audio>')
 audio = BGM + "\n" + "\n".join(f'      <audio id="{i}" class="clip" src="assets/sfx/{f}.mp3" data-start="{t}" data-track-index="{n + 3}" data-volume="{v}"></audio>'
                   for n, (i, f, t, v) in enumerate(SFX))
 index = f"""<!doctype html>
