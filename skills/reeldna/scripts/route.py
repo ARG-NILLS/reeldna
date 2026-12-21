@@ -13,6 +13,7 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
 from direction import build_variants, digest, read_json, write_file
+import visual_craft
 
 
 ENGINES = {
@@ -21,7 +22,7 @@ ENGINES = {
     "ffmpeg": (),
     "remotion": ("node", "remotion"),
 }
-FLAGS = {"procedural", "three_d", "choreography", "captions", "historical"}
+FLAGS = {"procedural", "three_d", "choreography", "captions", "historical", "visual_craft"}
 
 
 def options(brief):
@@ -128,7 +129,7 @@ def choose_engine(opts, project, shots, found):
 
 
 def plan(brief, project, available=None):
-    """The optional inventory argument keeps tests independent of the host."""
+    """The optional inventory overrides engine probes. Guide discovery is independent."""
     if not project.is_dir():
         raise ValueError("Select an existing project directory")
     opts = options(brief)
@@ -140,6 +141,13 @@ def plan(brief, project, available=None):
     tools = set(required)
     fallback = []
     checks = ["Review the pilot at phone size and in silence.", "Decode and audit the delivered MP4."]
+    visual = visual_craft.select(opts.get("visual_craft", True), shots)
+    if visual["status"] == "selected":
+        tools.add(visual_craft.NAME)
+        checks.extend([
+            "Use Visual Craft Workflow to check the static hierarchy against the approved brand before animating.",
+            "Inspect the review frames and playback at phone size. Record the focal action, legibility and final hold.",
+        ])
     archive = {}
     if opts.get("historical"):
         required.update(("browser", "playwright"))
@@ -204,6 +212,7 @@ def plan(brief, project, available=None):
         fallback.append("Preserve the selected engine. Resolve its prerequisites before rendering.")
     return {
         **archive,
+        "visual_craft": visual,
         "schema_version": 1, "brief_sha256": digest(brief), "fps": cut["fps"], "frames": cut["frame_count"],
         "engine": engine, "reason": reason, "tools": sorted(tools), "missing": missing,
         "status": "needs_setup" if missing else "planned", "fallback": fallback,

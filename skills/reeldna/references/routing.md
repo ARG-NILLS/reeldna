@@ -40,6 +40,25 @@ Existing briefs work unchanged. Add a top-level `routing` object to express prod
 | `choreography` | Defaults to true for HyperFrames, Canvas or spatial inserts. Enable to prefer GSAP when detected. Disable for an existing timeline with its own easing. |
 | `voice` | `none` by default. `recorded` uses an approved existing track. `local` looks for Kokoro ONNX or Piper. A brand voice description alone never opts into synthesis. |
 | `captions` | Defaults to false. With speech, prefer local faster-whisper or Whisper for independent review. Otherwise plan a manual check of supplied cues. |
+| `visual_craft` | Defaults to true. Detect the optional Visual Craft Workflow. Set false to skip discovery and use ReelDNA alone. |
+
+## Visual Craft Workflow
+
+The agent automatically uses the installed `visual-craft-workflow` for visual work. Prefer the trusted host catalog, including for a visual edit without a brief. If necessary, run `python -B scripts/visual_craft.py` **from the installed ReelDNA folder** to read the available guides locally. Keep its output in the agent session. Never commit or publish it.
+
+The planner looks in the skills directories of configured Codex and Claude homes, the configured Hub's frontend-design group, then the user's Agents, Codex, Claude, Cursor, Gemini and Hermes skills. Only absolute configured homes are used. The first readable `SKILL.md` with the expected name and a body wins. The reader accepts UTF-8 Markdown up to 128 KiB per guide. It follows installed directory links and ignores reference files outside the resolved skill. It never searches the project, downloads files or runs companion code.
+
+- `visual_craft.status = selected` means local guides are available. The plan records relative guide names and zero-based review frames for shot boundaries and approved anchors. The direction CLI adds guidance to `MOTION.md` and keeps frame numbers in `analysis/tool_plan.json`.
+- `builtin` means local discovery found no usable guide. Use a trusted host-only copy if available. Otherwise follow ReelDNA's own direction.
+- `disabled` skips the companion, including host lookup. Use `{"routing":{"visual_craft":false}}` in the brief or honor a direct request to skip it.
+
+Plan selection alone does not prove the review happened. The agent applies the guides in three passes within the existing production.
+
+1. **Direction.** Check the opening and closing stills against the actual brand. Choose one focal point per beat. Check type size, contrast and safe areas with the approved copy.
+2. **Motion.** Connect each move to an action or reveal. Keep the approved anchors. Check that captions and the closing mark remain readable through transitions.
+3. **Pilot.** Inspect the listed frames that fall within the pilot, then watch the transitions muted at phone size. Record the frame, observation and correction in the style review. Inspect remaining frames on the final cut. Do not feed these notes to the blind reviewer.
+
+The companion cannot change missing prerequisites, approval requirements or the renderer. To compare the two paths, rerun the same brief with the flag off and a separate output directory. Compare `shot_plan.json` and the three variants.
 
 ## Selection order
 

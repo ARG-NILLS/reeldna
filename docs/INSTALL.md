@@ -9,6 +9,18 @@ ReelDNA is an Agent Skill (`skills/reeldna/SKILL.md`) for any AI agent, plus opt
 3. Revisá el plan automático y sus dependencias. Para HTML y SVG editables podés usar HyperFrames. Los generadores locales de [la colección](../examples/collection/) detallan sus propios requisitos. Las fuentes del kit incluyen sus licencias.
 4. Para actualizar desde 0.4.x, guardá tus cambios locales y actualizá juntos la skill y los hooks. El instalador manual conserva `settings.json`. Probá los comandos de [verificación](#verify) desde una copia del repositorio.
 
+## 0.9.0 · Visual Craft Workflow
+
+Actualizá la carpeta completa `skills/reeldna` y abrí una sesión nueva. Si ya tenés Visual Craft Workflow, se activa automáticamente en las tareas visuales. Podés seguir usando ReelDNA sola. Conservá tus perfiles privados aparte.
+
+Update the entire skill folder and start a fresh session. Visual Craft Workflow is optional and installed separately. From a checkout, inspect the [local selection](../skills/reeldna/references/routing.md#visual-craft-workflow) with this offline command.
+
+```sh
+python -B skills/reeldna/scripts/route.py tests/direction/brief.json
+```
+
+Look for `visual_craft.status` in the plan. Use `routing.visual_craft` set to false to skip it for one brief.
+
 ## 0.8.0 · Archivo animado / Historical motion
 
 Update the full skill folder. The [optional archive renderer](../skills/reeldna/references/archive.md) needs Python Playwright, Chrome and FFmpeg. Keep brand files in a private folder outside the install. Las marcas se conservan aparte y cada proyecto elige su propio perfil.

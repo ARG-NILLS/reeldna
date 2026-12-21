@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — 2026-12-21
+
+- ReelDNA automatically uses [Visual Craft Workflow](skills/reeldna/references/routing.md#visual-craft-workflow) when installed for composition, motion and pilot review.
+- The planner reports local availability and selects review frames from approved shot boundaries and anchors. The direction CLI adds visual guidance to `MOTION.md` without duplicating timing data.
+- Existing briefs work unchanged. Set `routing.visual_craft` to false to skip discovery. The standalone package contains only ReelDNA.
+
 ## 0.8.0 — 2026-12-21
 
 - Match script beats to historical CC0 works using a public vocabulary. Keep a local rights record and reuse verified images offline.

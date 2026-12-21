@@ -1,6 +1,6 @@
 # ReelDNA
 
-[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.8.0](CHANGELOG.md)
+[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.9.0](CHANGELOG.md)
 
 **Turn a brief into a video you can make again.** ReelDNA selects tools for your project, plans each shot and checks the narration, captions and exported MP4.
 
@@ -30,6 +30,7 @@ In the original, “Hablemos” disappears when Barimentum appears. The second c
 
 ## What the skill selects
 
+- **[Visual Craft Workflow](skills/reeldna/references/routing.md#visual-craft-workflow).** When installed, it guides composition, movement and the silent pilot review automatically. ReelDNA marks frames to check in the tool plan and works independently without the companion.
 - **Engine.** Honor an explicit choice or keep the existing project. New projects can use HyperFrames, Canvas or FFmpeg. ReelDNA also recognizes Remotion projects.
 - **Layers.** Select Three.js for depth and GSAP for coordinated movement. Report missing dependencies before rendering.
 - **Voice.** Check SRT timing and compare words with a transcript. Offline speech recognition is optional.

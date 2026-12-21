@@ -140,9 +140,17 @@ def build_variants(brief):
     return variants
 
 
-def motion_notes(plan):
+def motion_notes(plan, visual=None):
     brand = plan["brand"]
     assets = "\n".join(f"- {asset}" for asset in brand["assets"]) or "No assets declared."
+    review = ""
+    if visual and visual["status"] == "selected":
+        review = (
+            "\n## Visual Craft Workflow\n\n"
+            "Use the installed guides for hierarchy, motion and pilot review. Keep the approved brand and timing. "
+            "Check the opening, each action and the closing hold on a phone-sized silent preview. "
+            "Use visual_craft.review_frames in analysis/tool_plan.json and record evidence in the style review.\n"
+        )
     return (
         f'# {plan["title"]}\n\n'
         'Generated from the approved ReelDNA brief. Edit the source brief and regenerate.\n\n'
@@ -152,15 +160,16 @@ def motion_notes(plan):
         f'## Local assets\n\n{assets}\n\n'
         '## Motion\n\nUse the project timeline for playback and shot_plan.json for '
         'the approved action, framing, camera and visual proof of each shot.\n'
+        f'{review}'
     )
 
 
-def generate(brief, out):
+def generate(brief, out, visual=None):
     variants = build_variants(brief)
     chosen = variants[brief["selected"]]
     for label, variant in variants.items():
         write_file(out / "variants" / (label + ".json"), variant)
-    write_file(out / "MOTION.md", motion_notes(chosen))
+    write_file(out / "MOTION.md", motion_notes(chosen, visual))
     write_file(out / "shot_plan.json", chosen)
     return chosen
 
@@ -179,7 +188,7 @@ def main():
 
         brief = read_json(args.brief)
         selection = choose_tools(brief, args.project or args.brief.parent)
-        plan = generate(brief, args.out)
+        plan = generate(brief, args.out, selection["visual_craft"])
         write_file(args.out / "analysis/tool_plan.json", selection)
         print(json.dumps({"selected": plan["selected"], "body_sha256": plan["body_sha256"]}))
     except (OSError, ValueError) as exc:

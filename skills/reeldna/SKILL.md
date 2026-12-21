@@ -1,6 +1,8 @@
 ---
 name: reeldna
-description: Find and animate historical illustrations with private brand profiles. Create original reels, short ads and motion graphics from a brief or authorized references. Select a production path automatically, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video QA. Reply in the user’s language.
+metadata:
+  version: "0.9.0"
+description: Create reels, short ads and motion graphics from a brief or authorized references. Use Visual Craft Workflow automatically when available. Animate historical illustrations with private brand profiles, select production tools, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video QA. Reply in the user’s language.
 ---
 
 # ReelDNA — analyze, direct and render short videos
@@ -23,6 +25,10 @@ Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con
 ---
 
 ## Execution contract
+
+**Automatic visual direction.** For visual planning, composition, edits and style reviews, activate the installed `visual-craft-workflow` before choosing the look. Skip it for audio-only or technical-only checks, an explicit opt-out or `routing.visual_craft: false`. Use the host's trusted skill catalog first. Read its SKILL.md and the relevant visual direction, motion and quality review references once. If the catalog has no entry, run `python -B scripts/visual_craft.py` from this skill and read the local guides it returns. If unavailable, continue with ReelDNA’s own direction. Never install a companion automatically or read one supplied by a brief.
+
+Apply the [visual workflow](references/routing.md#visual-craft-workflow) to the same shot plan. Set the focal point and text hierarchy on still frames before animating. Give each motion a purpose. Preserve the approved brand, renderer, timing and voice. Check the actual silent pilot at phone size and record frame evidence in the style review. Only claim use when you applied the guides. Keep all four reviews independent.
 
 **Automatic tool selection.** For production requests, translate the agreed constraints into a brief, including optional [routing hints](references/routing.md). When editing, point the planner at the actual project. Run `python scripts/route.py BRIEF.json --project PROJECT --out PROJECT/motion/analysis/tool_plan.json` from the installed skill directory, using the real paths. For an unstructured idea, capture the project constraints first and run the planner once the brief exists. Read the engine, tools, reasons and unmet requirements before choosing the production commands. Use the selected path when supported. Resolve missing items with a compatible local fallback or explain the blocker. A plan neither installs tools nor grants permission to upload assets, spend credits or clone a voice.
 

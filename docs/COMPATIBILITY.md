@@ -2,6 +2,8 @@
 
 ReelDNA's core is a standard [Agent Skill](https://agentskills.io) (`SKILL.md`), so it is agent-agnostic. Enforced gates depend on each agent's hook system.
 
+**0.9.0.** [Visual Craft Workflow](../skills/reeldna/references/routing.md#visual-craft-workflow) is an optional local skill. The Python planner detects installed guides and marks review frames. The host agent applies the guides. Catalog-only skills can be used by the host even when local discovery reports `builtin`. The integration requires no new hook, package or service. Host entries below refer to ReelDNA installation only.
+
 **Alcance.** La tabla registra instalaciones previas de la skill. No certifica una producción completa en cada agente. En 0.5.0 se prueban el instalador manual, los scripts de validación y el kit SVG. Los proyectos sin HTML requieren validación directa por CLI.
 
 **Coverage.** The agent table records historical installation checks. The 0.5.0 test suite exercises the standalone tools, manual installer, SVG kit and Claude Code hook scripts. A full session in each host remains unverified. The optional OpenMotion interchange was tested at the archive module level. Desktop editing and export require separate verification.
