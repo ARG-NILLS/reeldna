@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 — 2026-12-21
+
+- Preserve approved copy, timecodes and local design overrides when preparing a new cut.
+- Simplify the bilingual gallery and verify each linked example against its captions and render audit.
+- Test the installer and the production workflow from a fresh directory.
+
 ## 0.9.0 — 2026-12-21
 
 - ReelDNA automatically uses [Visual Craft Workflow](skills/reeldna/references/routing.md#visual-craft-workflow) when installed for composition, motion and pilot review.
@@ -16,7 +22,7 @@
 
 - The direction CLI writes a [tool plan](skills/reeldna/references/routing.md) for each brief. It honors existing engines and reports missing dependencies and fallback options.
 - Check SRT timing offline. Compare text against existing transcripts or explicitly supplied local Whisper weights. Review pronunciation flags without rewriting the source.
-- Explore [EN FIN. and Firma](examples/showcase/), including a seven-second comparison, matching audio, bilingual voice variants, briefs, captions and file-bound audits.
+- Explore [EN FIN. and Firma](examples/showcase/), with bilingual voice variants, briefs, captions and file-bound audits.
 - Fresh installations exercise the planner and caption checker. Upgrade the complete skill directory together.
 
 ## 0.6.0 — 2026-12-21

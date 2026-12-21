@@ -34,7 +34,7 @@ La actualización incluye la carpeta completa. Conservá las personalizaciones l
 From a checkout / Desde el repositorio
 
 ```sh
-python -B skills/reeldna/scripts/direction.py examples/showcase/news/bucket-b/brief.json --project . --out motion
+python -B skills/reeldna/scripts/direction.py examples/showcase/news/river/brief.json --project . --out motion
 python -B skills/reeldna/scripts/check_voice.py examples/showcase/news/river/captions.srt --transcript examples/showcase/news/river/transcript.json --duration 30 --lang es
 ```
 

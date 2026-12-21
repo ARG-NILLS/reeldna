@@ -14,20 +14,6 @@
     "captions": "news/bbc/captions.srt"
   },
   {
-    "file": "03-El-balde.mp4",
-    "lang": "es",
-    "spec": "news/bucket-a/style_spec.json",
-    "audit": "news/bucket-a/audit.json",
-    "captions": "news/bucket-a/captions.srt"
-  },
-  {
-    "file": "El-balde-B.mp4",
-    "lang": "es",
-    "spec": "news/bucket-b/style_spec.json",
-    "audit": "news/bucket-b/audit.json",
-    "captions": "news/bucket-b/captions.srt"
-  },
-  {
     "file": "Firma-AR-F-1080.mp4",
     "lang": "es",
     "spec": "signature/es/style_spec.1080.json",
@@ -82,12 +68,5 @@
     "spec": "signature/en/style_spec.1440.json",
     "audit": "signature/en/Firma-US-M-1440.audit.json",
     "captions": "signature/en/M.srt"
-  },
-  {
-    "file": "Barimentum-A-B.mp4",
-    "lang": "es",
-    "spec": "comparison/style_spec.json",
-    "audit": "comparison/audit.json",
-    "captions": null
   }
 ]

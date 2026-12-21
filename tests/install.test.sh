@@ -40,12 +40,16 @@ echo '{"tool_input":{"file_path":"motion/composition/index.html"}}' |
   CLAUDE_PROJECT_DIR="$tmp" bash "$hooks/rea_compose_gate.sh"
 
 # Check routing and SRT review from the installed skill without optional models or a network.
-news=examples/showcase/news/bucket-b
+news=examples/showcase/news/river
 "$py" -B "$skill/scripts/direction.py" "$news/brief.json" --out "$tmp/plan"
 test -s "$tmp/plan/analysis/tool_plan.json"
 "$py" -B "$skill/scripts/check_voice.py" "$news/captions.srt" --lang es --duration 30 --out "$tmp/subtitles.json"
 test -s "$tmp/subtitles.json"
 test -s "$skill/references/routing.md"
+test -s "$skill/scripts/profiles.py"
+test -d "$skill/kit/profiles"
+"$py" -B "$skill/scripts/profiles.py" "unrelated request" > "$tmp/lookup.json"
+"$py" -c 'import json, sys; assert json.load(open(sys.argv[1])) == {"matched": False}' "$tmp/lookup.json"
 
 # The project must build without access to the repository's demo fonts.
 modules="${1:-node_modules}"

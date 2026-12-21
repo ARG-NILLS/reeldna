@@ -1,29 +1,19 @@
 # ReelDNA · EN FIN. and Firma
 
-[English](../../README.md) · [Español](../../README.es.md) · [All downloads](https://github.com/ARG-NILLS/reeldna/releases/tag/v0.7.0) · [Verification index](index.json)
+[English](../../README.md) · [Español](../../README.es.md) · [Verification index](index.json)
 
-Every entry includes a downloadable film, a timed brief or comparison plan and an audit of the exact file. Use these as planning examples. The briefs describe the shots without bundling proprietary fonts, model weights or editable sponsor artwork.
+Each example pairs a downloadable film with a timed brief, subtitles and an audit of the exact video file. Open a brief to see how each shot connects to the narration.
 
 ## EN FIN.
 
 ![Three original objects from the news pilots](../../assets/showcase/news.jpg)
 
-Three 30-second news sketches in Spanish. Each uses two synthetic voices, a 3D object, an original score and a 1080 × 1920 Canvas composition at 30 fps. The dialogue is scripted. These are editorial demos, not recordings of the people mentioned in the stories.
+Watch two 30-second news sketches in Spanish. Each uses two synthetic voices, a 3D object, an original score and a 1080 × 1920 Canvas composition at 30 fps. Both use scripted dialogue.
 
 | Story | Film | Project | Subtitles |
 |---|---|---|---|
 | A football result becomes a family voice note | [El audio del tío](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/01-El-audio-del-tio.mp4) | [Brief and checks](news/river/) | [ES](news/river/captions.srt) |
 | Two students turn a question back on the interviewer | [¿Quién entrevistó a quién?](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/02-Quien-entrevisto-a-quien.mp4) | [Brief and checks](news/bbc/) | [ES](news/bbc/captions.srt) |
-| A tool demonstration leads to a sponsor break | [El balde · A](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/03-El-balde.mp4) | [Brief and checks](news/bucket-a/) | [ES](news/bucket-a/captions.srt) |
-| Keep the action visible with the brand | [El balde · B](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/El-balde-B.mp4) | [Brief and checks](news/bucket-b/) | [ES](news/bucket-b/captions.srt) |
-
-### Compare the endings
-
-[![Original and revised Barimentum end cards](../../assets/showcase/comparison.jpg)](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/Barimentum-A-B.mp4)
-
-[Watch both endings together](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/Barimentum-A-B.mp4) · [Frame timing](comparison/timing.json) · [Evidence](comparison/evidence.json) · [Motion recipe](../../skills/reeldna/references/ad-break.md)
-
-Only the ad at 23–30 seconds was recomposed. The decoded first 690 frames and the complete AAC payload match. B keeps the brand, service and invitation together through the last 48 frames of the animation. Compression can change individual pixel values. The button is part of the artwork. The demonstration reports neither audience recall nor sales.
 
 ## Firma
 
@@ -40,19 +30,19 @@ Compare voices over one 15-second edit per language at 60 fps. The AR variants u
 
 ## Try the workflow
 
-From a repository checkout with Python 3.10+ and FFmpeg on PATH, run the following commands. Download the B file first for the last command.
+From a repository checkout with Python 3.10+ and FFmpeg on PATH, run the following commands. For the last command, download *El audio del tío* to the repository root first.
 
 ```sh
-python -B skills/reeldna/scripts/direction.py examples/showcase/news/bucket-b/brief.json --project . --out motion
-python -B skills/reeldna/scripts/check_voice.py examples/showcase/news/bucket-a/captions.srt --transcript examples/showcase/news/bucket-a/transcript.json --lang es --duration 30
-python -B skills/reeldna/scripts/audit_render.py verify El-balde-B.mp4 --lang es --spec examples/showcase/news/bucket-b/style_spec.json --audit examples/showcase/news/bucket-b/audit.json
+python -B skills/reeldna/scripts/direction.py examples/showcase/news/river/brief.json --project . --out motion
+python -B skills/reeldna/scripts/check_voice.py examples/showcase/news/river/captions.srt --transcript examples/showcase/news/river/transcript.json --lang es --duration 30
+python -B skills/reeldna/scripts/audit_render.py verify 01-El-audio-del-tio.mp4 --lang es --spec examples/showcase/news/river/style_spec.json --audit examples/showcase/news/river/audit.json
 ```
 
-Read `motion/analysis/tool_plan.json` for the engine choice and missing dependencies. The second command should report two differences. Listening to the narration confirmed the voseo in “barrés” and the intended spelling of “Bluesky”. The review preserves both captions. These are machine transcripts of our own synthetic dialogue.
+Read `motion/analysis/tool_plan.json` for the engine choice and missing dependencies. The second command checks all 12 cues against the supplied transcript. It should report `matched`. Listen to the dialogue to check pronunciation and timing.
 
 ## Sources and production notes
 
 - EN FIN. uses a prompt by [Baran Robin](https://prompt-motion.com/baran-robin-12a52b) and the format of Argentine satirical journalism as creative references. No footage, music, marks or presenter voices from a television show were reused.
-- Reported events and figures come from [AFA](https://www.afa.com.ar/es/posts/river-vencio-4-0-a-belgrano-y-se-consagro-con-el-titulo-del-trofeo-de-campeones-2026), [NPR via Texas Public Radio](https://www.tpr.org/2026-12-16/a-bbc-interview-with-2-schoolgirls-in-1971-has-gone-viral-heres-why) and [WIRED](https://www.wired.com/story/multipail-creator-has-big-plans-for-his-viral-bucket/). The chat is fictional. The blue bucket is an illustrative model. The Barimentum demonstration is separate from the manufacturer.
+- Reported events and figures come from [AFA](https://www.afa.com.ar/es/posts/river-vencio-4-0-a-belgrano-y-se-consagro-con-el-titulo-del-trofeo-de-campeones-2026) and [NPR via Texas Public Radio](https://www.tpr.org/2026-12-16/a-bbc-interview-with-2-schoolgirls-in-1971-has-gone-viral-heres-why). The family chat is fictional.
 - Firma draws on [the engraving prompt](https://prompt-motion.com/lexnlin-038035) and [The Met Open Access ledger](../run-02/image_credits.json). The ReelDNA mark was modeled in Three.js. Both productions use original scores and sound effects.
 - The repository license covers the code. Brand identities, third-party names and any separately licensed assets retain their respective rights. Use your own identity and cleared assets when adapting a brief.

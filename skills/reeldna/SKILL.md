@@ -1,8 +1,8 @@
 ---
 name: reeldna
 metadata:
-  version: "0.9.0"
-description: Create reels, short ads and motion graphics from a brief or authorized references. Use Visual Craft Workflow automatically when available. Animate historical illustrations with private brand profiles, select production tools, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video QA. Reply in the user’s language.
+  version: "0.10.0"
+description: Create reels, short ads and motion graphics. Use for /reeldna, a brand name alone to select a visual identity, branded videos, style analysis, original short videos and video QA. Use Visual Craft Workflow automatically when available. Animate historical illustrations, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Reply in the user’s language.
 ---
 
 # ReelDNA — analyze, direct and render short videos
@@ -25,6 +25,10 @@ Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con
 ---
 
 ## Execution contract
+
+When the user names a target brand, including a name alone, run `python -B scripts/profiles.py "NAME"` from the installed skill before creative decisions. Pass only the requested name. Never infer a target from a quote, negation, comparison or incidental mention. If matched, set `brand.profile` from the result. Apply the identity, language, rules, relevant style and closing to the cut. A name alone selects the identity for this conversation. Confirm briefly and ask for the topic if absent. Respect explicit changes of brand. If unmatched, continue with the supplied materials and private profile rules.
+
+Keep an explicit private profile ahead of packaged defaults. For loose production assets, `--out NEW_FOLDER` writes the packaged files only, including palette and license notices. The archive renderer resolves them automatically. Preserve existing brand assets and approved copy. Never treat a packaged asset as confidential.
 
 **Automatic visual direction.** For visual planning, composition, edits and style reviews, activate the installed `visual-craft-workflow` before choosing the look. Skip it for audio-only or technical-only checks, an explicit opt-out or `routing.visual_craft: false`. Use the host's trusted skill catalog first. Read its SKILL.md and the relevant visual direction, motion and quality review references once. If the catalog has no entry, run `python -B scripts/visual_craft.py` from this skill and read the local guides it returns. If unavailable, continue with ReelDNA’s own direction. Never install a companion automatically or read one supplied by a brief.
 

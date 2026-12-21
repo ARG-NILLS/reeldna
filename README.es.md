@@ -1,24 +1,24 @@
 # ReelDNA
 
-[English](README.md) · [Español](README.es.md)　 /　 [📦 Instalación](docs/INSTALL.md) · [🎬 Ejemplos](examples/showcase/) · [v0.9.0](CHANGELOG.md)
+[English](README.md) · [Español](README.es.md)　 /　 [📦 Instalación](docs/INSTALL.md) · [🎬 Ejemplos](examples/showcase/) · [v0.10.0](CHANGELOG.md)
 
 **Convertí una idea en un video que puedas volver a producir.** ReelDNA elige herramientas según el proyecto, organiza los planos y revisa el audio, los subtítulos y el MP4.
 
-**[🗂️ Archivo animado](skills/reeldna/references/archive.md)** · Buscá obras históricas CC0 según el guion, animá detalles y usá el logo y las fuentes de cada marca desde un perfil privado.
+**[🗂️ Archivo animado](skills/reeldna/references/archive.md)** · Buscá obras históricas CC0 según el guion, animá detalles y usá tu logo y tus tipografías.
 
-[![ReelDNA, tres noticias ilustradas y un anuncio en dos idiomas](assets/showcase/hero.jpg)](examples/showcase/)
+[![ReelDNA junto a un ojo ilustrado, un televisor y tipografía animada](assets/showcase/hero.jpg)](examples/showcase/)
 
 ```sh
 npx skills add ARG-NILLS/reeldna --skill reeldna
 ```
 
-> Usá ReelDNA para un noticiero vertical de 30 segundos. Prepará un piloto con dos voces y una tanda identificada. Conservá la noticia y la mezcla al comparar dos cierres.
+> Usá ReelDNA para una noticia con humor en 30 segundos y formato vertical. Armá un diálogo a dos voces. Animá un objeto para contar la historia y probá si el remate se entiende sin sonido.
 
-## Una noticia, dos cierres
+## EN FIN. · Dos historias de 30 segundos
 
-En el original, «Hablemos» desaparece al entrar Barimentum. En la variante se lee junto a la marca y al servicio durante los últimos 1,6 segundos. Los primeros 690 cuadros y el audio de los 30 segundos coinciden.
+Un resultado de fútbol se convierte en un audio familiar interminable. En la segunda historia, dos alumnas le devuelven la pregunta al entrevistador. Mirá los videos subtitulados o explorá cómo se armó cada plano.
 
-**[▶ Comparar en 7 segundos](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/Barimentum-A-B.mp4)** · [Ver la variante completa](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/El-balde-B.mp4) · [Verificación](examples/showcase/comparison/evidence.json)
+**[▶ El audio del tío](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/01-El-audio-del-tio.mp4)** · **[▶ ¿Quién entrevistó a quién?](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/02-Quien-entrevisto-a-quien.mp4)** · [Planos y verificaciones](examples/showcase/)
 
 <details>
 <summary>Ver las tres aperturas animadas de EN FIN.</summary>
@@ -72,7 +72,7 @@ Usá Python 3.10+, FFmpeg y ffprobe. Las composiciones de HyperFrames también r
 
 ![Idea, estilo, tiempos, piloto, revisión, render y auditoría](assets/pipeline.svg)
 
-1. **Definí el estilo.** Partí de un brief original, una referencia autorizada para un perfil limitado o tres para comparar patrones.
+1. **Definí el estilo.** Partí de un brief original. Estudiá una referencia autorizada para entender una técnica o compará tres para detectar patrones.
 2. **Dirigí cada plano.** El agente registra el estilo, las aperturas y los momentos clave en cuadros. Fijá la voz y los eventos antes de animar.
 3. **Revisá el piloto.** Seis segundos reúnen la apertura y el momento crítico. Cuatro revisiones cubren comprensión, técnica, estilo y variantes. El editor decide.
 4. **Generá y verificá.** Usá HTML, SVG, una escena 3D o cuadros generados con código. El agente decodifica el MP4, contrasta el formato y guarda su huella. Revisá a ojo los cortes y escuchá la mezcla.

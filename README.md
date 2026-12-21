@@ -1,24 +1,24 @@
 # ReelDNA
 
-[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.9.0](CHANGELOG.md)
+[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.10.0](CHANGELOG.md)
 
 **Turn a brief into a video you can make again.** ReelDNA selects tools for your project, plans each shot and checks the narration, captions and exported MP4.
 
-**[🗂️ Historical motion](skills/reeldna/references/archive.md)** · Match script beats to CC0 museum works, animate details and use local fonts and logos. Keep private identity files outside Git.
+**[🗂️ Historical motion](skills/reeldna/references/archive.md)** · Match script beats to CC0 museum works, animate details and use your own fonts and logo.
 
-[![ReelDNA, three illustrated news stories and a bilingual campaign](assets/showcase/hero.jpg)](examples/showcase/)
+[![ReelDNA surrounded by an illustrated eye, a television and animated type](assets/showcase/hero.jpg)](examples/showcase/)
 
 ```sh
 npx skills add ARG-NILLS/reeldna --skill reeldna
 ```
 
-> Use ReelDNA for a 30-second vertical news pilot with two voices and a clearly labeled ad break. Compare two endings while keeping the story and soundtrack fixed.
+> Use ReelDNA for a 30-second vertical news sketch. Write a dialogue for two voices. Animate one object to tell the story and check that the punchline works on mute.
 
-## One story, two endings
+## EN FIN. · Two 30-second stories
 
-In the original, “Hablemos” disappears when Barimentum appears. The second cut holds the invitation, brand and service together for the last 1.6 seconds. The first 690 decoded frames and all 30 seconds of audio match.
+A football result turns into an endless family voice note. In the second story, two schoolgirls turn the tables on an interviewer. Watch the Spanish dialogue with captions or open the shot plans.
 
-**[▶ Watch the seven-second comparison](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/Barimentum-A-B.mp4)** · [Full second cut](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/El-balde-B.mp4) · [Verification](examples/showcase/comparison/evidence.json)
+**[▶ The voice note](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/01-El-audio-del-tio.mp4)** · **[▶ The interview](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/02-Quien-entrevisto-a-quien.mp4)** · [Shot plans and checks](examples/showcase/)
 
 <details>
 <summary>Preview the three animated EN FIN. openings</summary>
@@ -72,7 +72,7 @@ Use Python 3.10+, FFmpeg and ffprobe. Editable HyperFrames projects also use Nod
 
 ![Brief, style, timing, pilot, review, render and audit](assets/pipeline.svg)
 
-1. **Define the look.** Start with a brief, one authorized reference for a limited profile, or three to measure shared patterns.
+1. **Define the look.** Start with an original brief. Study one authorized reference for a specific technique or compare three to find shared patterns.
 2. **Direct each shot.** Record the style, three possible openings and frame anchors. Settle narration and cues before animating.
 3. **Review a pilot.** A six-second edit pairs the opening with a critical moment. Four reviewers cover comprehension, technical integrity, style and alternatives. The editor decides.
 4. **Render and verify.** Use HTML, SVG, a 3D insert or locally generated frames. Decode the MP4, compare its format and store a checksum. Inspect the cuts and listen to the mix.

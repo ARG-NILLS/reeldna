@@ -132,8 +132,8 @@ def plan(brief, project, available=None):
     """The optional inventory overrides engine probes. Guide discovery is independent."""
     if not project.is_dir():
         raise ValueError("Select an existing project directory")
-    opts = options(brief)
     cut = build_variants(brief)[brief["selected"]]
+    opts = options(dict(brief, brand=cut["brand"]))
     shots = cut["shots"]
     found = inventory(project) if available is None else set(available)
     engine, reason = choose_engine(opts, project, shots, found)
@@ -156,7 +156,7 @@ def plan(brief, project, available=None):
             "historical": True,
             "archive": {
                 "provider": "Cleveland Museum of Art", "license": "CC0",
-                "brand": "brand.profile" if brief["brand"].get("profile") else "--profile",
+                "brand": "brand.profile" if cut["brand"].get("profile") else "--profile",
                 "renderer": "canvas", "as_insert": engine != "canvas",
                 "steps": ["archive.py plan", "archive.py fetch", "archive.py render"],
             },
@@ -171,7 +171,7 @@ def plan(brief, project, available=None):
         if not {"browser", "playwright"} <= found:
             fallback.append("Resolve Python Playwright and browser availability before rendering archive shots.")
     candidates = [s["id"] for s in shots if s.get("candidate_3d")]
-    has_model = any(Path(p).suffix.lower() in (".glb", ".gltf") for p in brief["brand"]["assets"])
+    has_model = any(Path(p).suffix.lower() in (".glb", ".gltf") for p in cut["brand"]["assets"])
     spatial = opts.get("three_d", bool(candidates) or has_model)
     if spatial:
         tools.update(("three", "browser"))

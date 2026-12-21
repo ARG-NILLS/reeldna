@@ -6,7 +6,6 @@ sent to the museum on fetch. Images and provenance stay in the project.
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import sys
@@ -16,6 +15,8 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
 from archive_search import ArchiveError, search
+import profiles
+from profiles import local_profile as profile_path
 
 # The model can also supply a noun from this vocabulary per shot. Never
 # interpolate a caption, person, brand name or client identifier in a URL.
@@ -52,7 +53,6 @@ THEMES = (
 )
 MOTIONS = ("echo", "focus", "retrieve", "match")
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
-SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 NO_REPO = r"\b(?:github|gitlab|repositorio|repository|repo|reeldna|hindsight)\b|https?://|www\."
 
 
@@ -75,16 +75,6 @@ def sha(p):
 def words(text):
     plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return set(re.findall("[a-z]+", plain))
-
-
-def profile_path(slug):
-    if not isinstance(slug, str) or not SLUG.fullmatch(slug):
-        raise ValueError("Choose an explicit brand slug or use --profile")
-    home = Path(os.environ.get("REELDNA_BRANDS", Path.home() / ".reeldna" / "brands"))
-    slug = read(home / "aliases.json").get(slug, slug) if (home / "aliases.json").exists() else slug
-    if not isinstance(slug, str) or not SLUG.fullmatch(slug):
-        raise ValueError("Invalid brand alias")
-    return home / slug / "profile.json"
 
 
 def local(root, name, kinds):
@@ -231,7 +221,14 @@ def main():
     if not args.brief or not args.out:
         parser.error("Provide BRIEF.json and --out PROJECT")
     brief = read(args.brief)
-    path = args.profile or profile_path(brief.get("brand", {}).get("profile"))
+    if args.profile:
+        return produce(args, brief, args.profile)
+    brand = profiles.defaults(brief.get("brand", {}))
+    with profiles.resolve(brand.get("profile")) as path:
+        return produce(args, brief, path)
+
+
+def produce(args, brief, path):
     brand = load_brand(path)
     root = args.out.resolve()
     config = plan(brief, brand)

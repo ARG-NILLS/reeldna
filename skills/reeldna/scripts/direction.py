@@ -8,6 +8,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path, PureWindowsPath
+import profiles
 
 LABELS = "ABC"
 
@@ -120,7 +121,7 @@ def build_variants(brief):
     if shots[0]["copy"] != openings[LABELS.index(selected)]:
         raise ValueError("Selected opening conflicts with approved copy")
     plan = {
-        "schema_version": 1, "title": brief.get("title"), "brand": brief.get("brand"),
+        "schema_version": 1, "title": brief.get("title"), "brand": profiles.defaults(brief.get("brand")),
         "fps": fps, "frame_count": duration, "body_sha256": digest(shots[1:]),
     }
     for field in ("language", "selection_reason"):

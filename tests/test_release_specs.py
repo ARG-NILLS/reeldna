@@ -40,15 +40,13 @@ class PublishedAudits(unittest.TestCase):
     def test_showcase(self):
         folder = EXAMPLES / "showcase"
         entries = json.loads((folder / "index.json").read_bytes())
-        self.assertEqual(len({row["file"] for row in entries}), 13)
+        self.assertEqual(len(entries), 10)
+        self.assertEqual(len({row["file"] for row in entries}), len(entries))
+        audits = {path.relative_to(folder).as_posix() for path in folder.rglob("*audit.json")}
+        self.assertEqual({row["audit"] for row in entries}, audits)
+        gallery = (folder / "README.md").read_text(encoding="utf-8")
         for row in entries:
             with self.subTest(film=row["file"]):
                 self.check_binding(folder / row["audit"], folder / row["spec"], Path(row["file"]).stem)
-                if row["captions"]:
-                    self.assertTrue((folder / row["captions"]).is_file())
-        diff = json.loads((folder / "comparison/evidence.json").read_bytes())
-        self.assertEqual(diff["same_first_frames"], 690)
-        self.assertIs(diff["all_aac_packets_identical"], True)
-        for key, variant in (("original_sha256", "bucket-a"), ("variant_sha256", "bucket-b")):
-            audit = json.loads((folder / "news" / variant / "audit.json").read_bytes())
-            self.assertEqual(diff[key], audit["sha256"])
+                self.assertTrue((folder / row["captions"]).is_file())
+                self.assertIn("/" + row["file"] + ")", gallery)
