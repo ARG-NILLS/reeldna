@@ -11,7 +11,7 @@
     {
       "name": "reeldna",
       "source": "./",
-      "description": "Turn references or an original brief into a shot plan, an editable HyperFrames project and an audited MP4.",
+      "description": "Turn references or an original brief into a shot plan, an editable HyperFrames or Three.js scene and an audited MP4.",
       "category": "media",
       "homepage": "https://github.com/ARG-NILLS/reeldna"
     }

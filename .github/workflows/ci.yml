@@ -15,8 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Install tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck ffmpeg
+      - name: Install missing tools
+        run: |
+          packages=()
+          command -v shellcheck >/dev/null || packages+=(shellcheck)
+          command -v c++ >/dev/null || packages+=(g++)
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            packages+=(ffmpeg)
+          fi
+          if (( ${#packages[@]} )); then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends "${packages[@]}"
+          fi
 
       - name: ShellCheck
         run: shellcheck -x -S warning install.sh tests/*.sh hooks/claude-code/*.sh hooks/hermes/*.sh
@@ -31,6 +41,30 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned composition dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kit" --ignore-scripts --no-audit --no-fund \
+            gsap@3.15.1 three@0.187.0 esbuild@0.25.12
+
+      - name: Reproduce particle preset with C++17
+        working-directory: skills/reeldna/kit/studio3d/particles
+        run: |
+          c++ -std=c++17 -O2 -Wall -Wextra preset.cpp -o "$RUNNER_TEMP/preset"
+          python -B test_preset.py "$RUNNER_TEMP/preset"
+
+      - name: Bundle both Three.js scenes and test particle animation without a GPU
+        run: |
+          studio=skills/reeldna/kit/studio3d
+          modules="$RUNNER_TEMP/kit/node_modules"
+          node "$studio/build.mjs" "$studio/demo.mjs" "$RUNNER_TEMP/demo.js" "$modules"
+          node "$studio/build.mjs" examples/megaphone/stage.mjs "$RUNNER_TEMP/stage.js" "$modules"
+          node "$studio/build.mjs" "$studio/particles/test.mjs" "$RUNNER_TEMP/particles.js" "$modules"
+          node "$RUNNER_TEMP/particles.js"
+
       - name: Production workflow tests
         run: |
           python -m pip install numpy opencv-python-headless
@@ -40,6 +74,4 @@ jobs:
         run: bash tests/hooks.test.sh
 
       - name: Fresh install and offline SVG composition
-        run: |
-          npm install --prefix "$RUNNER_TEMP/kit" --ignore-scripts --no-audit --no-fund gsap@3.15.1
-          bash tests/install.test.sh "$RUNNER_TEMP/kit/node_modules"
+        run: bash tests/install.test.sh "$RUNNER_TEMP/kit/node_modules"

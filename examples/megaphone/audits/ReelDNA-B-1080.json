@@ -1,0 +1,29 @@
+{
+  "file": "ReelDNA-B-1080.mp4",
+  "sha256": "28ba3d38cd2f540e2c47fb8c4de7558e1d208b021476d44b44246818c636f121",
+  "decoded": true,
+  "frames": 450,
+  "duration_sec": 15.0,
+  "resolution": "1080x1920",
+  "fps": 30.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    3.0,
+    9.0
+  ],
+  "cuts": 2,
+  "hook_cuts": 0,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 0.13333333333333333,
+  "lang": "es",
+  "hyperframes": "external",
+  "inputs": {
+    "spec": "6ad7d7f54d0193fb77292e12208a9a409179c291503062d56b85594abb6a7d64"
+  },
+  "status": "technical_pass"
+}

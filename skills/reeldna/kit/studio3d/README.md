@@ -2,6 +2,14 @@
 
 Use this small browser scene to check a GPU, inspect a portable animation or preview an effect before committing to a full shoot. The example models a megaphone, exports a binary glTF, loads that GLB back, then animates the imported model against a TSL sound wave. Everything renders locally. The existing SVG and baked WebGL paths remain available.
 
+## Ready-made examples
+
+- [Mika viewer](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Studio-3D.html) and [animated character](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Mika.glb).
+- [Megaphone viewer](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Three.html) and [animated megaphone](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Megaphone.glb).
+- [C++17 particle preset](particles/README.md) for the Mika scene. The viewer reads the bundled JSON, so a compiler is optional.
+
+Download the HTML files and open them locally. Each viewer includes the dependencies it needs.
+
 ## Run the example
 
 Start in this directory, in a fresh working copy. Node.js, Chrome and Python 3.10+ are required for the automated check. A virtual environment keeps the test packages separate. Use your own local paths if dependencies are already installed.

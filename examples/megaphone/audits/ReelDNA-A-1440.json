@@ -1,0 +1,29 @@
+{
+  "file": "ReelDNA-A-1440.mp4",
+  "sha256": "0743a20bdecab232a818ee8148f9d06156ad790fecb3e069e8dfdfe80ef6c9d0",
+  "decoded": true,
+  "frames": 450,
+  "duration_sec": 15.0,
+  "resolution": "1440x2560",
+  "fps": 30.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    3.0,
+    9.0
+  ],
+  "cuts": 2,
+  "hook_cuts": 0,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 0.13333333333333333,
+  "lang": "es",
+  "hyperframes": "external",
+  "inputs": {
+    "spec": "58b19f657f3ad6ecf0b44c74b93a1825e15761ef23ae5cff065c25729300e049"
+  },
+  "status": "technical_pass"
+}

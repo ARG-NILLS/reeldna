@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-21
+
+- Explore [Mika and the two Story openings](examples/megaphone/). Download the Spanish campaign, editable sound, captions and ProRes masters from the release.
+- Build interactive scenes with Three.js, WebGPU, WebGL 2 fallback and a TSL shader. Export the character and megaphone as self-contained animated GLBs.
+- Regenerate a deterministic 220-particle preset with optional C++17 tooling. CI now compiles the generator, checks its output and bundles both scenes.
+- Rebuilt the Collection 01 audits using the LF specifications stored in Git. The original MP4 downloads are unchanged. Regression tests check the published specification hashes.
+
 ## 0.5.0 — 2026-12-21
 
 - Analyze one authorized reference or a coherent set of three. Keep measured observations separate from original creative targets. The migration tool preserves existing style profiles.

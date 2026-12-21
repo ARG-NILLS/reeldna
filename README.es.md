@@ -1,8 +1,22 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="ReelDNA · Motion design agent skill"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.es.md">Español</a>　 /　 <a href="docs/INSTALL.md">Instalación</a> · <a href="examples/collection/">Proyectos</a> · <a href="https://github.com/ARG-NILLS/reeldna/releases/tag/v0.5.0">v0.5.0</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.es.md">Español</a>　 /　 <a href="docs/INSTALL.md">Instalación</a> · <a href="examples/collection/">Proyectos</a> · <a href="https://github.com/ARG-NILLS/reeldna/releases/tag/v0.6.0">v0.6.0</a></p>
 
 **ReelDNA** convierte una idea o un estilo de edición en un video que podés volver a producir. Tu agente prepara el guion por planos, compara aperturas y verifica el MP4 final.
+
+## Studio 3D · Mika
+
+[![Mika con su megáfono en el visor 3D de ReelDNA](assets/studio/mika.png)](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Studio-3D.html)
+
+**[Descargá el visor](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Studio-3D.html)** y abrilo en el navegador. Girá el personaje, probá los efectos y exportá el modelo animado. También podés [descargar el GLB](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Mika.glb) directamente.
+
+### Dos aperturas para una misma campaña
+
+[![Cinco planos de la historia de ReelDNA](assets/studio/stories.jpg)](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-B-1440.mp4)
+
+Cada historia dura 15 segundos. Cambian la pregunta inicial y la primera línea de voz. Los últimos 12 segundos muestran los mismos ejemplos y la misma invitación.
+
+[Historia A · ¿Otra vez de cero?](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-A-1440.mp4) · [Historia B · ¿Y si tu reel ya tuviera estilo?](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-B-1440.mp4) · [Código y descargas](examples/megaphone/) · [Kit 3D](skills/reeldna/kit/studio3d/)
 
 ## Colección 01 · Tres campañas ficticias
 
@@ -14,10 +28,6 @@ Cada pieza dura 12 segundos. Abrí la vista previa para descargar el video con s
 </table>
 
 1080 × 1920 · 30 fps · Música original · [Descargas y auditorías](examples/collection/)
-
-## Probá el estudio 3D
-
-Girá el personaje, exportá un GLB animado y compará dos aperturas para Stories. [Mika](examples/megaphone/) · [Three.js · WebGPU · WebGL 2 · TSL](skills/reeldna/kit/studio3d/) · [C++17](skills/reeldna/kit/studio3d/particles/)
 
 ## Instalación
 

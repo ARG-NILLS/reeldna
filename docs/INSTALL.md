@@ -9,6 +9,12 @@ ReelDNA is an Agent Skill (`skills/reeldna/SKILL.md`) for any AI agent, plus opt
 3. Elegí el motor. HTML y SVG usan HyperFrames. Los generadores locales de [la colección](../examples/collection/) detallan sus propios requisitos. Las fuentes del kit incluyen sus licencias.
 4. Para actualizar desde 0.4.x, guardá tus cambios locales y actualizá juntos la skill y los hooks. El instalador manual conserva `settings.json`. Probá los comandos de [verificación](#verify) desde una copia del repositorio.
 
+## Studio 3D · 0.6.0
+
+[Descargá el visor](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Studio-3D.html) y abrilo en un navegador con WebGPU o WebGL 2. Para generar escenas nuevas, consultá el [kit](../skills/reeldna/kit/studio3d/). Si usás 0.5.x, actualizá la carpeta completa de la skill para incorporar el kit.
+
+[Download the offline viewer](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Studio-3D.html) and open the HTML file in a browser with WebGPU or WebGL 2. When upgrading from 0.5.x, refresh the entire skill directory. Building the 3D examples uses Node.js, Three.js and esbuild. C++17 is only needed to regenerate the particle preset. [Build instructions](../examples/megaphone/).
+
 ## Requirements
 
 | Component | Required for | Setup |

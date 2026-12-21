@@ -1,8 +1,22 @@
 <p align="center"><img src="assets/banner.svg" width="100%" alt="ReelDNA · Motion design agent skill"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.es.md">Español</a>　 /　 <a href="docs/INSTALL.md">Install</a> · <a href="examples/collection/">Projects</a> · <a href="https://github.com/ARG-NILLS/reeldna/releases/tag/v0.5.0">v0.5.0</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.es.md">Español</a>　 /　 <a href="docs/INSTALL.md">Install</a> · <a href="examples/collection/">Projects</a> · <a href="https://github.com/ARG-NILLS/reeldna/releases/tag/v0.6.0">v0.6.0</a></p>
 
 **ReelDNA** turns a brief or an editing style into a video you can make again. Your agent plans each shot, compares openings and verifies the finished MP4.
+
+## 3D Studio · Meet Mika
+
+[![Mika with her megaphone in the interactive ReelDNA viewer](assets/studio/mika.png)](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Studio-3D.html)
+
+**[Download the viewer](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Studio-3D.html)** and open it in your browser. Rotate Mika, toggle the effects and export the animated model. You can also [download the GLB](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-Mika.glb) directly.
+
+### Two openings for one campaign
+
+[![Five frames from the ReelDNA Story campaign](assets/studio/stories.jpg)](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-B-1440.mp4)
+
+Each Spanish Story runs 15 seconds. The first question and voice line change. The last 12 seconds keep the demonstration and invitation fixed.
+
+[Story A · Starting over](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-A-1440.mp4) · [Story B · Keeping your style](https://github.com/ARG-NILLS/reeldna/releases/download/v0.6.0/ReelDNA-B-1440.mp4) · [Source and downloads](examples/megaphone/) · [3D kit](skills/reeldna/kit/studio3d/)
 
 ## Collection 01 · Three fictional campaigns
 
@@ -14,10 +28,6 @@ Each film runs 12 seconds. Select a preview to download the full film with sound
 </table>
 
 1080 × 1920 · 30 fps · Original scores · [Downloads and audits](examples/collection/)
-
-## Try the 3D studio
-
-Rotate a character, export an animated GLB and compare two Spanish Story openings. [Mika](examples/megaphone/) · [Three.js · WebGPU · WebGL 2 · TSL](skills/reeldna/kit/studio3d/) · [C++17](skills/reeldna/kit/studio3d/particles/)
 
 ## Installation
 
