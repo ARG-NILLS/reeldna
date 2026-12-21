@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e7e7fa">
+<title>Mika · Estudio 3D de ReelDNA</title>
+<style>
+@font-face{font-family:Display;font-weight:700;src:url('../../demo/film/assets/fonts/BricolageGrotesque-Bold.ttf')}
+@font-face{font-family:Body;src:url('../../demo/film/assets/fonts/InstrumentSans-Regular.ttf')}
+@font-face{font-family:Mono;src:url('../../demo/film/assets/fonts/GeistMono-Regular.ttf')}
+:root{--ink:#131225;--accent:#6443ef;--mint:#14e39a;--sub:#494862;--pad:clamp(20px,4vw,76px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.36 Body,system-ui,sans-serif;background:#e6e6f8}
+#studio{height:100vh;height:100svh;min-height:580px;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse 46% 65% at 71% 60%,#faf9ff 0%,#f5f5ffad 45%,transparent 92%),linear-gradient(115deg,#f5f5ff 1%,#e5e5fa 43%,#c5c4e7)}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+button,select{appearance:none;cursor:pointer;border:0;background:none;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.6em;transition:background-color .18s,transform .18s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(0)}
+button:disabled,fieldset:disabled button{cursor:wait;opacity:.45;transform:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+header,footer,main{width:100%;max-width:1920px;justify-self:center;padding:0 var(--pad)}
+header,.brand,.engine,.badge,.tools,.row,.actions{display:flex;align-items:center}
+header{justify-content:space-between;padding-top:clamp(18px,3vh,44px);position:relative;z-index:2}
+.brand{gap:9px;font:700 31px/1 Display,sans-serif;letter-spacing:-.06em}
+.brand img{width:44px;height:44px}
+.brand small{border-left:1px solid #abaac5;margin-left:11px;padding:4px 0 4px 20px}
+small,.micro,.counter{font:12px Mono,monospace;letter-spacing:.08em}
+.engine{position:relative;gap:14px}
+.badge{gap:9px;border:1px solid #fff9;border-radius:25px;background:#ffffff7a;padding:11px 16px;font:13px Mono,monospace}
+.badge i{width:8px;height:8px;border-radius:50%;background:#847d9e}
+.ready .badge i{background:#008455;box-shadow:0 0 0 3px #13e39b35}
+.badge svg{width:15px;height:15px;margin-left:4px}
+.engine select{position:absolute;inset:0;opacity:0;width:100%}
+.engine:focus-within .badge{outline:2px solid var(--accent)}
+main{display:grid;grid-template-columns:41% 59%;min-height:0;position:relative}
+.copy{padding-left:clamp(0px,4vw,88px);align-self:center;position:relative;z-index:1}
+.micro{display:flex;align-items:center;gap:10px;font-size:12px;color:#50428a}
+.micro:before{content:'';display:inline-block;background:var(--accent);width:28px;height:2px}
+h1{margin:.08em 0 .13em -.052em;font:700 clamp(116px,min(14.2vw,24vh),262px)/.91 Display,sans-serif;letter-spacing:-.066em}
+h1 span{color:var(--accent);margin-left:.028em}
+p{color:var(--sub);margin:0 0 1.5em;max-width:28ch;font-size:clamp(18px,1.6vw,26px);letter-spacing:-.026em}
+#save{font:700 18px Display,sans-serif;letter-spacing:-.025em;background:var(--ink);color:#fff;padding:17px 24px;border-radius:50px;gap:14px}
+#save:hover{background:#302661}
+#save svg{color:var(--mint)}
+#details{display:block;color:var(--sub);margin-top:1em;letter-spacing:.01em}
+.figure{position:relative;min-height:0}
+canvas{position:absolute;display:block;touch-action:pan-y;cursor:grab;left:50%;top:50%;width:auto;height:min(144%,75vw);transform:translate(-50%,-61.3%);aspect-ratio:1/1;user-select:none}
+canvas:active{cursor:grabbing}
+.figure:after{content:'';position:absolute;inset:7% 3%;pointer-events:none;background:linear-gradient(#33285455,#33285455) top left/14px 1px,linear-gradient(#33285455,#33285455) top left/1px 14px,linear-gradient(#33285455,#33285455) bottom right/14px 1px,linear-gradient(#33285455,#33285455) bottom right/1px 14px;background-repeat:no-repeat}
+#message{position:absolute;z-index:3;max-width:min(85vw,480px);background:var(--ink);color:white;padding:14px 20px;border-radius:18px;left:50%;bottom:16%;transform:translateX(-50%);font-size:16px}
+#message:empty{display:none}
+footer{padding-bottom:clamp(18px,4vh,60px)}
+.tools{padding:12px 18px;border-radius:28px;background:#ffffffa6;border:1px solid #fffc;gap:24px;margin:0;min-width:0;backdrop-filter:blur(22px);box-shadow:0 18px 44px -23px #30266140}
+.row{flex:1;min-width:0;gap:18px}
+#play{background:var(--ink);color:white;border-radius:50%;height:52px;width:52px;flex:none}
+#play svg{fill:currentColor;width:19px;height:19px}
+[data-playing=true] #playIcon,[data-playing=false] #pauseIcon{display:none}
+input[type=range]{appearance:none;cursor:pointer;min-width:30px;height:36px;width:100%;flex:1;margin:0;background:linear-gradient(to right,var(--accent) 0 var(--fill,0%),#cdccdf var(--fill,0%) 100%) center/100% 4px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:16px;width:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #fff}
+input[type=range]::-moz-range-thumb{height:16px;width:16px;border:3px solid white;border-radius:50%;background:var(--accent)}
+.counter{letter-spacing:0;white-space:nowrap;font-size:14px}
+.counter span{color:var(--sub)}
+.actions{padding-left:20px;gap:8px;border-left:1px solid #cccbe0}
+.actions button{min-height:44px;min-width:44px;padding:0 10px;border-radius:22px;font:700 15px Display,sans-serif}
+.actions button:hover{background:#e3defd}
+#fx[aria-pressed=true]{background:#e3defd;color:#4f2ecb}
+#fx{padding:0 16px}
+#angle{min-width:45px;text-align:center;font:13px Mono,monospace}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+ #studio{background:radial-gradient(ellipse 85% 43% at 48% 53%,#fff 0%,#f5f5ffad 45%,transparent 96%),linear-gradient(160deg,#f0efff 2%,#cecced 99%)}
+ header{padding-top:18px}
+ .brand{font-size:25px;gap:6px}.brand img{width:34px;height:34px}.brand small,.engine small{display:none}
+ .badge{font-size:12px;padding:10px 14px}
+ main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .copy{padding:0;margin-top:clamp(12px,3vh,30px);display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+ h1{font-size:clamp(51px,16.6vw,106px);margin:0;letter-spacing:-.075em}
+ .micro,p,#details{display:none}
+ #save{font-size:14px;gap:8px;padding:13px 14px}#save svg{width:18px;height:18px}
+ canvas{height:min(147%,157vw);transform:translate(-50%,-62%)}
+ .figure:after{inset:7% 0}
+ .tools{display:block;border-radius:23px;padding:10px 13px}
+ footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ .row{gap:11px}
+ #play{width:42px;height:42px}
+ .counter{font-size:12px}
+ .actions{border:none;justify-content:space-between;padding:6px 0 0;gap:0}
+ .actions button{padding:0 5px}#fx{padding:0 12px}
+}
+@media(max-width:350px){h1{font-size:48px}#save{padding:11px;font-size:14px}#fx{padding:0 8px}.actions button{min-width:39px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="studio" data-playing="false">
+<header>
+<div class="brand"><img src="../../BRAND/logo/mark-gradient.svg" alt="">ReelDNA<small>ESTUDIO 3D</small></div>
+<label class="engine"><small>MOTOR</small>
+<span class="badge"><i></i><span id="backend">Iniciando</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+<select id="choose" aria-label="Motor de render. Cambiarlo recarga la página"><option value="auto">Automático</option><option value="webgpu">WebGPU</option><option value="webgl2">WebGL 2</option></select>
+</label>
+</header>
+<main>
+<section class="copy">
+<div class="micro">PERSONAJE 01</div>
+<h1>Mika<span>.</span></h1>
+<p>Girá a Mika, probá los efectos y llevátela a tu próxima escena.</p>
+<div><button id="save" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Descargar GLB</span></button>
+<small id="details">Modelo 3D + animación de 2 s</small></div>
+</section>
+<section class="figure" aria-label="Vista interactiva">
+<canvas width="1440" height="1440" id="portrait" tabindex="0" aria-label="Mika con su megáfono. Arrastrá o usá las flechas para girarla."></canvas>
+</section>
+</main>
+<div id="message" role="status">Preparando la escena…</div>
+<footer>
+<fieldset class="tools" disabled aria-label="Controles de escena">
+<div class="row">
+<button id="play" aria-label="Reproducir"><svg id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg></button>
+<input type="range" min="0" max="2" value="0" step="0.001" id="time" aria-label="Tiempo de animación en segundos">
+<output class="counter"><b id="now">0,00</b><span> / 2 s</span></output>
+</div>
+<div class="actions">
+<button id="left" title="Girar a la izquierda" aria-label="Girar a la izquierda"><svg viewBox="0 0 24 24"><path d="M7 5 3 9l4 4M3 9h10a8 5 0 1 1-2 10h-1"/></svg></button>
+<output id="angle" aria-label="Giro">0°</output>
+<button id="right" title="Girar a la derecha" aria-label="Girar a la derecha"><svg viewBox="0 0 24 24"><path d="M17 5l4 4-4 4m4-4H11a8 5 0 1 0 2 10h1"/></svg></button>
+<button id="reset" title="Restablecer vista" aria-label="Restablecer vista"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 1 9M4 4v6h6"/></svg></button>
+<button id="fx" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m10 4 2.5 7 6.5 2-6.5 2-2.5 7-2-7-6-2 6-2Z M19 2v6m-3-3h6"/></svg>Efectos</button>
+</div>
+</fieldset>
+</footer>
+</div>
+<script src="stage.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const params=new URL(location.href);
+const choose=$('#choose');
+choose.value=['webgl2','webgpu'].includes(params.searchParams.get('backend')) ? params.searchParams.get('backend') : 'auto';
+choose.onchange=()=>{
+  params.searchParams.set('backend',choose.value);
+  location.assign(params.href);
+};
+window.viewerReady=(async()=>{
+  const canvas=$('#portrait');
+  const app=await window.makeReelDNAStage(canvas,choose.value);
+  $('#backend').textContent=app.backend==='webgpu'?'WebGPU':'WebGL 2';
+  const time=$('#time'), play=$('#play'), fx=$('#fx'), save=$('#save');
+  let t=.17, yaw=0, withFX=true, playing=false, frame=0, start=0, pointer;
+  function draw(){
+    const instant=t/.68;
+    const yawRad=yaw*Math.PI/180-.15*Math.sin(instant*1.6);
+    app.draw(instant,.56+.38*Math.cos(t*Math.PI*8),{yaw:yawRad,fx:withFX,zoom:1.005});
+    time.value=t;
+    time.style.setProperty('--fill',(t*50)+'%');
+    $('#now').textContent=t.toFixed(2).replace('.',',');
+    $('#angle').textContent=Math.round(yaw)+'°';
+  }
+  function tick(now){
+    t=Math.max(0,(now-start)/1000)%2;
+    draw();
+    if(playing) frame=requestAnimationFrame(tick);
+  }
+  function run(state){
+    cancelAnimationFrame(frame);
+    playing=state;
+    $('#studio').dataset.playing=String(playing);
+    play.setAttribute('aria-label',playing?'Pausar':'Reproducir');
+    if(playing){
+      start=performance.now()-1000*t;
+      frame=requestAnimationFrame(tick);
+    }
+  }
+  function rotate(amount){yaw=((yaw+amount)%360+360)%360;draw()}
+  play.onclick=()=>run(!playing);
+  time.oninput=()=>{run(false);t=Number(time.value);draw()};
+  $('#left').onclick=()=>rotate(-30);
+  $('#right').onclick=()=>rotate(30);
+  $('#reset').onclick=()=>{yaw=0;t=.17;run(playing);draw()};
+  fx.onclick=()=>{withFX=!withFX;fx.setAttribute('aria-pressed',String(withFX));draw()};
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointer=e.clientX};
+  canvas.onpointermove=e=>{
+    if(pointer===undefined||!canvas.hasPointerCapture(e.pointerId))return;
+    rotate((e.clientX-pointer)*270/canvas.clientWidth);
+    pointer=e.clientX;
+  };
+  canvas.onlostpointercapture=()=>{pointer=undefined};
+  canvas.onkeydown=e=>{
+    if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();rotate(e.key==='ArrowRight'?15:-15)}
+    if(e.key===' '){e.preventDefault();run(!playing)}
+  };
+  save.onclick=async()=>{
+    const resume=playing;
+    run(false);
+    save.disabled=true;
+    $('#message').textContent='Preparando el GLB…';
+    try{
+      const {binary}=await app.portable();
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([binary],{type:'model/gltf-binary'}));
+      a.download='Mika.glb';a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      $('#message').textContent='';
+    }catch(err){console.error(err);$('#message').textContent='No se pudo exportar el GLB.'}
+    finally{save.disabled=false;draw();run(resume)}
+  };
+  $('#studio').classList.add('ready');
+  $('#message').textContent='';
+  $('.tools').disabled=save.disabled=false;
+  draw();
+  run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return app.backend;
+})().catch(err=>{
+  console.error(err);
+  $('#backend').textContent='Cambiar motor';
+  $('#message').textContent='No se pudo iniciar la escena. Probá otro motor o abrí el archivo en Chrome con aceleración gráfica.';
+  return 'error';
+});
+</script>
+</body>
+</html>

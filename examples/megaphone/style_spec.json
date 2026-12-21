@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "style_name": "ReelDNA · Megaphone",
+  "_source": "Original campaign. Art direction based on a user-supplied still. No measured reference.",
+  "production_mode": "Three.js with TSL, Canvas 2D and local sound",
+  "aspect_ratio": "9:16",
+  "resolution": "1440x2560",
+  "fps": 30,
+  "duration_sec": 15,
+  "hook_pattern": {
+    "duration_sec": 3,
+    "visual_trigger": "Marketer in a bomber jacket with a megaphone and a two-line question",
+    "cut_density_per_sec": 0
+  },
+  "typography": {
+    "hierarchy": [
+      "Bricolage Grotesque title and caption",
+      "Geist Mono labels"
+    ],
+    "animation_style": "Type settles above a marching character",
+    "safe_zones": "Primary messaging between 14% and 65% height, 6% side insets"
+  },
+  "color_palette": {
+    "background": "#DBDFF6",
+    "primary_text": "#111229",
+    "accent": "#5930C7"
+  },
+  "visual_layers": [
+    "Marketer con megáfono en movimiento",
+    "Tres ejemplos en abanico",
+    "Pulso con medidor de ritmo, marcas de corte y paleta",
+    "Dos aperturas de Cumbre con texto distinto",
+    "Personaje animado, nombre e invitación a GitHub"
+  ],
+  "audio_design": {
+    "pacing": "Five 3-second blocks",
+    "music_mood": "120 BPM original electronic score with Spanish question and reply",
+    "sfx_cues": []
+  },
+  "viral_mechanics": "Present an editing problem, demonstrate repeatable art direction, invite the viewer to try the skill."
+}

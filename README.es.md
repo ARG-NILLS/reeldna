@@ -15,6 +15,10 @@ Cada pieza dura 12 segundos. Abrí la vista previa para descargar el video con s
 
 1080 × 1920 · 30 fps · Música original · [Descargas y auditorías](examples/collection/)
 
+## Probá el estudio 3D
+
+Girá el personaje, exportá un GLB animado y compará dos aperturas para Stories. [Mika](examples/megaphone/) · [Three.js · WebGPU · WebGL 2 · TSL](skills/reeldna/kit/studio3d/) · [C++17](skills/reeldna/kit/studio3d/particles/)
+
 ## Instalación
 
 ```sh

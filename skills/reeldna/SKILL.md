@@ -1,6 +1,6 @@
 ---
 name: reeldna
-description: Analyze one or three authorized videos, or start with an original brief. Build a reusable style spec, shot plan and pilot. Render reels, shorts, ads or motion graphics with HyperFrames or a local procedural renderer and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video quality checks. Reply in the user's language.
+description: Analyze one or three authorized videos, or start with an original brief. Build a reusable style spec, shot plan and pilot. Render reels, shorts, ads or motion graphics with HyperFrames or Three.js (WebGPU, WebGL 2, TSL and animated GLB) and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video quality checks. Reply in the user's language.
 ---
 
 # ReelDNA — analyze, direct and render short videos
@@ -30,6 +30,12 @@ Resolve `SKILL_DIR` to this file's folder. Use the installed Python tools, not g
 - Start a draft by writing `{"stage":"draft"}` to `motion/analysis/stage.json`. Before scaling the pilot use `pilot_pending`. Block editorial approval until the four independent reviews and an authorized decision are recorded. A technical preview is not approval.
 - For final delivery set stage to `delivery` and record the language. The stop hook verifies the audit against the actual output and specification. Use the same CLI checks even where hooks are unavailable. Keep results local unless the user explicitly authorizes publication to a named destination. Separate permission to publish a repository from permission to post to social accounts.
 - Keep one frame clock. Choose native HTML/SVG by default, add the optional [3D kit](references/production.md) only for spatial information. The two fit presets are original demonstrations, not a universal conversion of arbitrary scenes into 3D.
+
+### Browser 3D, motion and Stories
+
+- For a moving product, character or camera use the [Three.js studio](kit/studio3d/README.md). Use one Three.js instance, a fixed frame clock and a tested WebGPU path with WebGL 2 fallback. Report the backend that actually rendered. A manual WebGL test and simulated fallback are distinct.
+- Separate standard glTF 2.0 geometry, materials and animation tracks from TSL effects, lights and procedural motion. Export a self-contained GLB and reopen it. Scrub the rig, check texture paths and compare poses. Use the optional [C++17 generator](kit/studio3d/particles/README.md) for a repeatable particle preset. The included JSON requires no compiler.
+- For an Instagram Story campaign, state one benefit, show visible evidence and name one action. Compare openings against the same visual body and mix. Validate the current delivery guide, crop, sound and readable margins. Preserve an editing master. Never promise lossless platform playback or a marketing outcome. A link drawn on video requires a separate link sticker to become interactive.
 
 ## 1. Principles (REA + RAE)
 

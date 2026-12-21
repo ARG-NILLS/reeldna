@@ -15,6 +15,10 @@ Each film runs 12 seconds. Select a preview to download the full film with sound
 
 1080 × 1920 · 30 fps · Original scores · [Downloads and audits](examples/collection/)
 
+## Try the 3D studio
+
+Rotate a character, export an animated GLB and compare two Spanish Story openings. [Mika](examples/megaphone/) · [Three.js · WebGPU · WebGL 2 · TSL](skills/reeldna/kit/studio3d/) · [C++17](skills/reeldna/kit/studio3d/particles/)
+
 ## Installation
 
 ```sh

@@ -1,0 +1,112 @@
+{
+  "title": "ReelDNA / Megáfono",
+  "fps": 30,
+  "brand": {
+    "colors": [
+      "#14E39A",
+      "#5930C7",
+      "#111229"
+    ],
+    "fonts": [
+      "Bricolage Grotesque",
+      "Geist Mono"
+    ],
+    "assets": [],
+    "voice": "Kokoro es-419, pregunta y respuesta"
+  },
+  "openings": [
+    "¿Otra vez arrancando de cero?",
+    "¿Y si tu próximo reel ya tuviera estilo?",
+    "¿Otro reel, otro estilo?"
+  ],
+  "selected": "A",
+  "shots": [
+    {
+      "id": "s1",
+      "copy": "¿Otra vez arrancando de cero?",
+      "action": "Marketer con megáfono en movimiento",
+      "information": "¿Otra vez arrancando de cero?",
+      "framing": "central",
+      "camera": "Perspectiva 3D",
+      "proof": "Marketer con megáfono en movimiento",
+      "medium": "html",
+      "candidate_3d": true,
+      "start_frame": 0,
+      "end_frame": 90,
+      "anchors": {
+        "speech": 7,
+        "focus": 46
+      }
+    },
+    {
+      "id": "s2",
+      "copy": "Dale tres referencias a ReelDNA.",
+      "action": "Tres ejemplos en abanico",
+      "information": "Dale tres referencias a ReelDNA.",
+      "framing": "central",
+      "camera": "Plano frontal",
+      "proof": "Tres ejemplos en abanico",
+      "medium": "html",
+      "candidate_3d": false,
+      "start_frame": 90,
+      "end_frame": 180,
+      "anchors": {
+        "speech": 93,
+        "focus": 136
+      }
+    },
+    {
+      "id": "s3",
+      "copy": "Detecta el ritmo, los cortes y el color.",
+      "action": "Pulso con medidor de ritmo, marcas de corte y paleta",
+      "information": "Detecta el ritmo, los cortes y el color.",
+      "framing": "central",
+      "camera": "Plano frontal",
+      "proof": "Pulso con medidor de ritmo, marcas de corte y paleta",
+      "medium": "html",
+      "candidate_3d": false,
+      "start_frame": 180,
+      "end_frame": 270,
+      "anchors": {
+        "speech": 182,
+        "focus": 226
+      }
+    },
+    {
+      "id": "s4",
+      "copy": "Cambiá el guion. Conservá tu estilo.",
+      "action": "Dos aperturas de Cumbre con texto distinto",
+      "information": "Cambiá el guion. Conservá tu estilo.",
+      "framing": "central",
+      "camera": "Plano frontal",
+      "proof": "Dos aperturas de Cumbre con texto distinto",
+      "medium": "html",
+      "candidate_3d": false,
+      "start_frame": 270,
+      "end_frame": 360,
+      "anchors": {
+        "speech": 274,
+        "focus": 316
+      }
+    },
+    {
+      "id": "s5",
+      "copy": "Probá ReelDNA. Gratis en GitHub.",
+      "action": "Personaje animado, nombre e invitación a GitHub",
+      "information": "Probá ReelDNA. Gratis en GitHub.",
+      "framing": "central",
+      "camera": "Perspectiva 3D",
+      "proof": "Personaje animado, nombre e invitación a GitHub",
+      "medium": "html",
+      "candidate_3d": true,
+      "start_frame": 360,
+      "end_frame": 450,
+      "anchors": {
+        "speech": 363,
+        "focus": 406
+      }
+    }
+  ],
+  "language": "es",
+  "selection_reason": "La fricción de editar desde cero presenta el problema en dos segundos."
+}
