@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReelDNA timeline input",
+  "type": "object",
+  "required": ["fps", "lang", "scenes"],
+  "properties": {
+    "fps": {"type": "integer", "minimum": 1},
+    "lang": {"type": "string", "minLength": 1},
+    "lead_s": {"$ref": "#/$defs/time"},
+    "breath_s": {"$ref": "#/$defs/time"},
+    "tail_s": {"$ref": "#/$defs/time"},
+    "scenes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "start", "duration"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"}, "start": {"$ref": "#/$defs/time"},
+          "duration": {"type": "number", "exclusiveMinimum": 0}
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "file", "text", "scenes"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"}, "file": {"$ref": "#/$defs/id"}, "text": {"$ref": "#/$defs/id"},
+          "scenes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}},
+          "passed": {"type": "boolean"}, "permission": {"enum": ["own", "authorized", "pending"]}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id"],
+        "oneOf": [{"required": ["source_s"]}, {"required": ["line", "offset_s"]}],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"}, "source_s": {"$ref": "#/$defs/time"},
+          "line": {"$ref": "#/$defs/id"}, "offset_s": {"$ref": "#/$defs/time"},
+          "method": {"enum": ["authored", "recognized", "measured", "estimated"]},
+          "critical": {"type": "boolean"}, "reviewed": {"type": "boolean"}
+        }
+      }
+    }
+  },
+  "$defs": {"time": {"type": "number", "minimum": 0}, "id": {"type": "string", "minLength": 1}}
+}

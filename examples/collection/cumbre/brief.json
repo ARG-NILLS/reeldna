@@ -1,0 +1,102 @@
+{
+  "title": "CUMBRE",
+  "fps": 30,
+  "language": "es",
+  "brand": {
+    "colors": [
+      "#6CCDCA",
+      "#07383D",
+      "#FFB031"
+    ],
+    "fonts": [
+      "Bricolage Grotesque",
+      "Geist Mono"
+    ],
+    "voice": "Instrumental original",
+    "assets": []
+  },
+  "openings": [
+    "¿Y si subís un poco más?",
+    "¿Salimos al sur?",
+    "¿Hasta dónde subirías?"
+  ],
+  "selected": "A",
+  "selection_reason": "Introducir el motivo visual antes del desarrollo.",
+  "shots": [
+    {
+      "id": "s1",
+      "copy": "¿Y si subís un poco más?",
+      "action": "Acercamiento a la cordillera",
+      "information": "¿Y si subís un poco más?",
+      "framing": "Vertical 9:16",
+      "camera": "Acercamiento a la cordillera",
+      "proof": "Cumbre y sol sobre el bosque",
+      "medium": "html",
+      "start_frame": 0,
+      "end_frame": 90,
+      "anchors": {
+        "focus": 35
+      }
+    },
+    {
+      "id": "s2",
+      "copy": "Tres días.",
+      "action": "Travelling horizontal",
+      "information": "Tres días.",
+      "framing": "Vertical 9:16",
+      "camera": "Travelling horizontal",
+      "proof": "Aparece el primer punto",
+      "medium": "html",
+      "start_frame": 90,
+      "end_frame": 150,
+      "anchors": {
+        "focus": 125
+      }
+    },
+    {
+      "id": "s3",
+      "copy": "Dos refugios.",
+      "action": "Acercamiento al refugio",
+      "information": "Dos refugios.",
+      "framing": "Vertical 9:16",
+      "camera": "Acercamiento al refugio",
+      "proof": "Luz encendida al anochecer",
+      "medium": "html",
+      "start_frame": 150,
+      "end_frame": 210,
+      "anchors": {
+        "focus": 185
+      }
+    },
+    {
+      "id": "s4",
+      "copy": "Una cumbre.",
+      "action": "Retroceso desde la cima",
+      "information": "Una cumbre.",
+      "framing": "Vertical 9:16",
+      "camera": "Retroceso desde la cima",
+      "proof": "El sol emerge detrás del pico",
+      "medium": "html",
+      "start_frame": 210,
+      "end_frame": 270,
+      "anchors": {
+        "focus": 245
+      }
+    },
+    {
+      "id": "s5",
+      "copy": "Pedí el itinerario",
+      "action": "Plano general",
+      "information": "Pedí el itinerario",
+      "framing": "Vertical 9:16",
+      "camera": "Plano general",
+      "proof": "Marca y llamada a la acción sobre el bosque",
+      "medium": "html",
+      "start_frame": 270,
+      "end_frame": 360,
+      "anchors": {
+        "focus": 305
+      }
+    }
+  ]
+}

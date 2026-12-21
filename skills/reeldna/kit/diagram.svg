@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="640" viewBox="0 0 780 640">
+<title>Six edges in three steps</title>
+<g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 320L245 69H535L680 320L535 571H245Z" stroke-width="4" stroke-dasharray="9 14"/>
+<g data-step="1"><path data-trace="1" pathLength="1000" stroke-dasharray="1000" d="M100 320L245 69H535"/><circle fill="var(--spot)" cx="245" cy="69" r="19"/></g>
+<g data-step="2"><path data-trace="1" pathLength="1000" stroke-dasharray="1000" d="M535 69L680 320L535 571"/><circle fill="var(--spot)" cx="680" cy="320" r="19"/></g>
+<g data-step="3"><path data-trace="1" pathLength="1000" stroke-dasharray="1000" d="M535 571H245L100 320"/><circle fill="var(--spot)" cx="245" cy="571" r="19"/><text x="390" y="407" text-anchor="middle" font-family="Grotesk" font-weight="700" font-size="270" stroke="none" fill="var(--spot)">6</text></g>
+</g></svg>

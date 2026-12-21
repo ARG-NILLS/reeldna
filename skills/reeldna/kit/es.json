@@ -1,0 +1,32 @@
+{
+  "lang": "es",
+  "theme": "paper",
+  "beats": [
+    {
+      "title": "¿Cuál|encaja?",
+      "label": "DESAFÍO",
+      "caption": "¿Cuál de las dos encaja?"
+    },
+    {
+      "title": "Contá los|lados.",
+      "label": "GEOMETRÍA",
+      "caption": "Contá los lados. Son seis."
+    },
+    {
+      "title": "Girá la|pieza.",
+      "label": "ROTACIÓN",
+      "caption": "Girá la pieza hasta que encaje."
+    },
+    {
+      "title": "Un mismo|patrón.",
+      "label": "PATRÓN",
+      "caption": "El patrón se repite."
+    },
+    {
+      "title": "La pieza|B.",
+      "label": "SOLUCIÓN",
+      "caption": "Elegiste la pieza B."
+    }
+  ],
+  "series": "FORMA   /   01"
+}

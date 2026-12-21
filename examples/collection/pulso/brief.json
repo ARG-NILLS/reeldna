@@ -1,0 +1,112 @@
+{
+  "title": "PULSO / Buenos Aires",
+  "fps": 30,
+  "language": "es",
+  "selection_reason": "La pregunta vincula el primer golpe de bombo con la forma que vibra.",
+  "brand": {
+    "colors": [
+      "#0E0D0D",
+      "#F7F3E7",
+      "#FF4920"
+    ],
+    "fonts": [
+      "Bricolage Grotesque Bold",
+      "Geist Mono Regular"
+    ],
+    "voice": "Instrumental, sin locución",
+    "assets": []
+  },
+  "openings": [
+    "¿LO SENTÍS?",
+    "¿TE SUMÁS?",
+    "¿BAILAMOS HOY?"
+  ],
+  "selected": "A",
+  "shots": [
+    {
+      "id": "p1",
+      "copy": "¿LO SENTÍS?",
+      "action": "Vibración",
+      "information": "Pregunta inicial",
+      "framing": "central",
+      "camera": "giro",
+      "proof": "El anillo responde al bombo",
+      "medium": "footage",
+      "candidate_3d": false,
+      "start_frame": 0,
+      "end_frame": 90,
+      "anchors": {
+        "beat": 0,
+        "focus": 14
+      }
+    },
+    {
+      "id": "p2",
+      "copy": "UNA NOCHE.",
+      "action": "Onda",
+      "information": "Una noche",
+      "framing": "panorámico",
+      "camera": "fija",
+      "proof": "Una sola onda",
+      "medium": "footage",
+      "candidate_3d": false,
+      "start_frame": 90,
+      "end_frame": 135,
+      "anchors": {
+        "beat": 90,
+        "focus": 104
+      }
+    },
+    {
+      "id": "p3",
+      "copy": "DOS PISTAS.",
+      "action": "Dueto",
+      "information": "Dos pistas",
+      "framing": "pareja",
+      "camera": "fija",
+      "proof": "Dos anillos",
+      "medium": "footage",
+      "candidate_3d": false,
+      "start_frame": 135,
+      "end_frame": 180,
+      "anchors": {
+        "beat": 135,
+        "focus": 149
+      }
+    },
+    {
+      "id": "p4",
+      "copy": "12 H DE MÚSICA.",
+      "action": "Túnel",
+      "information": "Duración",
+      "framing": "detalle",
+      "camera": "acercamiento",
+      "proof": "Un túnel de luz",
+      "medium": "footage",
+      "candidate_3d": false,
+      "start_frame": 180,
+      "end_frame": 240,
+      "anchors": {
+        "beat": 180,
+        "focus": 194
+      }
+    },
+    {
+      "id": "p5",
+      "copy": "PULSO • 20 MAR • FESTIVAL ELECTRÓNICO • Sacá tu entrada",
+      "action": "Cierre",
+      "information": "Fecha y convocatoria",
+      "framing": "central",
+      "camera": "giro",
+      "proof": "Nombre, fecha y llamada a la acción",
+      "medium": "footage",
+      "candidate_3d": false,
+      "start_frame": 240,
+      "end_frame": 360,
+      "anchors": {
+        "beat": 240,
+        "focus": 278
+      }
+    }
+  ]
+}

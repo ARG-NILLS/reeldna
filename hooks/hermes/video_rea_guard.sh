@@ -10,7 +10,14 @@ if [ -d "./motion" ]; then ROOT="./motion"; elif [ -e "./.reeldna" ]; then ROOT=
 if [[ "$TOOL_NAME" == *"higgsfield"* ]] && [ -n "$(ls -A "$ROOT/assets/images" 2>/dev/null)" ]; then
   echo "[ReelDNA cache] There are already images in $ROOT/assets/images/. Reuse them before generating new ones."
 fi
-if [ -f "$ROOT/composition/index.html" ] && [ ! -s "$ROOT/analysis/style_spec.json" ]; then
-  echo "[ReelDNA warning] $ROOT/composition/ exists but $ROOT/analysis/style_spec.json is missing. Finish Phase 2 first."
+if [ -f "$ROOT/composition/index.html" ]; then
+  tool="$(dirname "$0")/../../skills/reeldna/scripts/audit_render.py"
+  runtime=python3
+  command -v python3 >/dev/null 2>&1 || runtime=python
+  if ! "$runtime" -B "$tool" spec "$ROOT/analysis/style_spec.json" >/dev/null; then
+    echo "[ReelDNA warning] Complete the style spec before composing."
+  elif ! "$runtime" -B "$tool" gate "$ROOT" >/dev/null; then
+    echo "[ReelDNA warning] Delivery needs the MP4 and matching audit."
+  fi
 fi
 exit 0

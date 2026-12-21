@@ -1,0 +1,87 @@
+{
+  "title": "NACAR",
+  "fps": 30,
+  "language": "es",
+  "brand": {
+    "colors": [
+      "#E6AE86",
+      "#421B0F",
+      "#FFF0DB"
+    ],
+    "fonts": [
+      "Georgia",
+      "Instrument Sans"
+    ],
+    "voice": "Instrumental original",
+    "assets": []
+  },
+  "openings": [
+    "NÁCAR",
+    "Tu ritual de luz.",
+    "La luz en una gota."
+  ],
+  "selected": "A",
+  "selection_reason": "Introducir el motivo visual antes del desarrollo.",
+  "shots": [
+    {
+      "id": "s1",
+      "copy": "NÁCAR",
+      "action": "Detalle de la etiqueta",
+      "information": "NÁCAR",
+      "framing": "Vertical 9:16",
+      "camera": "Detalle de la etiqueta",
+      "proof": "Nombre y producto en el frasco",
+      "medium": "footage",
+      "start_frame": 0,
+      "end_frame": 90,
+      "anchors": {
+        "focus": 35
+      }
+    },
+    {
+      "id": "s2",
+      "copy": "Gota a gota.",
+      "action": "Macro del gotero",
+      "information": "Gota a gota.",
+      "framing": "Vertical 9:16",
+      "camera": "Macro del gotero",
+      "proof": "Gota sobre el fondo cálido",
+      "medium": "footage",
+      "start_frame": 90,
+      "end_frame": 180,
+      "anchors": {
+        "focus": 125
+      }
+    },
+    {
+      "id": "s3",
+      "copy": "Tu ritual de luz.",
+      "action": "Plano de producto",
+      "information": "Tu ritual de luz.",
+      "framing": "Vertical 9:16",
+      "camera": "Plano de producto",
+      "proof": "Frasco en suspensión",
+      "medium": "footage",
+      "start_frame": 180,
+      "end_frame": 270,
+      "anchors": {
+        "focus": 215
+      }
+    },
+    {
+      "id": "s4",
+      "copy": "Descubrí el sérum",
+      "action": "Cierre de campaña",
+      "information": "Descubrí el sérum",
+      "framing": "Vertical 9:16",
+      "camera": "Cierre de campaña",
+      "proof": "Producto y marca con invitación",
+      "medium": "footage",
+      "start_frame": 270,
+      "end_frame": 360,
+      "anchors": {
+        "focus": 305
+      }
+    }
+  ]
+}

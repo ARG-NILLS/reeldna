@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "style_name": "collection-nacar",
+  "_source": "Authored targets for a fictional campaign. No source video.",
+  "production_mode": "Procedural product film",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "duration_sec": 12,
+  "hook_pattern": {
+    "duration_sec": 3,
+    "visual_trigger": "Nombre y producto en el frasco",
+    "cut_density_per_sec": 0
+  },
+  "typography": {
+    "hierarchy": [
+      "Georgia",
+      "Instrument Sans"
+    ],
+    "animation_style": "Reveal in time with the score",
+    "safe_zones": "Keep copy off mobile navigation and interaction areas"
+  },
+  "color_palette": {
+    "background": "#E6AE86",
+    "primary_text": "#421B0F",
+    "accent": "#FFF0DB"
+  },
+  "visual_layers": [
+    "Nombre y producto en el frasco",
+    "Gota sobre el fondo cálido",
+    "Frasco en suspensión",
+    "Producto y marca con invitación"
+  ],
+  "audio_design": {
+    "pacing": "3s / 6s / 9s / 12s",
+    "music_mood": "Original instrumental score",
+    "sfx_cues": []
+  },
+  "viral_mechanics": "NÁCAR · Gota a gota. · Tu ritual de luz. · Descubrí el sérum"
+}

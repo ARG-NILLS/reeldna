@@ -12,3 +12,15 @@ if [ -d "$BASE/motion" ]; then
 elif [ -e "$BASE/.reeldna" ]; then
   ROOT="$BASE"
 fi
+
+# Same relative path in a plugin checkout and in the manual Claude installer.
+rea_audit() {
+  local tool runtime
+  tool="$(dirname "$0")/../../skills/reeldna/scripts/audit_render.py"
+  if python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1; then
+    runtime=python3
+  else
+    runtime=python
+  fi
+  "$runtime" -B "$tool" "$@"
+}

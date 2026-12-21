@@ -12,6 +12,11 @@ Per line:
   4. Keep the best-scoring passing take. Report every take's scores and transcript.
 """
 import argparse, difflib, json, os, re, shutil, subprocess, tempfile, time, unicodedata
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills/reeldna/scripts"))
+from timeline import wav_metadata
 
 import librosa, torch, torchaudio as ta
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
@@ -24,6 +29,7 @@ ap.add_argument("--cfg", type=float, default=0.5)
 ap.add_argument("--temperature", type=float, default=0.7)
 ap.add_argument("--takes", type=int, default=8)
 ap.add_argument("--verify-top", type=int, default=4)
+ap.add_argument("--permission", choices=("own", "authorized", "pending"), default="pending")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 
@@ -68,7 +74,7 @@ def verify(path, check, sr, wav):
         return None, heard, "missing words"
     first_b, last_b = blocks[0].b, blocks[-1].b + blocks[-1].size - 1
     inside = last_b - first_b + 1
-    if inside > len(tgt) + 1:  # something extra spoken inside the line
+    if first_b != 0 or inside > len(tgt):  # something extra spoken inside the line
         return None, heard, "extra words inside"
     if last_b < len(got) - 1:  # invented tail after the line -> cut
         wav = wav[:, : int((got[last_b][2] + 0.16) * sr)]
@@ -109,8 +115,18 @@ for ln in lines:
     if chosen is None:
         chosen = takes[0]; chosen["verdict"] = "FAILED: no take passed; best-scoring kept"
     path = os.path.join(a.out, f'{ln["id"]}.wav'); ta.save(path, chosen["wav"], model.sr)
-    report["lines"].append({"id": ln["id"], "text": ln["text"], "file": os.path.basename(path), "duration_s": chosen["dur"],
+    saved = wav_metadata(path)
+    if chosen["verdict"] == "ok":
+        actual, sr = ta.load(path)
+        verified, heard, why = verify(path, ln.get("check", ln["text"]), sr, actual)
+        if verified is None or verified.shape[-1] != actual.shape[-1]:
+            chosen["verdict"] = "FAILED: saved audio did not pass verification"
+        chosen["heard"] = heard
+    report["lines"].append({"id": ln["id"], "text": ln["text"], "file": os.path.basename(path), **saved,
+                            "lang": a.lang, "permission": a.permission, "passed": chosen["verdict"] == "ok",
                             "chosen": {k: v for k, v in chosen.items() if k != "wav"},
                             "takes": [{k: v for k, v in t.items() if k != "wav"} for t in takes]})
     print(f'{ln["id"]}: {chosen["verdict"]} | PESQ {chosen["pesq"]} SI-SDR {chosen["sisdr"]} | {chosen["dur"]}s | say: {chosen["say"]} | heard: {chosen.get("heard")}', flush=True)
 json.dump(report, open(os.path.join(a.out, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+if any(not line["passed"] for line in report["lines"]):
+    sys.exit("Rejected narration. Inspect report.json before using these files.")

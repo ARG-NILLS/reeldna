@@ -1,0 +1,30 @@
+{
+  "file": "cumbre.mp4",
+  "sha256": "7d05b779fb0e3432ddc149fee41c942579569d8cc6ce7aadc99927f7e1152dd1",
+  "decoded": true,
+  "frames": 360,
+  "duration_sec": 12.0,
+  "resolution": "1080x1920",
+  "fps": 30.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    5.0,
+    7.0,
+    9.0
+  ],
+  "cuts": 3,
+  "hook_cuts": 0,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 0.25,
+  "lang": "es",
+  "hyperframes": "0.10.58",
+  "inputs": {
+    "spec": "11de966b85702d88d2f9862ab9ca620f3e7eb2b644540f6c36aae4aa6c89ba82"
+  },
+  "status": "technical_pass"
+}

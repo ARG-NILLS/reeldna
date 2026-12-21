@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "style_name": "collection-cumbre",
+  "_source": "Authored targets for a fictional campaign. No source video.",
+  "production_mode": "HyperFrames Canvas 2D",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "duration_sec": 12,
+  "hook_pattern": {
+    "duration_sec": 3,
+    "visual_trigger": "Cumbre y sol sobre el bosque",
+    "cut_density_per_sec": 0
+  },
+  "typography": {
+    "hierarchy": [
+      "Bricolage Grotesque",
+      "Geist Mono"
+    ],
+    "animation_style": "Reveal in time with the score",
+    "safe_zones": "Keep copy off mobile navigation and interaction areas"
+  },
+  "color_palette": {
+    "background": "#6CCDCA",
+    "primary_text": "#07383D",
+    "accent": "#FFB031"
+  },
+  "visual_layers": [
+    "Cumbre y sol sobre el bosque",
+    "Aparece el primer punto",
+    "Luz encendida al anochecer",
+    "El sol emerge detrás del pico",
+    "Marca y llamada a la acción sobre el bosque"
+  ],
+  "audio_design": {
+    "pacing": "3s / 5s / 7s / 9s / 12s",
+    "music_mood": "Original instrumental score",
+    "sfx_cues": []
+  },
+  "viral_mechanics": "¿Y si subís un poco más? · Tres días. · Dos refugios. · Una cumbre. · Pedí el itinerario"
+}

@@ -1,92 +1,46 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="ReelDNA — ingeniería inversa del estilo de edición de un reel, como skill para cualquier agente de IA" width="100%">
-</p>
+<p align="center"><img src="assets/banner.svg" width="100%" alt="ReelDNA · Motion design agent skill"></p>
 
-<p align="center">
-  <a href="assets/demo/reeldna-trailer.mp4"><img src="assets/demo/reeldna-trailer.gif" alt="Trailer de ReelDNA (22 s)" width="100%"></a>
-  <br><sub>Trailer hecho con el método de ReelDNA: un estilo descompuesto en <a href="demo/film/analysis/style_spec.json"><code>style_spec.json</code></a> y renderizado con HyperFrames. Es una demo de una sola referencia en 16:9, no una corrida completa de 3 referencias. <a href="assets/demo/reeldna-trailer.es.mp4">MP4 en español</a> · <a href="assets/demo/reeldna-trailer.mp4">MP4 en inglés</a> · <a href="demo/film-es">código (ES)</a></sub>
-</p>
+<p align="center"><a href="README.md">English</a> · <a href="README.es.md">Español</a>　 /　 <a href="docs/INSTALL.md">Instalación</a> · <a href="examples/collection/">Proyectos</a> · <a href="https://github.com/ARG-NILLS/reeldna/releases/tag/v0.5.0">v0.5.0</a></p>
 
-<p align="center">
-  <a href="README.md">English</a> · <b>Español</b>
-</p>
+**ReelDNA** convierte una idea o un estilo de edición en un video que podés volver a producir. Tu agente prepara el guion por planos, compara aperturas y verifica el MP4 final.
 
----
+## Colección 01 · Tres campañas ficticias
 
-**ReelDNA** le enseña a tu agente de IA a mirar tres reels de referencia, extraer la *gramática* que los hace funcionar (ritmo de cortes, tipografía, paleta, transiciones, gancho) y producir videos nuevos con ese estilo, sin editor manual.
-
-> **Vos das:** 3 videos de referencia + un guion.
-> **Recibís:** una contact sheet, `style_spec.json` (el contrato de estilo), un `final.mp4` renderizado y una skill reutilizable que hace el próximo video solo con un guion nuevo.
-
-Es una **[Agent Skill](https://agentskills.io) abierta** (`SKILL.md`): funciona en cualquier agente de IA que lea skills, con **hooks de guardia** opcionales que hacen cumplir el flujo donde el agente los soporta. Sin servidor MCP, sin binarios, sin cuentas, y ReelDNA no recolecta nada (HyperFrames tiene su propia telemetría desactivable: `npx hyperframes telemetry`).
-
-## Hecho con ReelDNA
+Cada pieza dura 12 segundos. Abrí la vista previa para descargar el video con sonido.
 
 <table>
-  <tr>
-    <td align="center" width="50%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.es.mp4"><img src="assets/demo/run02-preview.es.gif" alt="Run 02, español: reel de grabados narrado por la voz de ReelDNA (vista previa, sin sonido)" width="300"></a></td>
-    <td align="center" width="50%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.en.mp4"><img src="assets/demo/run02-preview.en.gif" alt="Run 02, inglés: reel de grabados narrado por la voz de ReelDNA (vista previa, sin sonido)" width="300"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Run 02 · Español</b> · 22 s · 9:16<br><sub><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.es.mp4">▶ Ver con sonido</a></sub></td>
-    <td align="center"><b>Run 02 · English</b> · 22 s · 9:16<br><sub><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.4.1/reeldna-run02-narrated.en.mp4">▶ Watch with sound</a></sub></td>
-  </tr>
+<tr><td width="33%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.5.0/nacar.mp4"><img width="100%" src="assets/collection/nacar.gif" alt="NÁCAR · Sérum en vidrio ámbar"></a></td><td width="33%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.5.0/pulso.mp4"><img width="100%" src="assets/collection/pulso.gif" alt="PULSO · Festival de música electrónica"></a></td><td width="33%"><a href="https://github.com/ARG-NILLS/reeldna/releases/download/v0.5.0/cumbre.mp4"><img width="100%" src="assets/collection/cumbre.gif" alt="CUMBRE · Travesía en la Patagonia"></a></td></tr>
+<tr><td align="center"><b>NÁCAR</b><br>Producto 3D<br><a href="examples/collection/nacar/">Código</a> · <a href="assets/collection/nacar.jpg">Afiche</a></td><td align="center"><b>PULSO</b><br>Tipografía y ritmo<br><a href="examples/collection/pulso/">Código</a> · <a href="assets/collection/pulso.jpg">Afiche</a></td><td align="center"><b>CUMBRE</b><br>Ilustración animada<br><a href="examples/collection/cumbre/">Código</a> · <a href="assets/collection/cumbre.jpg">Afiche</a></td></tr>
 </table>
 
-Un reel vertical para historias, Reels, TikTok y Shorts. El agente copió el estilo de edición de un reel de referencia y lo reconstruyó con la marca propia de ReelDNA. Las imágenes son grabados de dominio público de The Met, la música se generó localmente con MusicGen y la narración es una voz local de Chatterbox. Cada frase se eligió entre 8 y 12 tomas, puntuadas por calidad de voz y verificadas contra el guion. Cómo se hizo: [examples/run-02](examples/run-02/README.md).
+1080 × 1920 · 30 fps · Música original · [Descargas y auditorías](examples/collection/)
 
 ## Instalación
 
-**Cualquier agente de IA** (Codex, Cursor, Gemini CLI, Copilot, Claude Code, Windsurf, Antigravity, OpenCode y más de 70):
-
-```bash
-npx skills add ARG-NILLS/reeldna         # detecta tus agentes e instala la skill
-npx skills add heygen-com/hyperframes    # el motor de render que usa ReelDNA
+```sh
+npx skills add ARG-NILLS/reeldna --skill reeldna
 ```
 
-Elegí agentes puntuales con `-a` (por ejemplo `-a codex -a cursor`) o instalala para tu usuario con `-g`.
+Usá Python 3.10+, FFmpeg y ffprobe. Los proyectos HTML también usan Node.js y HyperFrames. [Dependencias y actualización](docs/INSTALL.md) · [Compatibilidad por agente](docs/COMPATIBILITY.md)
 
-**Claude Code con compuertas obligatorias** (suma los tres hooks):
+> Usá ReelDNA para un anuncio de café de 12 segundos. Mostrá cómo cambia el grano al molerlo. Proponé tres aperturas y compará dos con el mismo audio. Prepará el piloto y revisalo antes de exportar.
 
-```bash
-claude plugin marketplace add ARG-NILLS/reeldna
-claude plugin install reeldna@reeldna
-```
+## Flujo de trabajo
 
-Después pedile a tu agente *"replicá el estilo de estos 3 reels: <links>"*. Te pide el guion y un modo de producción: **híbrido con imágenes**, **100% motion graphics HTML** (sin créditos) o **edición de video propio**.
+![Idea, estilo, tiempos, piloto, revisión, render y auditoría](assets/pipeline.svg)
 
-Requiere `ffmpeg`/`ffprobe`, `node`/`npx` y Python 3 (`pip install gallery-dl yt-dlp`). Instalación manual y detalles por agente: [docs/INSTALL.md](docs/INSTALL.md).
+1. **Definí el estilo.** Partí de un brief original, una referencia autorizada para un perfil limitado o tres para comparar patrones.
+2. **Dirigí cada plano.** El agente registra el estilo, las aperturas y los momentos clave en cuadros. Fijá la voz y los eventos antes de animar.
+3. **Revisá el piloto.** Seis segundos reúnen la apertura y el momento crítico. Cuatro revisiones cubren comprensión, técnica, estilo y variantes. El editor decide.
+4. **Generá y verificá.** Usá HTML, SVG, una escena 3D o cuadros generados con código. El agente decodifica el MP4, contrasta el formato y guarda su huella. Revisá a ojo los cortes y escuchá la mezcla.
 
-## Cómo funciona
+[Guía de la skill](skills/reeldna/SKILL.md) · [Análisis](skills/reeldna/references/motion-analysis.md) · [Dirección y revisión](skills/reeldna/references/direction.md) · [Comandos](skills/reeldna/references/production.md)
 
-<p align="center">
-  <img src="assets/pipeline.svg" alt="Flujo de ReelDNA" width="100%">
-</p>
+## Casos y límites
 
-1. **Curaduría:** 3 referencias de un mismo estilo y un modo de producción.
-2. **Descomposición:** mediciones con ffprobe, detección de cortes, frames, contact sheet, `style_spec.json` *(compuerta)*.
-3. **Setup:** HyperFrames y solo los conectores que tu modo necesita.
-4. **Primero el audio:** voz y tiempos por palabra antes de animar; reutilizar assets locales antes de generar.
-5. **Composición** en HyperFrames, validada con `hyperframes check`.
-6. **Render y auditoría de paridad:** resolución, fps y densidad de cortes del gancho medidos contra el spec *(compuerta)*.
-7. **Empaquetado:** el estilo validado se vuelve su propia skill.
+- [Run 01](examples/run-01/) usa tres referencias. [Run 02](examples/run-02/) lleva un estilo a dos idiomas. El [tráiler](assets/demo/reeldna-trailer.es.mp4) incluye [fuentes editables](demo/film/).
+- La colección usa ideas originales. La revisión por agentes no mide retención ni ventas. En NÁCAR el detector omitió tres cortes con tonos parecidos.
+- Claude Code ofrece controles opcionales mediante hooks. Hermes y OpenClaw siguen en prueba. En otros agentes el flujo depende de las instrucciones.
+- Usá material autorizado. Conservá tus referencias en privado. Pedí permiso antes de gastar créditos o publicar contenido.
 
-| Hook | Evento | Qué hace |
-|---|---|---|
-| `rea_compose_gate.sh` | `PreToolUse` | Bloquea escribir en `composition/` hasta que exista `analysis/style_spec.json` |
-| `rea_stop_gate.sh` | `Stop` | Con una composición creada, no deja cerrar hasta que `output/final.mp4` sea un video real |
-| `rea_cache_hint.sh` | `PreToolUse` · Higgsfield | Recuerda reutilizar `assets/images/` antes de gastar créditos |
-
-Todos los agentes siguen las fases y compuertas de `SKILL.md`; donde el agente soporta hooks (hoy, el plugin de Claude Code) además se hacen cumplir. Los hooks solo actúan dentro de un workspace de ReelDNA (un proyecto con `motion/` o un marcador `.reeldna`). En cualquier otro proyecto salen sin hacer nada.
-
-## Estado
-
-**Beta.** La skill se instala en todos los agentes que probamos, los hooks tienen tests (`tests/hooks.test.sh`) y el plugin de Claude Code se instala limpio. El pipeline de 7 fases ya se validó una vez de punta a punta con 3 referencias reales: [Run 01](examples/run-01/README.md). Las compuertas funcionaron, la auditoría detectó una diferencia real que se corrigió en una iteración y el estilo quedó empaquetado como skill. [Run 02](examples/run-02/README.md) toma el estilo de un reel puntual y lo lleva a una pieza de grabados en inglés y español, con arte de dominio público y música local. Los hooks de Hermes y OpenClaw son experimentales. La skill está escrita en inglés y el agente te responde en tu idioma.
-
-## Uso responsable
-
-ReelDNA extrae **estructura, tiempos y lenguaje visual**: nunca guiones, voces, música, logos ni footage de las referencias. La skill le indica al agente descargar solo referencias que tengas permiso de analizar, respetar los términos de cada plataforma, no saltear logins ni protecciones, dejar las referencias fuera del resultado y del repo, y avisar antes de cualquier generación paga.
-
-## Créditos, contribuciones y licencia
-
-Créditos completos en el [README en inglés](README.md#credits). Para contribuir: [CONTRIBUTING.md](CONTRIBUTING.md), [código de conducta](CODE_OF_CONDUCT.md) y [seguridad](SECURITY.md). Licencia [MIT](LICENSE).
+[Créditos](README.md#credits) · [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [MIT](LICENSE) · [Cambios](CHANGELOG.md)

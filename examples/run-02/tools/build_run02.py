@@ -8,6 +8,10 @@ import os, re, math, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "skills/reeldna/scripts"))
+from timeline import build, check, frame
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 C = os.path.join(HERE, "motion", "composition" if LANG == "en" else "composition_" + LANG)
 TXT = {"en": {"q_old": "copy?", "q_new": "decode.", "q_size": 230, "s_old": "style", "a1": "Any", "a_old": "style.", "a_new": "agent.",
@@ -348,6 +352,7 @@ s = ('    tl.set("#s14-mark .m-ring, #s14-mark .m-rail", { strokeDashoffset: 0 }
 S.append(("s14", 13.0, 1.5, scene("s14", b, s)))
 
 TOTAL = 14.5
+os.makedirs(os.path.join(C, "compositions"), exist_ok=True)
 for sid, _, _, html in S:
     open(os.path.join(C, "compositions", f"{sid}.html"), "w", encoding="utf-8", newline="\n").write(html)
 hosts = "\n".join(
@@ -369,39 +374,43 @@ vo_path = os.path.join(HERE, "motion", f"vo_{LANG}.json")
 VO = ""
 if os.path.exists(vo_path):
     import json as _json
-    lines = {l["id"]: l for l in _json.load(open(vo_path, encoding="utf-8"))}
-    old = {sid: (st, du) for sid, st, du, _ in S}
-    html_of = {sid: h for sid, _, _, h in S}
-    new_start, factor = {"s01": 0.0}, {"s01": 1.0}
-    t = old["s01"][1]
-    warp_pts = [(0.0, 0.0), (old["s01"][1], t)]
-    for vid, sids in GROUPS:
-        g_old = sum(old[x][1] for x in sids)
-        need = lines[vid]["duration_s"] + LEAD + BREATH + (HOLD_END if vid == "v9" else 0.0)
-        f = max(1.0, need / g_old)
-        lines[vid]["start"] = round(t + LEAD, 2)
-        for x in sids:
-            new_start[x], factor[x] = round(t, 3), f
-            t += old[x][1] * f
-            warp_pts.append((old[x][0] + old[x][1], round(t, 3)))
-    TOTAL = round(t, 2)
-
-    def warp(x):  # old absolute time -> new absolute time (piecewise linear over scene boundaries)
-        for (o0, n0), (o1, n1) in zip(warp_pts, warp_pts[1:]):
-            if o0 <= x <= o1:
-                return round(n0 + (x - o0) * (n1 - n0) / max(1e-9, o1 - o0), 3)
-        return x
+    source = _json.loads(Path(vo_path).read_text(encoding="utf-8"))
+    rows = source["lines"] if isinstance(source, dict) else source
+    lines = {line["id"]: line for line in rows}
+    for line in rows:
+        file = Path(line["file"])
+        if not file.is_absolute():
+            candidates = [Path(vo_path).parent / file, Path(HERE).parent / file, file]
+            line["file"] = str(next((p for p in candidates if p.is_file()), file).resolve())
+    plan = dict(fps=FPS, lang=LANG, lead_s=LEAD, breath_s=BREATH, tail_s=HOLD_END,
+                scenes=[dict(id=sid, start=st, duration=du) for sid, st, du, _ in S],
+                lines=[dict(lines[vid], scenes=sids) for vid, sids in GROUPS],
+                events=[dict(id=i, source_s=tt) for i, _, tt, _ in SFX])
+    timeline_dir = Path(vo_path).parent
+    timeline = build(plan, output_root=timeline_dir)
+    if "--preview" not in sys.argv:
+        check(timeline, delivery=True, root=timeline_dir)
+    lines = {line["id"]: line for line in timeline["lines"]}
+    mapped = {scene["id"]: scene for scene in timeline["scenes"]}
+    # Map old absolute time -> new absolute time (piecewise linear over scene boundaries).
+    for event in timeline["events"]:
+        if event["id"] == "a-riser":
+            event["frame"] = mapped["s13"]["start_frame"] + frame(0.1 - 10.03, FPS)
+    check(timeline)
+    effects = {event["id"]: event["frame"] / FPS for event in timeline["events"]}
+    TOTAL = timeline["frames"] / FPS
+    (timeline_dir / f"timeline.{LANG}.json").write_text(_json.dumps(timeline, indent=2), encoding="utf-8")
 
     S2 = []
     for sid, st, du, h in S:
-        f = factor[sid]
+        f = mapped[sid]["duration"] / du
         if f > 1.0:  # play the scene's own timeline through a proxy so every tween slows by f
             h = h.replace(f'    window.__timelines["{sid}"] = tl;',
                           f'    const __w = gsap.timeline({{ paused: true }});\n'
                           f'    __w.add(tl.tweenFromTo(0, tl.duration(), {{ duration: tl.duration() * {f:.4f}, ease: "none" }}), 0);\n'
                           f'    window.__timelines["{sid}"] = __w;')
             open(os.path.join(C, "compositions", f"{sid}.html"), "w", encoding="utf-8", newline="\n").write(h)
-        S2.append((sid, round(new_start[sid], 2), round(du * f, 2), h))
+        S2.append((sid, mapped[sid]["start"], mapped[sid]["duration"], h))
     S = S2
     hosts = chr(10).join(
         f'      <div id="{sid}" class="clip" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{st}" data-duration="{du}" data-track-index="1" data-track-kind="graphics"></div>'
@@ -410,13 +419,16 @@ if os.path.exists(vo_path):
     tags = []
     for n, (vid, _) in enumerate(GROUPS):
         ln = lines[vid]
-        shutil.copy(ln["file"], os.path.join(C, "assets", "vo", f"{vid}.wav"))
+        wav = timeline_dir / ln["file"]
+        dest = Path(C) / "assets" / "vo" / f"{vid}.wav"
+        if wav.resolve() != dest.resolve():
+            shutil.copy(wav, dest)
         tags.append(f'      <audio id="vo-{vid}" class="clip" src="assets/vo/{vid}.wav" data-start="{ln["start"]}" data-track-index="{40 + n}" data-volume="1"></audio>')
     _json.dump(list(lines.values()), open(vo_path.replace(".json", ".placed.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     VO = chr(10).join(tags)
-    SFX = [(i, fl, (round(new_start["s13"] + 0.1 - 10.03, 2) if i == "a-riser" else warp(tt)), round(v * 0.6, 2)) for i, fl, tt, v in SFX]
+    SFX = [(i, fl, effects[i], round(v * 0.6, 2)) for i, fl, tt, v in SFX]
     SFX = [x for x in SFX if x[2] >= 0]
-    BGM = (f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0.15" data-duration="{round(TOTAL - 0.15, 2)}" '
+    BGM = (f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0.15" data-duration="{TOTAL - 0.15}" '
            f'data-track-index="2" data-volume="0.32" data-fade-in="0.25" data-fade-out="1.2"></audio>')
 audio = BGM + "\n" + "\n".join(f'      <audio id="{i}" class="clip" src="assets/sfx/{f}.mp3" data-start="{t}" data-track-index="{n + 3}" data-volume="{v}"></audio>'
                   for n, (i, f, t, v) in enumerate(SFX))

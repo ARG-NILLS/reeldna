@@ -1,0 +1,30 @@
+{
+  "file": "pulso.mp4",
+  "sha256": "a29f8ee9521e662c1701394475110482b6ca33e168d3d938f115c421985464ed",
+  "decoded": true,
+  "frames": 360,
+  "duration_sec": 12.0,
+  "resolution": "1080x1920",
+  "fps": 30.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    3.0,
+    4.5,
+    6.0
+  ],
+  "cuts": 3,
+  "hook_cuts": 0,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 0.25,
+  "lang": "es",
+  "hyperframes": "external",
+  "inputs": {
+    "spec": "c01800b8bc69026b06305fcd52ce1a2a5f47436d3d35cc4fd01b5c48db3e8268"
+  },
+  "status": "technical_pass"
+}

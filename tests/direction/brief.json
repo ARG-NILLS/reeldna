@@ -1,0 +1,114 @@
+{
+  "title": "¿Qué pieza encaja?",
+  "language": "es",
+  "fps": 30,
+  "brand": {
+    "colors": [
+      "#101D2B",
+      "#17C99B",
+      "#FFFFFF"
+    ],
+    "fonts": [
+      "Arial"
+    ],
+    "voice": "Guía en español, tono directo",
+    "assets": []
+  },
+  "openings": [
+    "¿Cuál encaja?",
+    "Elegí una pieza",
+    "¿Ves la diferencia?"
+  ],
+  "selected": "A",
+  "narrative": {
+    "question": "¿Cuál encaja?",
+    "problem": "Dos siluetas similares.",
+    "withheld": "La orientación correcta.",
+    "demonstration": "Una pieza gira con su guía y entra.",
+    "close": "La solución se repite."
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "start_frame": 0,
+      "end_frame": 90,
+      "copy": "¿Cuál encaja?",
+      "action": "Comparar dos piezas.",
+      "information": "Hay dos candidatas.",
+      "framing": "Plano general",
+      "camera": "Fija",
+      "proof": "Dos piezas junto al hueco.",
+      "medium": "svg",
+      "candidate_3d": false,
+      "anchors": {
+        "candidates": 30
+      }
+    },
+    {
+      "id": "s2",
+      "start_frame": 90,
+      "end_frame": 180,
+      "copy": "Posición, orientación, encaje.",
+      "action": "Iluminar los tres pasos.",
+      "information": "Tres criterios deciden el encaje.",
+      "framing": "Plano general",
+      "camera": "Fija",
+      "proof": "Tres líneas y rótulos distintos.",
+      "medium": "svg",
+      "candidate_3d": false,
+      "anchors": {
+        "position": 96,
+        "orientation": 123,
+        "fit": 156
+      }
+    },
+    {
+      "id": "s3",
+      "start_frame": 180,
+      "end_frame": 270,
+      "copy": "Un cuarto de giro.",
+      "action": "Girar y encajar.",
+      "information": "La orientación desbloquea el paso.",
+      "framing": "Plano general",
+      "camera": "Fija",
+      "proof": "El borde coincide y cesa el movimiento.",
+      "medium": "svg",
+      "candidate_3d": true,
+      "anchors": {
+        "contact": 245
+      }
+    },
+    {
+      "id": "s4",
+      "start_frame": 270,
+      "end_frame": 360,
+      "copy": "La misma regla en cada copia.",
+      "action": "Repetir el símbolo.",
+      "information": "La regla vale a escala.",
+      "framing": "Plano general",
+      "camera": "Fija",
+      "proof": "Todas las copias quedan alineadas.",
+      "medium": "svg",
+      "candidate_3d": false,
+      "anchors": {
+        "repeat": 303
+      }
+    },
+    {
+      "id": "s5",
+      "start_frame": 360,
+      "end_frame": 450,
+      "copy": "Era la de la derecha.",
+      "action": "Resaltar la pieza elegida.",
+      "information": "Se resolvió la pregunta inicial.",
+      "framing": "Plano general",
+      "camera": "Fija",
+      "proof": "La pieza sigue alineada en el hueco.",
+      "medium": "svg",
+      "candidate_3d": false,
+      "anchors": {
+        "answer": 387
+      }
+    }
+  ]
+}

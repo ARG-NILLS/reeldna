@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-21
+
+- Analyze one authorized reference or a coherent set of three. Keep measured observations separate from original creative targets. The migration tool preserves existing style profiles.
+- Compare three openings against a shared body, map shots to audio frames and prepare a six-second pilot. Four independent review roles track findings and invalidate decisions when inputs change.
+- Build an editable five-beat HyperFrames composition in Spanish or English. The SVG path includes two OFL fonts. An optional Sculta and Three.js example bakes 90 transparent frames for a spatial demonstration.
+- Check the actual MP4, language, timing and local assets. Claude Code hooks distinguish drafts, pending pilots and deliveries. A changed asset or render requires a fresh audit.
+- Explore the new [collection](examples/collection/) and its editable sources. The [installation guide](docs/INSTALL.md) covers the dependencies and the upgrade from 0.4.x.
+
 ## 0.4.1 — 2026-11-30 (beta)
 
 - **Run 02 official narration, rebuilt.** New scene-by-scene script (EN + ES), one clear line per part of the reel.

@@ -5,13 +5,13 @@
     "url": "https://github.com/ARG-NILLS"
   },
   "metadata": {
-    "description": "ReelDNA: reverse-engineer reel editing styles into reusable agent skills."
+    "description": "Analyze editing styles and produce original short videos with a reusable agent skill."
   },
   "plugins": [
     {
       "name": "reeldna",
       "source": "./",
-      "description": "Reverse-engineer a reel's editing style into style_spec.json and render new videos in that style with HyperFrames.",
+      "description": "Turn references or an original brief into a shot plan, an editable HyperFrames project and an audited MP4.",
       "category": "media",
       "homepage": "https://github.com/ARG-NILLS/reeldna"
     }

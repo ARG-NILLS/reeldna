@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NÁCAR · Sérum de luz</title>
+<style>
+@font-face{font-family:Instrument;src:url('InstrumentSans-Regular.ttf')}
+*{box-sizing:border-box;margin:0}
+body,main{width:1080px;height:1920px;overflow:hidden}
+main{position:relative;background:#E6AE86;color:#421B0F;text-align:center}
+video,.clip{position:absolute;inset:0;width:1080px;height:1920px}
+.copy{position:absolute;left:110px;width:860px;line-height:1.1;font:94px Georgia,serif;letter-spacing:-3px}
+#detail{background:radial-gradient(ellipse 66% 14% at 50% 69%,#fff0dbb8,transparent)}
+#drop{top:1255px}
+#benefit,#closing{background:linear-gradient(#fff0db40,transparent 29%)}
+#ritual{top:193px}
+#mark{top:154px;font-size:137px;letter-spacing:18px;padding-left:18px}
+#cta{top:337px;font:45px Instrument,sans-serif;letter-spacing:1px}
+</style>
+<script src="gsap.min.js"></script>
+</head>
+<body>
+<main id="main" data-composition-id="main" data-width="1080" data-height="1920" data-duration="12" data-start="0" data-fps="30">
+<video id="plate" class="clip" src="plate.mp4" muted playsinline data-start="0" data-duration="12" data-track-index="0"></video>
+<div id="detail" class="clip" data-start="3" data-duration="3" data-track-index="1">
+  <div id="drop" class="copy">Gota a <i>gota.</i></div>
+</div>
+<div id="benefit" class="clip" data-start="6" data-duration="3" data-track-index="1">
+  <div id="ritual" class="copy">Tu ritual de <i>luz.</i></div>
+</div>
+<div id="closing" class="clip" data-start="9" data-duration="3" data-track-index="1">
+  <div id="mark" class="copy">NÁCAR</div>
+  <div id="cta" class="copy">Descubrí el sérum</div>
+</div>
+<audio id="mix" class="clip" src="mix.wav" data-start="0" data-duration="12" data-track-index="2" data-volume="1"></audio>
+</main>
+<script>
+const tl = gsap.timeline({paused:true});
+tl.to({clock:0},{clock:12,duration:12,ease:"none"},0);
+function show(id,start,end){
+  tl.fromTo(id,{opacity:0,y:28},{opacity:1,y:0,duration:.57,ease:"power3.out"},start);
+  if(end) tl.to(id,{opacity:0,y:-12,duration:.23,ease:"sine.in"},end-.23);
+}
+show("#drop",3.06,5.14);
+show("#ritual",6.02,8.98);
+show("#mark",9,null);
+show("#cta",9.38,null);
+tl.to("#detail",{opacity:0,duration:.26},4.92);
+window.__timelines={main:tl};
+</script>
+</body>
+</html>

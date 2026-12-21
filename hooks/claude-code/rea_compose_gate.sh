@@ -16,10 +16,8 @@ if [ ! -s "$SPEC" ]; then
   echo "[ReelDNA gate] Missing $SPEC. Finish Phase 2 (contact sheet + style spec) before composing." >&2
   exit 2
 fi
-for key in style_name aspect_ratio resolution fps hook_pattern typography color_palette; do
-  if ! grep -q "\"$key\"" "$SPEC"; then
-    echo "[ReelDNA gate] $SPEC is incomplete: missing \"$key\". Complete Phase 2 before composing." >&2
-    exit 2
-  fi
-done
+if ! rea_audit spec "$SPEC" >/dev/null; then
+  echo "[ReelDNA gate] Complete the measured style spec before composing." >&2
+  exit 2
+fi
 exit 0

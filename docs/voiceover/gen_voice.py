@@ -16,6 +16,11 @@ Quality gate (Chatterbox can keep generating invented speech after the text):
      are cut. Failing takes are regenerated with the next seed.
 """
 import argparse, difflib, json, os, re, subprocess, tempfile, time, unicodedata
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills/reeldna/scripts"))
+from timeline import wav_metadata
 
 import torch
 import torchaudio as ta
@@ -106,6 +111,7 @@ ap.add_argument("--wps", type=float, default=2.8)
 ap.add_argument("--min-coverage", type=float, default=0.95)
 ap.add_argument("--merge", action="store_true", help="update an existing report.json instead of replacing it")
 ap.add_argument("--no-transcript", action="store_true")
+ap.add_argument("--permission", choices=("own", "authorized", "pending"), default="pending")
 a = ap.parse_args()
 
 os.makedirs(a.out, exist_ok=True)
@@ -147,21 +153,29 @@ for ln in lines:
             ok = dur <= max(expected * 1.5, 2.5)
         tries.append({"seed": seed, "duration_s": round(dur, 2), "accepted": ok, "coverage": cov, "heard": heard,
                       "gen_s": round(time.time() - t1, 1)})
-        if ok and (best is None or dur < best[1]):
+        if best is None or ok or dur < best[1]:
             best = (wav, dur, seed)
+            selected = tries[-1]
+        if ok:
             break
-    if best is None:  # keep the shortest take, flagged
-        k = min(range(len(tries)), key=lambda i: tries[i]["duration_s"])
-        torch.manual_seed(tries[k]["seed"])
-        best = (trim(model.generate(say, **kw), model.sr), tries[k]["duration_s"], tries[k]["seed"])
+    # If none passed, keep the shortest take, flagged, without regenerating a different waveform.
     wav, dur, seed = best
     path = os.path.join(a.out, f'{ln["id"]}.wav')
     ta.save(path, wav, model.sr)
+    saved = wav_metadata(path)
+    dur = saved["duration_s"]
+    passed = selected["accepted"] and not a.no_transcript
+    if passed:
+        actual, sr = ta.load(path)
+        verified, cov, heard = transcript_gate(path, ln.get("check", ln["text"]), a.lang, sr, actual)
+        passed = cov >= a.min_coverage and verified.shape[-1] == actual.shape[-1] and dur <= max(expected * 1.5, 2.5)
+    else:
+        cov, heard = selected["coverage"], selected["heard"]
     report["lines"].append({"id": ln["id"], "text": ln["text"], "spoken_as": say, "file": os.path.basename(path),
-                            "duration_s": round(dur, 2), "expected_s": round(expected, 2), "seed": seed,
-                            "passed": tries[-1]["accepted"], "coverage": tries[-1]["coverage"], "heard": tries[-1]["heard"], "tries": tries,
+                            **saved, "expected_s": round(expected, 2), "seed": seed, "lang": a.lang,
+                            "permission": a.permission, "passed": passed, "coverage": cov, "heard": heard, "tries": tries,
                             "words_per_s": round(words / dur, 2)})
-    print(f'{ln["id"]}: {dur:.2f}s seed {seed} tries {len(tries)} coverage {tries[-1]["coverage"]} | heard: {tries[-1]["heard"]}')
+    print(f'{ln["id"]}: {dur:.2f}s seed {seed} tries {len(tries)} coverage {cov} | heard: {heard}')
 
 rp = os.path.join(a.out, "report.json")
 if a.merge and os.path.exists(rp):
@@ -171,3 +185,5 @@ if a.merge and os.path.exists(rp):
     report["lines"].sort(key=lambda x: x["id"])
 json.dump(report, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("model load", round(load_s, 1), "s on", device)
+if any(not line.get("passed") for line in report["lines"]):
+    sys.exit("Rejected or unverified narration. Inspect report.json before using these files.")

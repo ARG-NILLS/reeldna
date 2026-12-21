@@ -10,18 +10,8 @@ fi
 source "$(dirname "$0")/rea_common.sh"
 [ -z "$ROOT" ] && exit 0
 [ -f "$ROOT/composition/index.html" ] || exit 0
-MP4="$ROOT/output/final.mp4"
-if [ ! -s "$MP4" ]; then
-  echo "[ReelDNA gate] A composition exists but $MP4 is missing or empty. Render it (npx hyperframes render) and verify it with ffprobe before finishing." >&2
-  exit 2
-fi
-if command -v ffprobe >/dev/null 2>&1; then
-  if ! ffprobe -v error -select_streams v:0 -show_entries stream=codec_type -of csv=p=0 "$MP4" 2>/dev/null | grep -q video; then
-    echo "[ReelDNA gate] $MP4 exists but has no valid video stream (ffprobe)." >&2
-    exit 2
-  fi
-elif [ "$(head -c 8 "$MP4" | tail -c 4)" != "ftyp" ]; then
-  echo "[ReelDNA gate] $MP4 is not an MP4 container (no ftyp box). Install ffprobe for a full check." >&2
+if ! rea_audit gate "$ROOT" >/dev/null; then
+  echo "[ReelDNA gate] Delivery requires output/final.mp4 and its matching output/audit.json. Set analysis/stage.json to draft or pilot_pending for unfinished work." >&2
   exit 2
 fi
 exit 0

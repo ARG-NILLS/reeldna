@@ -24,3 +24,8 @@ examples/*/composition*/assets/bgm/*.wav
 examples/*/composition*/assets/sfx/*.mp3
 !examples/*/final.*.mp4
 examples/*/final.*.voz.mp4
+
+!skills/reeldna/references/
+__pycache__/
+*.py[cod]
+.pytest_cache/

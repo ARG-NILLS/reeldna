@@ -2,30 +2,40 @@
 
 ReelDNA is an Agent Skill (`skills/reeldna/SKILL.md`) for any AI agent, plus optional guard hooks that enforce its gates. Pick one path.
 
+## Inicio rápido en español
+
+1. Instalá la skill desde tu proyecto con `npx skills add ARG-NILLS/reeldna --skill reeldna`. Elegí un agente y abrí una sesión nueva. Para instalar a mano, copiá la carpeta completa `skills/reeldna/`.
+2. Prepará Python 3.10+, FFmpeg y ffprobe. Para medir referencias, instalá `python -m pip install numpy opencv-python-headless` en un entorno aislado. Si tu intérprete se llama `python3`, usá ese nombre.
+3. Elegí el motor. HTML y SVG usan HyperFrames. Los generadores locales de [la colección](../examples/collection/) detallan sus propios requisitos. Las fuentes del kit incluyen sus licencias.
+4. Para actualizar desde 0.4.x, guardá tus cambios locales y actualizá juntos la skill y los hooks. El instalador manual conserva `settings.json`. Probá los comandos de [verificación](#verify) desde una copia del repositorio.
+
 ## Requirements
 
-| Tool | Why | Install |
+| Component | Required for | Setup |
 |---|---|---|
-| `bash` | Only for the enforced gates (hook scripts) | macOS/Linux: built in. Windows: Git Bash |
-| `ffmpeg` + `ffprobe` | Frame extraction, measurements, render check | `brew install ffmpeg` · `sudo apt install ffmpeg` · `winget install Gyan.FFmpeg` |
-| `node` + `npx` | HyperFrames CLI | [nodejs.org](https://nodejs.org) |
-| `python3` + `pip` | `gallery-dl` / `yt-dlp` downloads | `pip install gallery-dl yt-dlp` |
-| HyperFrames skills | Composition and render engine | `npx skills add heygen-com/hyperframes` |
+| Python 3.10+ | Planning, audits, Claude Code validation hooks | Use `python` or `python3` on PATH |
+| FFmpeg and ffprobe | Media measurements, pilot generation, decoding and encoding | `brew install ffmpeg` · `sudo apt install ffmpeg` · `winget install Gyan.FFmpeg` |
+| NumPy and OpenCV | Motion analysis | `python -m pip install numpy opencv-python-headless` in a virtual environment |
+| Node.js and npx | HTML projects using HyperFrames | [Node.js](https://nodejs.org) and the [production guide](../skills/reeldna/references/production.md) |
+| Bash | Manual Claude Code install and hooks | Git Bash on Windows |
+| gallery-dl or yt-dlp | Optional authorized downloads | Prefer local files |
 
-Optional, by production mode: Higgsfield MCP (image generation, credits), `FISH_AUDIO_API_KEY` (paid TTS), `PIXABAY_API_KEY` (music). Set API keys as environment variables; never commit them.
+The [collection](../examples/collection/) includes per-project build instructions. The standard workflow can run on local assets. Paid image or narration services are optional. Obtain approval before spending credits. Keep credentials outside the repository.
+
+**Upgrading from 0.4.x.** Preserve local customizations and update the entire skill and hooks together using your original installation method. Keep existing classic specs or migrate a measured profile with `python skills/reeldna/scripts/audit_render.py migrate examples/run-01/style_spec.json --out migrated.json`. A legacy MP4 alone no longer passes the delivery gate.
 
 ## A. Any AI agent (recommended)
 
 ReelDNA is a standard [Agent Skill](https://agentskills.io). The open-source [`skills` CLI](https://github.com/vercel-labs/skills) installs it into the skills folder of each agent it detects:
 
 ```bash
-npx skills add ARG-NILLS/reeldna                       # project scope, detected agents
-npx skills add ARG-NILLS/reeldna -g                    # user-wide
-npx skills add ARG-NILLS/reeldna -a codex -a cursor    # specific agents
-npx skills add heygen-com/hyperframes                  # render engine (required)
+npx skills add ARG-NILLS/reeldna --skill reeldna                       # project scope, detected agents
+npx skills add ARG-NILLS/reeldna --skill reeldna -g                    # user-wide
+npx skills add ARG-NILLS/reeldna --skill reeldna -a codex -a cursor    # specific agents
+npx skills add heygen-com/hyperframes                  # for HTML compositions
 ```
 
-Verified installs: Codex, Cursor, Gemini CLI, GitHub Copilot, Antigravity, Windsurf and Claude Code. The CLI supports 70+ agents (OpenCode, Cline, Goose, Kiro, Roo, Zed, Continue, Amp, Qwen Code, Hermes Agent, OpenClaw…); run `npx skills add --help` for the current list.
+See [compatibility](COMPATIBILITY.md) for installation coverage and verification limits.
 
 In these agents the phase gates are **instructions** the agent follows from `SKILL.md`. For enforced gates, use Claude Code (B or C) or port the hooks to your agent (see D).
 
@@ -38,7 +48,7 @@ claude plugin marketplace add ARG-NILLS/reeldna
 claude plugin install reeldna@reeldna
 ```
 
-Start a new session. The skill and all three hooks are active; no `settings.json` edit is needed. Disable any time with `claude plugin disable reeldna@reeldna`. If you also installed the skill with `npx skills`, that's fine: the hooks only come from the plugin.
+Start a new session and check the three plugin entries in `/hooks`. The plugin supplies its own hook configuration. Disable any time with `claude plugin disable reeldna@reeldna`. If you also installed the skill with `npx skills`, that's fine: the hooks only come from the plugin.
 
 ## C. Manual install for Claude Code
 
@@ -65,12 +75,19 @@ Only inside a ReelDNA workspace: a project with a `motion/` folder (the skill cr
 
 | Hook | Blocks when |
 |---|---|
-| Compose gate | A tool writes a file under `composition/` and `analysis/style_spec.json` is missing |
-| Stop gate | `composition/index.html` exists and `output/final.mp4` is missing, empty or not a video. Lets the turn end on the second attempt (loop guard) |
+| Compose gate | A tool writes a file under `composition/` and `analysis/style_spec.json` is missing, incomplete or contains invalid values |
+| Stop gate | `composition/index.html` exists and delivery lacks a matching MP4 and audit. Drafts and pending pilots can stop. The second attempt is allowed to prevent loops. |
 | Cache hint | Never blocks; adds a reminder before Higgsfield calls when `assets/images/` has files |
+
+Set `analysis/stage.json` explicitly. Use `{"stage":"draft"}` during production, `{"stage":"pilot_pending"}` during review and e.g. `{"stage":"delivery","lang":"es"}` for delivery. Without a marker the stop hook assumes delivery. The hook checks the style spec and any accompanying timeline and manifest. For a procedural build without HTML, run the [audit commands](../skills/reeldna/references/production.md) directly.
 
 ## Verify
 
+From the repository root, validate the included style and build a shot plan into a new folder without rendering a video.
+
 ```bash
-bash tests/hooks.test.sh
+python skills/reeldna/scripts/audit_render.py spec examples/run-01/style_spec.json
+python skills/reeldna/scripts/direction.py tests/direction/brief.json --out motion-test
 ```
+
+For contributor checks, see [CONTRIBUTING.md](../CONTRIBUTING.md).

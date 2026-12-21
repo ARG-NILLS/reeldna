@@ -1,0 +1,32 @@
+{
+  "lang": "en",
+  "theme": "graphite",
+  "beats": [
+    {
+      "title": "Which|one fits?",
+      "label": "CHALLENGE",
+      "caption": "Which piece fits?"
+    },
+    {
+      "title": "Count the|sides.",
+      "label": "GEOMETRY",
+      "caption": "Count the sides. There are six."
+    },
+    {
+      "title": "Turn the|piece.",
+      "label": "ROTATION",
+      "caption": "Turn the piece to line it up."
+    },
+    {
+      "title": "Repeat the|pattern.",
+      "label": "PATTERN",
+      "caption": "The pattern repeats."
+    },
+    {
+      "title": "Piece B|fits.",
+      "label": "SOLUTION",
+      "caption": "Piece B fits perfectly."
+    }
+  ],
+  "series": "FORM   /   02"
+}

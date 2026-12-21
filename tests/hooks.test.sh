@@ -32,25 +32,35 @@ expect "compose gate ignores other composition/ dirs" 0 rea_compose_gate.sh "$P"
 echo '{}' > "$M/analysis/style_spec.json"
 expect "compose gate blocks an empty spec"          2 rea_compose_gate.sh "$P" "$(w "$M/composition/index.html")"
 cp "$(dirname "$0")/../templates/style_spec.template.json" "$M/analysis/style_spec.json"
+expect "compose gate blocks placeholders"           2 rea_compose_gate.sh "$P" "$(w "$M/composition/index.html")"
+cp "$(dirname "$0")/../examples/run-01/style_spec.json" "$M/analysis/style_spec.json"
 expect "compose gate allows composition with spec"  0 rea_compose_gate.sh "$P" "$(w "$M/composition/index.html")"
 
 echo "stop gate with a composition"
 touch "$M/composition/index.html"
 expect "blocks when final.mp4 is missing"           2 rea_stop_gate.sh "$P" '{}'
 expect "loop guard lets the turn end"               0 rea_stop_gate.sh "$P" '{"stop_hook_active": true}'
+echo '{"stage":"draft"}' > "$M/analysis/stage.json"
+expect "draft needs no final MP4"                   0 rea_stop_gate.sh "$P" '{}'
+echo '{"stage":"pilot_pending"}' > "$M/analysis/stage.json"
+expect "pending pilot needs no final MP4"           0 rea_stop_gate.sh "$P" '{}'
+echo '{"stage":"delivery","lang":"es"}' > "$M/analysis/stage.json"
 echo junk > "$M/output/final.mp4"
 expect "blocks a fake final.mp4"                    2 rea_stop_gate.sh "$P" '{}'
 if command -v ffmpeg >/dev/null 2>&1; then
   ffmpeg -loglevel error -f lavfi -i color=c=black:s=64x64:d=0.5 -y "$M/output/final.mp4"
-  expect "allows a real final.mp4"                  0 rea_stop_gate.sh "$P" '{}'
-  # Minimal PATH: on most dev machines ffprobe is elsewhere, so this exercises the ftyp fallback.
-  NOFF="/usr/bin:/bin"
-  got=$(printf '{}' | PATH="$NOFF" CLAUDE_PROJECT_DIR="$P" /bin/bash "$H/rea_stop_gate.sh" >/dev/null 2>&1; echo $?)
-  [ "$got" = 0 ] && { PASS=$((PASS+1)); echo "  ok    minimal-PATH check accepts real MP4"; } || { FAIL=$((FAIL+1)); echo "  FAIL  minimal-PATH check on real MP4 ($got)"; }
+  expect "MP4 alone is not audited"                  2 rea_stop_gate.sh "$P" '{}'
+  py=python3
+  python3 -V >/dev/null 2>&1 || py=python
+  "$py" -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d.update(resolution="64x64", aspect_ratio="1:1",fps=25,duration_sec=0.52); json.dump(d,open(p,"w"))' "$M/analysis/style_spec.json"
+  "$py" -B "$H/../../skills/reeldna/scripts/audit_render.py" render "$M/output/final.mp4" --lang es --spec "$M/analysis/style_spec.json" --out "$M/output/audit.json"
+  expect "allows a real audited final.mp4"           0 rea_stop_gate.sh "$P" '{}'
+  # Minimal PATH and ftyp fallback replaced by shared, hash-bound verification.
   cp "$M/output/final.mp4" "$TMP/real.mp4"; echo junk > "$M/output/final.mp4"
-  got=$(printf '{}' | PATH="$NOFF" CLAUDE_PROJECT_DIR="$P" /bin/bash "$H/rea_stop_gate.sh" >/dev/null 2>&1; echo $?)
-  [ "$got" = 2 ] && { PASS=$((PASS+1)); echo "  ok    minimal-PATH check rejects fake MP4"; } || { FAIL=$((FAIL+1)); echo "  FAIL  minimal-PATH check on fake MP4 ($got)"; }
+  expect "stale audit fails"                         2 rea_stop_gate.sh "$P" '{}'
   cp "$TMP/real.mp4" "$M/output/final.mp4"
+  echo '{"stage":"delivery","lang":"en"}' > "$M/analysis/stage.json"
+  expect "wrong-language report fails"               2 rea_stop_gate.sh "$P" '{}'
 else
   echo "  skip  real MP4 cases (ffmpeg not installed)"
 fi

@@ -1,32 +1,41 @@
 ---
 name: reeldna
-description: Reverse-engineers the editing style of 3 reference videos (reels, shorts, motion graphics) into a contact sheet and a style_spec.json, then produces new videos in that style with HyperFrames, optional voice/image/music services, a parity audit and packaging as a reusable skill. Use when the user asks to replicate or copy the style of a reel, reverse-engineer a video edit, make a video "like these references", or invokes /reeldna. Works in any language; reply in the user's language.
+description: Analyze one or three authorized videos, or start with an original brief. Build a reusable style spec, shot plan and pilot. Render reels, shorts, ads or motion graphics with HyperFrames or a local procedural renderer and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video quality checks. Reply in the user's language.
 ---
 
-# ReelDNA — reverse-engineer a reel's style, render new videos in it
+# ReelDNA — analyze, direct and render short videos
 
-Step-by-step operating procedure for an AI agent to replicate an editing style (motion graphics, narrated reels, B-roll pieces, or the user's own footage) through systematic reverse engineering, without a manual video editor.
+Start from a brief or authorized references. Translate the creative decision into an explicit style, frame clock, shot plan and delivery checks.
 
 Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con Claude (Lorena Bordonaba)](https://www.youtube.com/watch?v=7Z8BTSx8TNs), structured with the principles of [REA — Reverse Engineer Anything](https://github.com/songshikang0111/awesome-REA-cases/blob/main/INDEX.en.md) and [RAE — Reverse API Engineer](https://medium.com/@technicalbot/rae-termux-reverse-engineer-any-website-793c4f8fc292).
 
-**Scope.** The renderer is HyperFrames (HTML → MP4), so the strongest fit is motion graphics and kinetic typography, optionally layered over the user's own footage. Live-action editing styles can be analyzed, but only reproduced to the extent HTML compositing allows; say so when it applies.
+**Scope.** HyperFrames composes HTML, SVG, typography and footage. For shots driven by physics, geometry or audio, a local renderer can generate frames and encode them with FFmpeg. Both paths use the same direction, editorial review and technical checks. Flag limitations when a reference depends on live-action material the user has not supplied.
 
 ---
 
 ## 0. Responsible use (always applies)
 
-- Extract **structure, timing and visual grammar** only. Never reproduce the references' scripts, voices, music, logos, characters, footage or any other protected material in the output.
+- For reference-based work, extract **structure, timing and visual grammar** only. Never reproduce the references' scripts, voices, music, logos, characters, footage or any other protected material in the output.
 - Only download references the user says they are allowed to analyze. Respect each platform's terms of service; if a download requires bypassing a login, paywall or technical protection, stop and ask the user to provide the file instead.
 - Keep downloaded references in `references/` for analysis only. Never commit them, ship them, or reuse their frames in the new video.
 - Tell the user before any action that spends money or credits (image generation, paid TTS), with an estimate when one is available.
 
 ---
 
+## Execution contract
+
+Resolve `SKILL_DIR` to this file's folder. Use the installed Python tools, not guessed paths. See [production commands](references/production.md), [motion analysis](references/motion-analysis.md) and [direction, pilot and reviewer roles](references/direction.md). The executable checks below take priority over historical demo instructions.
+
+- One approved source gives a limited profile. Three coherent sources support a multi-source profile. For a wholly original brief, label targets as authored, use the classic schema and never invent measurements or a reference.
+- Start a draft by writing `{"stage":"draft"}` to `motion/analysis/stage.json`. Before scaling the pilot use `pilot_pending`. Block editorial approval until the four independent reviews and an authorized decision are recorded. A technical preview is not approval.
+- For final delivery set stage to `delivery` and record the language. The stop hook verifies the audit against the actual output and specification. Use the same CLI checks even where hooks are unavailable. Keep results local unless the user explicitly authorizes publication to a named destination. Separate permission to publish a repository from permission to post to social accounts.
+- Keep one frame clock. Choose native HTML/SVG by default, add the optional [3D kit](references/production.md) only for spatial information. The two fit presets are original demonstrations, not a universal conversion of arbitrary scenes into 3D.
+
 ## 1. Principles (REA + RAE)
 
 | Layer | Principle | Concrete application |
 | :--- | :--- | :--- |
-| **REA** | Decompose without source code | Never imitate "from memory". Analyze 3 coherent references, extract frames, build `contact_sheet.png` + `style_spec.json` with observable metrics (cut rhythm, typography, palette, entrances/exits). |
+| **REA** | Identify the source of each rule | Use measured cut rhythm, typography, palette and motion from the approved sources. For an original brief, identify every creative target as authored. |
 | **REA** | Verifiable behavioral parity | Abstract the visual grammar that makes the format work, then audit the final render against `style_spec.json` before delivering. |
 | **RAE** | Wrap every tool as a contract | Treat each external service (gallery-dl, Higgsfield, Fish Audio, Pixabay, HyperFrames) as a deterministic interface with inputs, outputs, auth and a local fallback. |
 | **RAE** | State and budget control via gates | Phase gates (enforced by hooks where the agent supports them) keep the phase order, require a valid render before finishing, and push reuse of cached assets before spending credits. |
@@ -41,7 +50,7 @@ In Phase 1, create everything **except `composition/`**, which is created in Pha
 
 ```text
 motion/
-├── references/          # 3 reference videos of the same style (analysis only, never committed)
+├── references/          # one or three clips when provided (analysis only, never committed)
 ├── analysis/
 │   ├── frames/          # extracted frames
 │   ├── contact_sheet.png
@@ -51,7 +60,7 @@ motion/
 │   ├── icons/
 │   ├── voice/           # user recording or generated narration
 │   └── audio/           # music and SFX
-├── composition/         # HyperFrames project (Phase 5)
+├── composition/         # source for the chosen renderer (Phase 5)
 └── output/              # final.mp4 and previews
 ```
 
@@ -63,7 +72,7 @@ motion/
 | :--- | :--- | :--- | :--- |
 | Download references/resources | [`gallery-dl`](https://github.com/mikf/gallery-dl), `yt-dlp` | `pip install gallery-dl yt-dlp` (needs Python 3) | Files the user drops into `references/` or `assets/` |
 | Decomposition and A/V metrics | `ffmpeg` + `ffprobe` | Local CLI | The agent environment's own media inspection |
-| Composition and render | [HyperFrames](https://github.com/heygen-com/hyperframes) | `npx skills add heygen-com/hyperframes` installs the `/hyperframes` and `/media-use` skills; the CLI runs as `npx hyperframes <command>` | None (required) |
+| Composition and render | [HyperFrames](https://github.com/heygen-com/hyperframes) | `npx skills add heygen-com/hyperframes` installs the `/hyperframes` and `/media-use` skills; the CLI runs as `npx hyperframes <command>` | Local procedural frame generator and FFmpeg |
 | SFX, icons | [`/media-use`](https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/SKILL.md) | Ships with HyperFrames | Local library in `assets/audio/` |
 | Image generation | [Higgsfield MCP](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) (Nano Banana / Pro) | MCP connector `https://mcp.higgsfield.ai/mcp`, OAuth; **spends credits** ([rules](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp)) | 100% HTML/CSS motion graphics, or `assets/images/` |
 | Voice-over (TTS / cloning) | [Fish Audio](https://fish.audio/text-to-speech/) | [REST API](https://docs.fish.audio/api-reference/introduction), env `FISH_AUDIO_API_KEY`; paid | User recording in `assets/voice/`, or `npx hyperframes tts` (local) |
@@ -80,9 +89,9 @@ The gates in Section 5 apply in every agent: you must respect them yourself. Age
 | :--- | :--- | :--- |
 | `rea_compose_gate.sh` | PreToolUse `Write\|Edit\|MultiEdit\|NotebookEdit` | Blocks (exit 2) writing a file under `composition/` while `analysis/style_spec.json` is missing. Only the target path is checked. |
 | `rea_cache_hint.sh` | PreToolUse `mcp__higgsfield.*` | Never blocks; reminds you to reuse `assets/images/` before spending credits. |
-| `rea_stop_gate.sh` | Stop | Once `composition/index.html` exists, blocks ending the turn until `output/final.mp4` exists and has a video stream (ffprobe, or an MP4 header check). If blocked and you genuinely need the user's input, explain why and end the turn again: the loop guard lets the second attempt through. |
+| `rea_stop_gate.sh` | Stop | Once `composition/index.html` exists, blocks ending the turn until `output/final.mp4` has a matching technical audit in delivery mode. If blocked and you genuinely need the user's input, explain why and end the turn again: the loop guard lets the second attempt through. |
 
-Phases 2 and 4 checks (contact sheet, measured audio duration) are your discipline, not hooks.
+Manually verify the reference sheet when applicable, audio duration and editorial review. A procedural project without `composition/index.html` must run the delivery CLI directly.
 
 ---
 
@@ -92,27 +101,27 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 
 ### Phase 1 — Reference curation and scoping
 - **Goal:** one coherent visual language before any code or prompt.
-- **Ask the user for:** 3 reference videos with a consistent style (links or local files), a script (or permission to draft one), and the production mode. Good places to find references: the user's own saved reels, Pinterest boards, or the [Prompt Motion](https://prompt-motion.com/) library, which publishes motion-graphics videos together with the prompt that made them (useful as both visual reference and brief). Modes:
-  - `hybrid with images` (generated or local images + motion graphics),
-  - `100% HTML motion graphics` (no image generation, no credits),
-  - `edit own footage` (overlays and typography on the user's clip).
-- **REA rule:** if the references contradict each other, stop and ask which style wins. One project = one style.
-- **Gate 1:** 3 valid references confirmed + production mode chosen. Create the workspace (Section 2).
+Use the supplied material. Request only missing decisions that affect scope or rights. Select one input route.
+
+| Input | Evidence | Contract |
+| --- | --- | --- |
+| Original brief | Audience, offer, message, call to action, platform and duration | Classic style spec with `"basis": "authored"`. Set explicit targets. Omit fabricated reference data. |
+| One authorized clip | Local source ID and measured interval | Schema v2, `confidence: limited`. Separate observations from assumptions. |
+| Three authorized clips | Distinct sources of the same style | Schema v2, `confidence: coherent`. Resolve conflicting rules before combining. |
+
+- **Gate 1.** Confirm script or drafting scope, aspect ratio, language, rights and budget. Choose generated graphics, local imagery, own footage or a combination. Create the workspace in Section 2.
 
 ### Phase 2 — Ingest and REA decomposition
-- **Cost:** use a fast/cheap model or subagent for downloading and frame extraction if your agent supports model routing.
-- **Actions:**
-  1. Check for `gallery-dl`, `yt-dlp` and `ffmpeg`; if missing, tell the user what you will install and install it (or ask them to).
-  2. Download the 3 references into `references/` (Section 0 applies).
-  3. Measure each reference with `ffprobe` (resolution, fps, duration) and detect cuts with ffmpeg scene detection (e.g. `select='gt(scene,0.3)'`) to compute cut density.
-  4. Extract frames: dense in the first 3 seconds (the hook), then 1 fps plus every scene change.
-  5. Build `analysis/contact_sheet.png` (chronological grid with timestamps).
-  6. Inspect the sheet and write `analysis/style_spec.json`. Fill measured fields (`aspect_ratio`, `resolution`, `fps`, `cut_density_per_sec`, `duration_sec`) from the measurements, not by eye, and record the Phase 1 choice in `production_mode`. Minimum schema:
+1. **With references**, use local copies where possible. Follow [motion analysis](references/motion-analysis.md) to measure timing, cuts, motion and palette. Inspect the generated `contact.png` and save the selected sheet as `analysis/contact_sheet.png`. Record sources, intervals, confidence, output targets and exceptions per [schema](schemas/style_spec.schema.json). Use `ffprobe` and scene detection to confirm the format and cut rate.
+2. **With an original brief**, set format, duration, hook, typography, safe zones, rhythm and palette in advance. Skip downloads and reference measurements. Plan to sample the actual draft for the contact sheet.
+3. Write `analysis/style_spec.json`. Use the following classic structure as a starting point and replace all placeholders.
 
 ```json
 {
   "style_name": "style-name",
   "production_mode": "100% HTML motion graphics",
+  "basis": "authored",
+  "duration_sec": 15.0,
   "aspect_ratio": "9:16",
   "resolution": "1080x1920",
   "fps": 30,
@@ -141,40 +150,48 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 }
 ```
 
-- **Gate 2:** `analysis/contact_sheet.png` exists and `analysis/style_spec.json` is **complete**: every key of the schema above is present, measured fields come from ffprobe/scene detection, and no value is left as a placeholder. (The compose hook checks that `style_name`, `aspect_ratio`, `resolution`, `fps`, `hook_pattern`, `typography` and `color_palette` exist.) Offer the user a look at both before producing.
+- **Gate 2.** Validate the completed spec with [the production CLI](references/production.md). For reference-based work, also require the contact sheet and review the measured fields.
 
 ### Phase 3 — Environment setup
-1. Install HyperFrames if missing: `npx skills add heygen-com/hyperframes`.
-2. Confirm the `/hyperframes` and `/media-use` skills are available and `npx hyperframes --help` runs.
-3. Check only the connectors the chosen mode needs: Higgsfield MCP (OAuth done), `FISH_AUDIO_API_KEY` or a local voice file, `PIXABAY_API_KEY` if music will be downloaded.
-- **Gate 3:** HyperFrames works and each needed connector is verified, or its local fallback is declared.
+
+1. Check Python 3.10+, FFmpeg and ffprobe. Use the local tool versions and record dependencies.
+2. **HyperFrames** is the default for editable HTML. Confirm its skills and CLI. Follow the installed launcher instructions. Examples below use the standalone CLI syntax.
+3. **Procedural rendering** suits original 3D scenes, audio-reactive geometry and specialized simulations. Verify a sample frame, font licenses and local dependencies before a full bake. Preserve the source code and seed.
+4. Check external connectors only when requested and authorized. Prefer local resources.
+- **Gate 3.** The chosen renderer, required dependencies and fallbacks are available.
 
 ### Phase 4 — Script, voice and assets
-- **Audio first:** produce or load the voice **before** fixing animation timing, so every cut lands on the narration.
+- **Audio first.** Time narration to measured takes. For instrumental work, map beats and sound cues to the frame clock. For silent pieces, plan explicit visual holds.
 1. **Script:** use the user's script, or draft one paced to `style_spec.json` if they asked for a test script.
-2. **Voice:** generate with Fish Audio (expressive tags in brackets) or use the user's recording; save as `assets/voice/narration.mp3`. Measure its duration with `ffprobe` and get word timestamps with `npx hyperframes transcribe`.
+2. **Voice, if requested.** With permission, generate with Fish Audio (expressive tags in brackets) or use the user's recording; save as `assets/voice/narration.mp3`. Measure its duration with `ffprobe` and get word timestamps with `npx hyperframes transcribe`.
 3. **Visual assets:** check `assets/images/` and `assets/icons/` first. Then, by mode:
    - hybrid: generate missing images with Higgsfield (Nano Banana / Pro), prompts consistent with `color_palette` and `visual_layers`; announce credit use first;
    - 100% HTML: no image generation; solve everything with SVG, CSS and animated type;
    - own footage: ingest the user's clip and plan overlays on top of it.
-4. **SFX and music:** request SFX matching `sfx_cues` through `/media-use`; optionally fetch music via Pixabay into `assets/audio/`.
-- **Gate 4:** every referenced asset exists on disk; narration (if any) has a measured duration.
+4. **SFX and music.** Use original synthesis, an approved library or cleared tracks. Record rights, origins and substitutions. A previous demo does not establish permission to reuse its audio.
+5. Generate three opening options and a shot plan following [direction](references/direction.md). Match each shot to the frame clock. Produce a timeline for timed narration.
+- **Gate 4.** Verify local assets, credits, audio duration, shot coverage and the selected opening.
 
-### Phase 5 — Composition in HyperFrames
-1. From `motion/`, create the project non-interactively at the spec's resolution, e.g. `npx hyperframes init composition --non-interactive --example blank --resolution portrait` (`portrait` = 1080x1920, `landscape` = 1920x1080, `square` = 1080x1080; see `npx hyperframes init --help`). Then translate `style_spec.json` + timed script + `assets/` paths into it. HyperFrames needs assets inside its project: copy or link what you use into `composition/assets/`.
-2. Map every beat explicitly (e.g. `0.0–3.0 s` hook, development, close) using the spec's `aspect_ratio`, `resolution`, `fps`, typography, safe zones, transitions and SFX cues.
-3. Run `npx hyperframes check` (fix every error), and offer `npx hyperframes preview` if the user wants to adjust layers or text by hand.
-- **Gate 5:** `npx hyperframes check` passes with no errors and no broken asset paths.
+### Phase 5 — Composition
+
+Keep editable source in `composition/`. Use absolute frame indices, explicit dimensions and one fixed fps. Check every beat against the style spec.
+
+- **HyperFrames.** Create the project at the target resolution, copy approved assets inside it and run `npx hyperframes check composition` from the workspace. Resolve every error. Use [the five-beat kit](references/production.md) for the assembly example.
+- **Procedural.** Keep the generator, input parameters, dependency versions and reproducible command. Mark pre-rendered shots as `footage` in the shot plan and describe the renderer in `action`. Use deterministic animation time, render an image sequence or pipe raw video frames into FFmpeg. Sync the approved mix without trimming the final beat. Keep a source and rights inventory alongside the generator. HTML inventory checks apply only to HTML compositions.
+- **Gate 5.** Review a draft at phone scale. Check headline, action, end card, transition frames, sound and safe areas. For original work, save a chronological contact sheet from this draft.
 
 ### Phase 6 — Parity audit and final render
-1. Render: `npx hyperframes render composition --output output/final.mp4` (run from `motion/`; adapt flags to the installed HyperFrames version, see `npx hyperframes render --help`).
+
+First follow [the pilot procedure](references/direction.md) on a draft, including a blind read, style check, technical review and controlled A/B comparison. Re-render changed inputs and invalidate stale reviews. For previously approved work still audit the final file per language. If the user requested only a pilot or a technical experiment, deliver it as such and flag any pending decisions.
+1. Render the approved cut to `output/final.mp4` using either `npx hyperframes render composition --output output/final.mp4` or the recorded procedural build. Run [render and verify](references/production.md) against the actual MP4, spec and language. Supply a timeline and HTML manifest when used. Record the real renderer and version in the project notes. Set `analysis/stage.json` to delivery with the language, then run `audit_render.py gate motion` from the project root.
+
 2. **Parity checklist (required before delivering):**
    - [ ] `output/final.mp4` exists and is larger than 0 bytes.
    - [ ] `ffprobe` resolution, aspect ratio and fps equal the spec's `resolution`, `aspect_ratio` and `fps`.
-   - [ ] Cut density of the first 3 s (ffmpeg scene detection) is within ±25% of `hook_pattern.cut_density_per_sec`.
+   - [ ] Compare cuts across the declared hook window with the target. Review differences above 25% and any cut where zero was intended. Inspect measured flashes and transitions by eye.
    - [ ] Audio (voice + SFX + music) does not clip and is in sync with the cuts.
-   - [ ] No cut-off text, unreadable overlaps or missing images (check stills with `npx hyperframes snapshot`).
-3. If any item fails, fix `composition/` and re-render (at most 2 automatic iterations, then ask the user).
+   - [ ] No cut-off text, unreadable overlaps or missing images (inspect stills from the decoded final file).
+3. Fix failures, regenerate affected outputs and repeat checks. Report unresolved blockers. Publish only after explicit authorization for the intended files and destination.
 
 ### Phase 7 — Package as a reusable skill
 - **Goal:** go from one hand-made video to dozens with the same style by invoking a skill with a new script.
@@ -201,6 +218,6 @@ Move through the phases in order and respect every gate. **Do not skip phases.**
 
 ## 7. Quality and safety rules
 
-- **No hallucinated paths or commands:** verify every file in `assets/` exists and read the real output of `ffprobe` and `npx hyperframes render` before reporting success.
+- **No hallucinated paths or commands:** verify every file in `assets/` exists and inspect `ffprobe`, the renderer log and the final audit before reporting success.
 - **Credits:** announce batch image generation before starting; prefer local assets and pure HTML/CSS animation.
 - **Clean failure:** when an external tool fails (rate limit, expired token, private URL), switch to the Section 3 fallback at once and tell the user the exact cause.

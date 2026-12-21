@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReelDNA measured style v2",
+  "type": "object",
+  "required": ["schema_version", "style_name", "aspect_ratio", "resolution", "fps", "hook_pattern", "typography", "color_palette", "visual_layers", "audio_design", "viral_mechanics", "references", "confidence", "target", "exceptions"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "style_name": {"$ref": "#/$defs/text"},
+    "aspect_ratio": {"type": "string", "pattern": "^[1-9][0-9]*:[1-9][0-9]*$"},
+    "resolution": {"$ref": "#/$defs/size"},
+    "fps": {"$ref": "#/$defs/positive"},
+    "hook_pattern": {
+      "type": "object", "required": ["duration_sec", "visual_trigger", "cut_density_per_sec"],
+      "properties": {
+        "duration_sec": {"$ref": "#/$defs/positive"},
+        "visual_trigger": {"$ref": "#/$defs/text"},
+        "cut_density_per_sec": {"type": "number", "minimum": 0}
+      }
+    },
+    "typography": {
+      "type": "object", "required": ["hierarchy", "safe_zones", "animation_style"],
+      "properties": {
+        "hierarchy": {"$ref": "#/$defs/list"},
+        "safe_zones": {"$ref": "#/$defs/text"},
+        "animation_style": {"$ref": "#/$defs/text"}
+      }
+    },
+    "color_palette": {
+      "type": "object", "required": ["background", "primary_text", "accent"],
+      "properties": {
+        "background": {"$ref": "#/$defs/color"},
+        "primary_text": {"$ref": "#/$defs/color"},
+        "accent": {"$ref": "#/$defs/color"}
+      }
+    },
+    "visual_layers": {"$ref": "#/$defs/list"},
+    "audio_design": {
+      "type": "object", "required": ["pacing", "music_mood", "sfx_cues"],
+      "properties": {
+        "pacing": {"$ref": "#/$defs/text"}, "music_mood": {"$ref": "#/$defs/text"},
+        "sfx_cues": {"type": "array"}
+      }
+    },
+    "viral_mechanics": {"$ref": "#/$defs/text"},
+    "references": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "type": "object", "required": ["source", "start_s", "end_s"],
+        "properties": {
+          "source": {"$ref": "#/$defs/text"},
+          "start_s": {"type": "number", "minimum": 0}, "end_s": {"$ref": "#/$defs/positive"}
+        }
+      }
+    },
+    "target": {
+      "type": "object", "required": ["resolution", "fps", "duration_sec"],
+      "properties": {
+        "resolution": {"$ref": "#/$defs/size"},
+        "fps": {"$ref": "#/$defs/positive"}, "duration_sec": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["field", "reason"],
+        "properties": {"field": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}}
+      }
+    }
+  },
+  "oneOf": [
+    {"properties": {"confidence": {"const": "limited"}, "references": {"minItems": 1, "maxItems": 1}}},
+    {"properties": {"confidence": {"const": "coherent"}, "references": {"minItems": 3, "maxItems": 3}}}
+  ],
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S", "not": {"enum": ["style-name", "todo", "tbd", "unknown", "placeholder", "null"]}},
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "color": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"},
+    "size": {"type": "string", "pattern": "^[1-9][0-9]*x[1-9][0-9]*$"},
+    "list": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}
+  }
+}

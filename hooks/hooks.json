@@ -1,5 +1,5 @@
 {
-  "description": "ReelDNA gates: style spec before composing, valid final.mp4 before finishing, reuse cached images before spending credits.",
+  "description": "Validate the style before composition, check the MP4 and its audit on delivery, and suggest cached images before spending credits.",
   "hooks": {
     "PreToolUse": [
       {

@@ -14,12 +14,16 @@ The most valuable contribution is **a real run report**: run the 7 phases on ref
 ## Before opening a PR
 
 ```bash
+python -m pip install numpy opencv-python-headless
+python -B -m unittest discover -s tests -p 'test_*.py'
 bash tests/hooks.test.sh
+npm install --no-save --package-lock=false --ignore-scripts gsap@3.15.1
+bash tests/install.test.sh
 shellcheck -x -S warning install.sh tests/*.sh hooks/claude-code/*.sh hooks/hermes/*.sh
 claude plugin validate .
 ```
 
-CI runs the first two on every push and PR.
+CI runs the Python, hook, installer, JSON and ShellCheck checks on main, feature branches and pull requests. Run the Claude plugin validator locally when available.
 
 ## Pull requests
 

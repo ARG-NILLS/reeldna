@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "style_name": "PULSO",
+  "_source": "Original brief for a fictional Buenos Aires festival. Authored targets, no references.",
+  "production_mode": "Procedural 3D curves, kinetic type, synthesized music, offline FFmpeg bake",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "duration_sec": 12,
+  "hook_pattern": {
+    "duration_sec": 3,
+    "visual_trigger": "Rings swell on the first kick under a question",
+    "cut_density_per_sec": 0
+  },
+  "typography": {
+    "hierarchy": [
+      "Bricolage Grotesque Bold",
+      "Geist Mono Regular"
+    ],
+    "animation_style": "Per-line shutter, continuous deformation and beat accents",
+    "safe_zones": "Text between x=100..903 and y=252..1505"
+  },
+  "color_palette": {
+    "background": "#0E0D0D",
+    "primary_text": "#F7F3E7",
+    "accent": "#FF4920"
+  },
+  "visual_layers": [
+    "question",
+    "night",
+    "stages",
+    "duration",
+    "date and action"
+  ],
+  "audio_design": {
+    "pacing": "24 beats at 120 BPM. Shot lengths 3, 1.5, 1.5, 2 and 4 seconds.",
+    "music_mood": "Synthesized acid house in F minor",
+    "sfx_cues": [
+      "White noise lift",
+      "Tape stop",
+      "Snare roll into last 8 beats"
+    ]
+  },
+  "viral_mechanics": "Open on a question. Build scale in three counts. Reveal the festival and ticket prompt."
+}
