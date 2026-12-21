@@ -9,7 +9,8 @@ The CLI also writes `analysis/tool_plan.json`. Pass `--project DIR` to inspect a
 1. Transcribe authorized local references independently. Use the installed HyperFrames transcription command after checking its help, or accept a timed transcript. Check names, numbers, the first sentence and every critical word against the recording. For silent material describe text and actions with frame times.
 2. Mark five beats per source with its local ID and time range: question, problem, withheld information, demonstration and close. Distinguish observation from interpretation. Keep the original transcript out of a reusable package.
 3. Preserve approved copy. Where the user requested new writing and supplied none, propose up to ten original directions. Confirm the chosen idea. Write a short original takeaway for each of the five beats in the optional `narrative` object.
-4. Draft three distinct original openings for one promise. Vary the words only, with fixed actions, framing, body, ending and voice profile. To compare pictures instead, run a separate controlled experiment. Match guide levels in actual renders. Never infer retention from a reader's preference.
+4. When writing new copy for a controlled comparison, draft three distinct openings for one promise. Vary the words only, with fixed actions, framing, body, ending and voice profile. To compare pictures instead, run a separate controlled experiment. Match guide levels in actual renders. Never infer retention from a reader's preference.
+5. Apply [Humanizer for spoken scripts](humanizer/spoken.md) automatically to new or explicitly editable lines, including each opening. Check the source, performance and locked phrases before selecting a take. Use approved lines unchanged. When the script is a file, pass it to pilot review with `--input script=PATH` so an edit invalidates earlier evidence.
 
 ## Build the direction package
 

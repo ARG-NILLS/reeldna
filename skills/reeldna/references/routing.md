@@ -39,6 +39,7 @@ Existing briefs work unchanged. Add a top-level `routing` object to express prod
 | `three_d` | Omit to infer from `shots[].candidate_3d` and GLB or glTF assets in `brand.assets`. Set true to request Three.js or false to stay flat. |
 | `choreography` | Defaults to true for HyperFrames, Canvas or spatial inserts. Enable to prefer GSAP when detected. Disable for an existing timeline with its own easing. |
 | `voice` | `none` by default. `recorded` uses an approved existing track. `local` looks for Kokoro ONNX or Piper. A brand voice description alone never opts into synthesis. |
+| `script` | The agent uses `draft` for editable scripts. Existing complete briefs default to `approved` and keep their exact wording. |
 | `captions` | Defaults to false. With speech, prefer local faster-whisper or Whisper for independent review. Otherwise plan a manual check of supplied cues. |
 | `visual_craft` | Defaults to true. Detect the optional Visual Craft Workflow. Set false to skip discovery and use ReelDNA alone. |
 
@@ -70,6 +71,7 @@ The companion cannot change missing prerequisites, approval requirements or the 
 
 ## Read the result
 
+- `humanizer.mode` is `edit` for drafts and `preserve` for supplied or approved scripts. The agent applies [the bundled guide](humanizer/spoken.md) to new writing before voice work, even without a planning file. The planner records the mode and checks guide integrity for drafts. It never rewrites the brief or signs off a script.
 - `engine` and `reason` explain the composition choice. `tools` lists the selected stack, including required components that still need setup. `candidate_shots` retains the original shot IDs even when an explicit override disables 3D.
 - `status: needs_setup` means at least one required local signal is absent. Inspect `missing` and `fallback`. Resolve the missing dependency or choose an approved alternative and regenerate the plan. Never silently replace the project's renderer or spend credits.
 - `status: planned` means discovery found the required signals. Run the [production checks](production.md) before a render. Neither status certifies a GPU, browser automation, installed weights, audio rights, package compatibility or available credits.

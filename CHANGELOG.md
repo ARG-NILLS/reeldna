@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — 2026-12-21
+
+- Apply [Humanizer 5.0.2](skills/reeldna/references/humanizer/spoken.md) automatically to new scripts, opening variants and authorized rewrites before timing or recording. Include the complete guide, upstream editing exercises and [MIT notice](skills/reeldna/references/humanizer/LICENSE).
+- Preserve approved copy and existing frame plans. Support regional speech, including Rioplatense Spanish, with a separate spoken editing guide.
+- Compare local drafts for changes to figures, quotes, links and required phrases. Keep draft text out of the report.
+
 ## 0.10.0 — 2026-12-21
 
 - Preserve approved copy, timecodes and local design overrides when preparing a new cut.

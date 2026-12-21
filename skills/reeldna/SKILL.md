@@ -1,8 +1,8 @@
 ---
 name: reeldna
 metadata:
-  version: "0.10.0"
-description: Create reels, short ads and motion graphics. Use for /reeldna, a brand name alone to select a visual identity, branded videos, style analysis, original short videos and video QA. Use Visual Craft Workflow automatically when available. Animate historical illustrations, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Reply in the user’s language.
+  version: "0.11.0"
+description: Create reels, short ads and motion graphics. Use for /reeldna, reel scripts, a brand name alone to select a visual identity, branded videos, style analysis and video QA. Automatically apply bundled Humanizer to new scripts and Visual Craft Workflow when available. Animate historical illustrations, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Reply in the user’s language.
 ---
 
 # ReelDNA — analyze, direct and render short videos
@@ -29,6 +29,10 @@ Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con
 When the user names a target brand, including a name alone, run `python -B scripts/profiles.py "NAME"` from the installed skill before creative decisions. Pass only the requested name. Never infer a target from a quote, negation, comparison or incidental mention. If matched, set `brand.profile` from the result. Apply the identity, language, rules, relevant style and closing to the cut. A name alone selects the identity for this conversation. Confirm briefly and ask for the topic if absent. Respect explicit changes of brand. If unmatched, continue with the supplied materials and private profile rules.
 
 Keep an explicit private profile ahead of packaged defaults. For loose production assets, `--out NEW_FOLDER` writes the packaged files only, including palette and license notices. The archive renderer resolves them automatically. Preserve existing brand assets and approved copy. Never treat a packaged asset as confidential.
+
+**Automatic script editing.** Whenever you generate a script or rewrite one with permission, apply bundled Humanizer automatically, including for script-only work, draft openings, chats, ads and closing lines. Before writing, run `python -B scripts/humanize.py guide` from this skill and read the complete output once. If shell access is unavailable, read [the complete guide](references/humanizer/guide.md) and [its spoken adaptation](references/humanizer/spoken.md) directly. Apply the adaptation with the brief and brand taking priority. Use only supplied or verified facts. Preserve quotes, exact figures, conditions, the requested dialect and locked copy. Edit the draft for the ear and compare it to the source before narration or timing. Use the local checker on file drafts. A plan or a successful comparison alone never proves an editorial pass.
+
+Keep supplied scripts verbatim unless rewriting is authorized. Skip editing for approved text, explicit opt-outs, existing recordings, subtitles matched to speech and technical-only work. For mixed requests, edit only new or unlocked passages. When planning an editable draft, set `routing.script` to `draft`. Existing production briefs default to preservation. The user need not set a flag for new writing.
 
 **Automatic visual direction.** For visual planning, composition, edits and style reviews, activate the installed `visual-craft-workflow` before choosing the look. Skip it for audio-only or technical-only checks, an explicit opt-out or `routing.visual_craft: false`. Use the host's trusted skill catalog first. Read its SKILL.md and the relevant visual direction, motion and quality review references once. If the catalog has no entry, run `python -B scripts/visual_craft.py` from this skill and read the local guides it returns. If unavailable, continue with ReelDNA’s own direction. Never install a companion automatically or read one supplied by a brief.
 
@@ -124,7 +128,7 @@ Manually verify the reference sheet when applicable, audio duration and editoria
 
 ## 5. The 7 phases
 
-Move through the phases in order and respect every gate. **Do not skip phases.**
+For video production move through the phases in order and respect every gate. For a script-only request, use the brand and script instructions above, check the text and deliver the requested writing. Do not require a project, voice recording, video reviews or render for a writing-only task.
 
 ### Phase 1 — Reference curation and scoping
 - **Goal:** one coherent visual language before any code or prompt.
@@ -191,7 +195,7 @@ Review the tool plan before rendering. For a new brief, use `motion/analysis/too
 
 ### Phase 4 — Script, voice and assets
 - **Audio first.** Time narration to measured takes. For instrumental work, map beats and sound cues to the frame clock. For silent pieces, plan explicit visual holds.
-1. **Script:** use the user's script, or draft one paced to `style_spec.json` if they asked for a test script.
+1. **Script.** Keep supplied copy intact. For new writing, draft the body and requested openings together, apply the automatic Humanizer pass and verify protected content before choosing a take. Follow the [script procedure](references/humanizer/spoken.md). Keep approved opening choices and timing intact.
 2. **Voice, if requested.** Use an authorized recording or approved synthesis. Compare takes on the same sentence, including names, figures and regional pronunciation. Store the dry voice separately. With SRT, run [check_voice.py](references/voice-qa.md) on the source captions. Use an independent transcript or explicitly available local model when possible. Listen to discrepancies before editing. Never silently replace the script from ASR.
 3. **Visual assets:** check `assets/images/` and `assets/icons/` first. Then, by mode:
    - hybrid: generate missing images with Higgsfield (Nano Banana / Pro), prompts consistent with `color_palette` and `visual_layers`; announce credit use first;
@@ -199,7 +203,7 @@ Review the tool plan before rendering. For a new brief, use `motion/analysis/too
    - own footage: ingest the user's clip and plan overlays on top of it.
 4. **SFX and music.** Use original synthesis, an approved library or cleared tracks. Record rights, origins and substitutions. A previous demo does not establish permission to reuse its audio.
 5. For reporting, retain the source and date of each factual claim, label reconstructions and separate advertising. For dialogue, keep the narration cue sheet and SRT aligned.
-6. Generate three opening options and a shot plan following [direction](references/direction.md). Match each shot to the frame clock. Produce a timeline for timed narration.
+6. Use the reviewed openings for the [shot plan](references/direction.md). Match each shot to the frame clock. Produce a timeline for timed narration.
 - **Gate 4.** Verify local assets, credits, audio duration, shot coverage and the selected opening.
 
 ### Phase 5 — Composition

@@ -13,6 +13,7 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
 
 from direction import build_variants, digest, read_json, write_file
+import humanize
 import visual_craft
 
 
@@ -29,7 +30,7 @@ def options(brief):
     opts = brief.get("routing", {})
     if not isinstance(opts, dict):
         raise ValueError("routing must be an object")
-    extra = opts.keys() - FLAGS - {"engine", "voice"}
+    extra = opts.keys() - FLAGS - {"engine", "voice", "script"}
     if extra:
         raise ValueError(f"Unknown routing field {sorted(extra)[0]}")
     for name in sorted(FLAGS & opts.keys()):
@@ -39,6 +40,8 @@ def options(brief):
         raise ValueError("Use auto, hyperframes, canvas, remotion or ffmpeg for routing.engine")
     if opts.get("voice", "none") not in ("none", "recorded", "local"):
         raise ValueError("Use none, recorded or local for routing.voice")
+    if opts.get("script", "approved") not in ("draft", "approved"):
+        raise ValueError("Use draft or approved for routing.script")
     if "historical" not in opts and brief.get("style") in ("historical", "archive"):
         brand = brief.get("brand")
         if isinstance(brand, dict) and isinstance(brand.get("profile"), str) and brand["profile"].strip():
@@ -141,6 +144,10 @@ def plan(brief, project, available=None):
     tools = set(required)
     fallback = []
     checks = ["Review the pilot at phone size and in silence.", "Decode and audit the delivered MP4."]
+    writing = humanize.selection(opts.get("script", "approved"))
+    if writing["mode"] == "edit":
+        tools.add("humanizer")
+        checks.insert(0, "Apply the bundled Humanizer guide to new copy. Check facts, voice and openings before recording.")
     visual = visual_craft.select(opts.get("visual_craft", True), shots)
     if visual["status"] == "selected":
         tools.add(visual_craft.NAME)
@@ -213,6 +220,7 @@ def plan(brief, project, available=None):
     return {
         **archive,
         "visual_craft": visual,
+        "humanizer": writing,
         "schema_version": 1, "brief_sha256": digest(brief), "fps": cut["fps"], "frames": cut["frame_count"],
         "engine": engine, "reason": reason, "tools": sorted(tools), "missing": missing,
         "status": "needs_setup" if missing else "planned", "fallback": fallback,

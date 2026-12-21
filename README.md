@@ -1,6 +1,6 @@
 # ReelDNA
 
-[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.10.0](CHANGELOG.md)
+[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.11.0](CHANGELOG.md)
 
 **Turn a brief into a video you can make again.** ReelDNA selects tools for your project, plans each shot and checks the narration, captions and exported MP4.
 
@@ -30,6 +30,7 @@ A football result turns into an endless family voice note. In the second story, 
 
 ## What the skill selects
 
+- **[Humanizer](skills/reeldna/references/humanizer/spoken.md).** The agent edits new lines for speech before recording, including alternate openings. Supplied scripts stay intact unless you ask for a rewrite. The complete guide ships with ReelDNA.
 - **[Visual Craft Workflow](skills/reeldna/references/routing.md#visual-craft-workflow).** When installed, it guides composition, movement and the silent pilot review automatically. ReelDNA marks frames to check in the tool plan and works independently without the companion.
 - **Engine.** Honor an explicit choice or keep the existing project. New projects can use HyperFrames, Canvas or FFmpeg. ReelDNA also recognizes Remotion projects.
 - **Layers.** Select Three.js for depth and GSAP for coordinated movement. Report missing dependencies before rendering.

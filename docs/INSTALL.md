@@ -9,6 +9,12 @@ ReelDNA is an Agent Skill (`skills/reeldna/SKILL.md`) for any AI agent, plus opt
 3. Revisá el plan automático y sus dependencias. Para HTML y SVG editables podés usar HyperFrames. Los generadores locales de [la colección](../examples/collection/) detallan sus propios requisitos. Las fuentes del kit incluyen sus licencias.
 4. Para actualizar desde 0.4.x, guardá tus cambios locales y actualizá juntos la skill y los hooks. El instalador manual conserva `settings.json`. Probá los comandos de [verificación](#verify) desde una copia del repositorio.
 
+## 0.11.0 · Humanizer
+
+Actualizá la carpeta completa de ReelDNA y abrí una sesión nueva. El agente usa la guía incluida al crear guiones. No requiere instalar otra skill. Para probarla, pedí un guion de quince segundos en español rioplatense con dos personas que se ponen de acuerdo para retirar un pedido.
+
+Update the whole ReelDNA folder and start a new session. The [spoken editing guide](../skills/reeldna/references/humanizer/spoken.md) and checker work offline. Run `python -B skills/reeldna/scripts/humanize.py guide` from a checkout to inspect the complete instructions.
+
 ## 0.9.0 · Visual Craft Workflow
 
 Actualizá la carpeta completa `skills/reeldna` y abrí una sesión nueva. Si ya tenés Visual Craft Workflow, se activa automáticamente en las tareas visuales. Podés seguir usando ReelDNA sola. Conservá tus perfiles privados aparte.
