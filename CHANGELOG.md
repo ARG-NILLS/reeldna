@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-21
+
+- Match script beats to historical CC0 works using a public vocabulary. Keep a local rights record and reuse verified images offline.
+- Animate four editorial treatments with private type, palette and logo settings. Export a vertical MP4 with an optional timed mix.
+- [Read the workflow](skills/reeldna/references/archive.md) and use the local-only planner before retrieval.
+
 ## 0.7.0 — 2026-12-21
 
 - The direction CLI writes a [tool plan](skills/reeldna/references/routing.md) for each brief. It honors existing engines and reports missing dependencies and fallback options.

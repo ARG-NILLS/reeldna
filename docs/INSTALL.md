@@ -9,6 +9,10 @@ ReelDNA is an Agent Skill (`skills/reeldna/SKILL.md`) for any AI agent, plus opt
 3. Revisá el plan automático y sus dependencias. Para HTML y SVG editables podés usar HyperFrames. Los generadores locales de [la colección](../examples/collection/) detallan sus propios requisitos. Las fuentes del kit incluyen sus licencias.
 4. Para actualizar desde 0.4.x, guardá tus cambios locales y actualizá juntos la skill y los hooks. El instalador manual conserva `settings.json`. Probá los comandos de [verificación](#verify) desde una copia del repositorio.
 
+## 0.8.0 · Archivo animado / Historical motion
+
+Update the full skill folder. The [optional archive renderer](../skills/reeldna/references/archive.md) needs Python Playwright, Chrome and FFmpeg. Keep brand files in a private folder outside the install. Las marcas se conservan aparte y cada proyecto elige su propio perfil.
+
 ## 0.7.0 · Tool selection / Selección automática
 
 [Download the standalone skill ZIP](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/ReelDNA-skill-v0.7.0.zip) or update the complete `skills/reeldna` folder. Preserve local customizations and use a fresh agent session. The new planner and SRT-only checks use the Python standard library. Extra model weights and services are optional.

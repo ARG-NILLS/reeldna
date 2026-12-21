@@ -35,6 +35,7 @@ Existing briefs work unchanged. Add a top-level `routing` object to express prod
 | --- | --- |
 | `engine` | `auto` by default. Choose `hyperframes`, `canvas`, `remotion` or `ffmpeg` to pin an engine, even when its dependencies are absent. |
 | `procedural` | Defaults to false. Set true for a new scene drawn frame by frame in a browser. |
+| `historical` | Set true for branded archival animation. A top-level `style` of `"historical"` or `"archive"` with a nonempty `brand.profile` also enables it. An explicit false always opts out. |
 | `three_d` | Omit to infer from `shots[].candidate_3d` and GLB or glTF assets in `brand.assets`. Set true to request Three.js or false to stay flat. |
 | `choreography` | Defaults to true for HyperFrames, Canvas or spatial inserts. Enable to prefer GSAP when detected. Disable for an existing timeline with its own easing. |
 | `voice` | `none` by default. `recorded` uses an approved existing track. `local` looks for Kokoro ONNX or Piper. A brand voice description alone never opts into synthesis. |
@@ -44,7 +45,7 @@ Existing briefs work unchanged. Add a top-level `routing` object to express prod
 
 1. Respect an explicit engine.
 2. Preserve a known project. Look for Remotion config or dependencies, HyperFrames configuration or dependencies, and the composition attribute or a canvas in a local HTML entry point. Unrelated React projects do not select Remotion. Conflicting markers require a narrower project root or explicit engine. When no marker exists, a root `style_spec.json` can identify the engine through `production_mode`.
-3. Prefer Canvas for new procedural scenes. For a brief composed entirely of footage, assemble prepared frames or clips with FFmpeg.
+3. Prefer Canvas for new historical or procedural scenes. Otherwise, assemble a footage-only brief with FFmpeg.
 4. Default to editable HTML/SVG with HyperFrames. For a new project without HyperFrames or Node, use local Canvas frames if a browser is detected.
 5. Add layers only where needed. A 3D candidate warrants a small comparison render. Record the actual renderer and check the asset before promoting it into the cut. Use the [3D kit](../kit/studio3d/README.md) for WebGPU or WebGL 2 tests.
 
@@ -59,6 +60,7 @@ Discovery checks executable names on PATH, project-local Node entry points, know
 
 ## Apply the plan
 
+- **Historical imagery.** The planner records the CC0 catalog, profile source and rendering steps without contacting the museum. Keep brand files outside the public project. Use `brand.profile` for a local profile slug or supply `--profile` to each archive command. Verify Python Playwright, a working browser, FFmpeg and ffprobe. Use `archive.py plan` for local subject selection and `archive.py fetch` for public subject queries. Review the image, date, licensing evidence and relevance before `archive.py render`. For an existing or explicitly selected non-Canvas engine, bring the pre-rendered result into its timeline as a timed insert. Keep the original frame rate and audio.
 - **Motion.** Give one event the viewer's attention. Stagger supporting elements, decelerate entries and accelerate exits. In an ad, hold the action and brand together long enough to read on a phone. With [GSAP](https://gsap.com/docs/v3/GSAP/Timeline/seek%28%29/), seek a paused timeline to `frame / fps`. Check that revisiting a frame reproduces the visual. Adapt the [motion design principles](https://github.com/LottieFiles/motion-design-skill) to the shot.
 - **Speech.** Confirm permission, model availability and pronunciation before recording. Compare equal-level takes with the same script. Review names, regional forms and numbers on the dry track. Keep the approved transcript and listen to each disagreement flagged by [Whisper](https://github.com/openai/whisper). A detected ASR package can lack weights. Keep it offline and switch to human review if needed.
 - **Proof.** Compare a single changed section against the original. Keep the audio and remaining frames fixed when testing a visual change. Review the pilot without sound, confirm subtitle bounds and run the delivery audit for every language. Technical checks do not measure conversion.

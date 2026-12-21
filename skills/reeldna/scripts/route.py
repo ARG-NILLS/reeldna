@@ -21,7 +21,7 @@ ENGINES = {
     "ffmpeg": (),
     "remotion": ("node", "remotion"),
 }
-FLAGS = {"procedural", "three_d", "choreography", "captions"}
+FLAGS = {"procedural", "three_d", "choreography", "captions", "historical"}
 
 
 def options(brief):
@@ -38,6 +38,10 @@ def options(brief):
         raise ValueError("Use auto, hyperframes, canvas, remotion or ffmpeg for routing.engine")
     if opts.get("voice", "none") not in ("none", "recorded", "local"):
         raise ValueError("Use none, recorded or local for routing.voice")
+    if "historical" not in opts and brief.get("style") in ("historical", "archive"):
+        brand = brief.get("brand")
+        if isinstance(brand, dict) and isinstance(brand.get("profile"), str) and brand["profile"].strip():
+            return dict(opts, historical=True)
     return opts
 
 
@@ -58,7 +62,7 @@ def inventory(project):
     for name, asset in (("gsap", "dist/gsap.min.js"), ("three", "build/three.module.js")):
         if (modules / name / asset).is_file() or (project / "assets" / Path(asset).name).is_file():
             found.add(name)
-    for module in ("kokoro_onnx", "faster_whisper"):
+    for module in ("kokoro_onnx", "faster_whisper", "playwright"):
         if importlib.util.find_spec(module) is not None:
             found.add(module)
     return found
@@ -112,6 +116,8 @@ def choose_engine(opts, project, shots, found):
     current = project_engine(project)
     if current:
         return current, "Keep the existing project engine."
+    if opts.get("historical"):
+        return "canvas", "Animate historical CC0 illustrations with the selected local brand profile."
     if opts.get("procedural"):
         return "canvas", "Generate procedural frames on the project clock."
     if all(shot["medium"] == "footage" for shot in shots):
@@ -134,6 +140,28 @@ def plan(brief, project, available=None):
     tools = set(required)
     fallback = []
     checks = ["Review the pilot at phone size and in silence.", "Decode and audit the delivered MP4."]
+    archive = {}
+    if opts.get("historical"):
+        required.update(("browser", "playwright"))
+        tools.update(("browser", "playwright", "archive_search", "brand_profile"))
+        archive = {
+            "historical": True,
+            "archive": {
+                "provider": "Cleveland Museum of Art", "license": "CC0",
+                "brand": "brand.profile" if brief["brand"].get("profile") else "--profile",
+                "renderer": "canvas", "as_insert": engine != "canvas",
+                "steps": ["archive.py plan", "archive.py fetch", "archive.py render"],
+            },
+        }
+        checks.extend([
+            "Verify the local brand profile, typefaces, palette and closing mark.",
+            "Search only with public subject terms. Check relevance, dates, CC0 evidence and hashes.",
+            "Test Python Playwright with the selected browser before rendering.",
+        ])
+        if engine != "canvas":
+            fallback.append("Keep the project engine. Pre-render the Canvas animation as a timed insert.")
+        if not {"browser", "playwright"} <= found:
+            fallback.append("Resolve Python Playwright and browser availability before rendering archive shots.")
     candidates = [s["id"] for s in shots if s.get("candidate_3d")]
     has_model = any(Path(p).suffix.lower() in (".glb", ".gltf") for p in brief["brand"]["assets"])
     spatial = opts.get("three_d", bool(candidates) or has_model)
@@ -175,6 +203,7 @@ def plan(brief, project, available=None):
     if set(ENGINES[engine]) - found:
         fallback.append("Preserve the selected engine. Resolve its prerequisites before rendering.")
     return {
+        **archive,
         "schema_version": 1, "brief_sha256": digest(brief), "fps": cut["fps"], "frames": cut["frame_count"],
         "engine": engine, "reason": reason, "tools": sorted(tools), "missing": missing,
         "status": "needs_setup" if missing else "planned", "fallback": fallback,

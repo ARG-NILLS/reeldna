@@ -1,6 +1,6 @@
 ---
 name: reeldna
-description: Create original reels, short ads and motion graphics from a brief or authorized references. Select a production path automatically, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video QA. Reply in the user’s language.
+description: Find and animate historical illustrations with private brand profiles. Create original reels, short ads and motion graphics from a brief or authorized references. Select a production path automatically, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video QA. Reply in the user’s language.
 ---
 
 # ReelDNA — analyze, direct and render short videos
@@ -34,6 +34,12 @@ Resolve `SKILL_DIR` to this file's folder. Use the installed Python tools, not g
 - Start a draft by writing `{"stage":"draft"}` to `motion/analysis/stage.json`. Before scaling the pilot use `pilot_pending`. Block editorial approval until the four independent reviews and an authorized decision are recorded. A technical preview is not approval.
 - For final delivery set stage to `delivery` and record the language. The stop hook verifies the audit against the actual output and specification. Use the same CLI checks even where hooks are unavailable. Keep results local unless the user explicitly authorizes publication to a named destination. Separate permission to publish a repository from permission to post to social accounts.
 - Keep one frame clock. Choose native HTML/SVG by default, add the optional [3D kit](references/production.md) only for spatial information. The two fit presets are original demonstrations, not a universal conversion of arbitrary scenes into 3D.
+
+### Historical collage and private brand resolution
+
+For period artwork, animated archives, an engraving collage or this style applied to a script, activate [archive motion](references/archive.md) automatically. Set routing.historical on the direction brief. Resolve the named brand from its private profile before writing any visible or spoken text. Respect its current manual, voice, colors, type, logo, closing, aliases and exclusions. Use the named profile only. Never assume a brand for an unrelated project. Keep retired files intact and revise a copy. For brand-only campaigns omit tools, repository imagery, technical credits, unrelated metrics and links from public media. Keep provenance in a private sidecar.
+
+For each script beat infer a concrete object, gesture or metaphor. Use scripts/archive.py subjects and plan, then fetch by public noun. Inspect candidates, confirm the time period and CC0 evidence, and set focus before render. Use echo, focus, retrieve or match, preserve dialogue and existing chats as timed inserts, and reserve the brand signature. Run build with --offline to reuse cached art. Do not send scripts or private branding to search. If a beat has no eligible match, choose a better subject or report that gap. Always inspect the rendered output and verify the mix against the requested brand. Never upload local profiles or include them in a release.
 
 ### Browser 3D, motion and Stories
 

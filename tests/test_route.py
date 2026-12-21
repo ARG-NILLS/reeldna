@@ -69,6 +69,47 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(self.pick(set(), three_d=False)["missing"],
                          ["ffmpeg", "ffprobe", "hyperframes", "node"])
 
+    def test_historical_uses_canvas_offline_and_requires_python_playwright(self):
+        with patch("socket.create_connection", side_effect=AssertionError("unexpected network")), \
+                patch.object(subprocess, "Popen", side_effect=AssertionError("unexpected process")):
+            result = self.pick(TOOLS | {"playwright"}, historical=True)
+        self.assertEqual(result["engine"], "canvas")
+        self.assertTrue(result["historical"])
+        self.assertEqual(result["archive"]["license"], "CC0")
+        self.assertEqual(result["archive"]["brand"], "--profile")
+        self.assertFalse(result["archive"]["as_insert"])
+        self.assertEqual(result["status"], "planned")
+        self.assertTrue({"browser", "playwright", "ffmpeg", "ffprobe", "archive_search",
+                         "brand_profile"} <= set(result["tools"]))
+        incomplete = self.pick(TOOLS - {"browser"}, historical=True)
+        self.assertEqual(incomplete["missing"], ["browser", "playwright"])
+        self.assertEqual(incomplete["status"], "needs_setup")
+
+    def test_archive_style_requires_profile_and_honors_opt_out(self):
+        for style in ("historical", "archive"):
+            with self.subTest(style=style):
+                self.brief["style"] = style
+                self.brief["brand"].pop("profile", None)
+                self.assertNotIn("historical", self.pick())
+                self.brief["brand"]["profile"] = "local-brand"
+                result = self.pick()
+                self.assertEqual(result["engine"], "canvas")
+                self.assertEqual(result["archive"]["brand"], "brand.profile")
+                disabled = self.pick(historical=False)
+                self.assertEqual(disabled["engine"], "hyperframes")
+                self.assertNotIn("archive", disabled)
+                self.assertNotIn("playwright", disabled["tools"])
+                self.assertNotIn("archive_search", disabled["tools"])
+
+    def test_historical_preserves_existing_and_explicit_engines(self):
+        direction.write_file(self.root / "hyperframes.json", {})
+        for opts, expected in [({}, "hyperframes"), ({"engine": "ffmpeg"}, "ffmpeg")]:
+            with self.subTest(engine=expected):
+                result = self.pick(TOOLS | {"playwright"}, historical=True, **opts)
+                self.assertEqual(result["engine"], expected)
+                self.assertTrue(result["archive"]["as_insert"])
+                self.assertTrue(any("insert" in note for note in result["fallback"]))
+
     def test_project_evidence_precedes_auto_but_never_explicit_engine(self):
         package = self.root / "package.json"
         direction.write_file(package, {"dependencies": {"react": "19"}})
@@ -114,7 +155,8 @@ class RouteTests(unittest.TestCase):
 
     def test_reject_unknown_settings_and_invalid_direction(self):
         for opts in ({"voice": True}, {"voice": "cloud"}, {"engine": "react"}, {"engine": []},
-                     {"caption": True}, {"three_d": 1}, {"procedural": "false"}, {"choreography": None}):
+                     {"caption": True}, {"three_d": 1}, {"procedural": "false"}, {"choreography": None},
+                     {"historical": "false"}):
             with self.subTest(opts=opts), self.assertRaises(ValueError):
                 self.pick(**opts)
         self.brief["shots"][0]["end_frame"] = 1

@@ -29,3 +29,6 @@ examples/*/final.*.voz.mp4
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.reeldna/brands/
+private-cut/
+**/profile.local.json

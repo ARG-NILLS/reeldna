@@ -1,8 +1,10 @@
 # ReelDNA
 
-[English](README.md) · [Español](README.es.md)　 /　 [📦 Instalación](docs/INSTALL.md) · [🎬 Ejemplos](examples/showcase/) · [v0.7.0](https://github.com/ARG-NILLS/reeldna/releases/tag/v0.7.0)
+[English](README.md) · [Español](README.es.md)　 /　 [📦 Instalación](docs/INSTALL.md) · [🎬 Ejemplos](examples/showcase/) · [v0.8.0](CHANGELOG.md)
 
 **Convertí una idea en un video que puedas volver a producir.** ReelDNA elige herramientas según el proyecto, organiza los planos y revisa el audio, los subtítulos y el MP4.
+
+**[🗂️ Archivo animado](skills/reeldna/references/archive.md)** · Buscá obras históricas CC0 según el guion, animá detalles y usá el logo y las fuentes de cada marca desde un perfil privado.
 
 [![ReelDNA, tres noticias ilustradas y un anuncio en dos idiomas](assets/showcase/hero.jpg)](examples/showcase/)
 

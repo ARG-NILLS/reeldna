@@ -1,8 +1,10 @@
 # ReelDNA
 
-[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.7.0](https://github.com/ARG-NILLS/reeldna/releases/tag/v0.7.0)
+[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.8.0](CHANGELOG.md)
 
 **Turn a brief into a video you can make again.** ReelDNA selects tools for your project, plans each shot and checks the narration, captions and exported MP4.
+
+**[🗂️ Historical motion](skills/reeldna/references/archive.md)** · Match script beats to CC0 museum works, animate details and use local fonts and logos. Keep private identity files outside Git.
 
 [![ReelDNA, three illustrated news stories and a bilingual campaign](assets/showcase/hero.jpg)](examples/showcase/)
 
