@@ -1,0 +1,5 @@
+{
+  "transcript": "¿Cómo que todavía no terminó? River le ganó 4 a 0 a Belgrano en Córdoba. Se llevó el trofeo de campeones. ¿Qué falta? Que tu tío termine de explicar el primer gol. ¿Hace cuánto está hablando? Arrancó en el entretiempo. Va por el saludo. ¿Y el grupo de la familia? Silenciado. Para siempre.",
+  "engine": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+  "basis": "Independent local ASR of the isolated narration. Keep authored spellings after listening."
+}

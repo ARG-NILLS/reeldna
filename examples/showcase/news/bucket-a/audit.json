@@ -1,0 +1,37 @@
+{
+  "file": "03-El-balde.mp4",
+  "sha256": "0b50f5919afcf3dac5917db44ab082ecb21a798d221d698e9d03ba5490a07014",
+  "decoded": true,
+  "frames": 900,
+  "duration_sec": 30.0,
+  "resolution": "1080x1920",
+  "fps": 30.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    3.0,
+    7.0,
+    7.033333,
+    11.0,
+    11.033333,
+    15.0,
+    15.033333,
+    19.0,
+    27.0,
+    27.033333
+  ],
+  "cuts": 10,
+  "hook_cuts": 0,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 0.3333333333333333,
+  "lang": "es",
+  "hyperframes": "external / Three.js, Canvas, voces sintéticas, partitura original",
+  "inputs": {
+    "spec": "555070a34c956a661b7cb466ca5a7db7ddab82ffb84b866a8e389aca04087ded"
+  },
+  "status": "technical_pass"
+}

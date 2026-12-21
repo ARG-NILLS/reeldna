@@ -1,0 +1,28 @@
+{
+  "file": "Barimentum-A-B.mp4",
+  "sha256": "685edf4e3acce4a1aac941ad9c342386d30f20c12dfd888dc202b792a80e4f1a",
+  "decoded": true,
+  "frames": 210,
+  "duration_sec": 7.0,
+  "resolution": "1380x1304",
+  "fps": 30.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    4.0
+  ],
+  "cuts": 1,
+  "hook_cuts": 0,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 0.14285714285714285,
+  "lang": "es",
+  "hyperframes": "external / Two synchronized video crops, composed with FFmpeg",
+  "inputs": {
+    "spec": "0f629b64e6460e9cd38c91f0b0673bb721c9cac887497184ffbdfbed4d071fef"
+  },
+  "status": "technical_pass"
+}

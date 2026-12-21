@@ -1,0 +1,135 @@
+{
+  "title": "ReelDNA / Signature",
+  "language": "en",
+  "fps": 60,
+  "brand": {
+    "colors": [
+      "#14E39A",
+      "#7952F7",
+      "#5931D1",
+      "#0B0D12",
+      "#F6F7FA"
+    ],
+    "fonts": [
+      "Bricolage Grotesque",
+      "Geist Mono"
+    ],
+    "voice": "Conversational English. Separate rhythm, cuts and color with a pause.",
+    "assets": []
+  },
+  "openings": [
+    "Hide your logo. Would they still know it's you?",
+    "What gives your brand away when the logo is gone?",
+    "Could you recognize one of your reels on mute?"
+  ],
+  "selected": "A",
+  "selection_reason": "The covered eyes turn the opening question into a visual test.",
+  "narrative": {
+    "question": "Hide your logo. Would they still know it's you?",
+    "problem": "New scripts can dilute a familiar look.",
+    "withheld": "The mark first appears in the closing beat.",
+    "demonstration": "The circular framing and twin lines persist across a change of copy and hands.",
+    "close": "ReelDNA · Try it free on GitHub"
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "copy": "Hide your logo. Would they still know it's you?",
+      "information": "No logo. Would they know it’s you?",
+      "action": "Mask the eyes of the bust, cut to the engraved eye, then rebuild the portrait in four strips.",
+      "proof": "An eye in the crosshairs and a question on the mint stroke.",
+      "framing": "Vertical center",
+      "camera": "Push in to the eye",
+      "medium": "html",
+      "candidate_3d": false,
+      "start_frame": 0,
+      "end_frame": 180,
+      "anchors": {
+        "bust": 0,
+        "eye": 54,
+        "identity": 115
+      }
+    },
+    {
+      "id": "s2",
+      "copy": "It's in the rhythm. The cuts. The color.",
+      "information": "rhythm. cuts. color.",
+      "action": "Rotate a sundial, cut to a triptych of engravings, then reveal the bird on violet.",
+      "proof": "Clock hands, two vertical dividers and a violet field.",
+      "framing": "Vertical center",
+      "camera": "Front view with masks",
+      "medium": "html",
+      "candidate_3d": false,
+      "start_frame": 180,
+      "end_frame": 360,
+      "anchors": {
+        "dial": 180,
+        "cuts": 255,
+        "color": 309
+      }
+    },
+    {
+      "id": "s3",
+      "copy": "Give ReelDNA three reels.",
+      "information": "Give it three reels. ReelDNA",
+      "action": "Fan out three numbered prints. Replace them with a grid carrying the ReelDNA signature.",
+      "proof": "Three numbered cards, twelve prints and a product name.",
+      "framing": "Vertical center",
+      "camera": "Front view with a card fan",
+      "medium": "html",
+      "candidate_3d": false,
+      "start_frame": 360,
+      "end_frame": 540,
+      "anchors": {
+        "three": 360,
+        "grid": 450
+      }
+    },
+    {
+      "id": "s4",
+      "copy": "New script. Same signature.",
+      "information": "New script. Same signature.",
+      "action": "Switch hands and invert the background around a recurring double helix.",
+      "proof": "The circular framing and twin lines persist across a change of copy and hands.",
+      "framing": "Vertical center",
+      "camera": "Frontal detail",
+      "medium": "html",
+      "candidate_3d": false,
+      "start_frame": 540,
+      "end_frame": 720,
+      "anchors": {
+        "script": 540,
+        "signature": 626
+      }
+    },
+    {
+      "id": "s5",
+      "copy": "Try it free on GitHub.",
+      "information": "ReelDNA · Try it free on GitHub",
+      "action": "Rotate and reduce the enamel mark to reveal the name, invitation and URL.",
+      "proof": "Front-facing mark and github.com/ARG-NILLS/reeldna",
+      "framing": "Vertical center",
+      "camera": "Perspective 3D with frontal compositing",
+      "medium": "html",
+      "candidate_3d": true,
+      "start_frame": 720,
+      "end_frame": 900,
+      "anchors": {
+        "logo": 720,
+        "name": 787,
+        "cta": 803,
+        "url": 818,
+        "front": 826,
+        "hold": 840
+      }
+    }
+  ],
+  "routing": {
+    "engine": "auto",
+    "procedural": true,
+    "three_d": true,
+    "voice": "recorded",
+    "captions": true,
+    "choreography": false
+  }
+}

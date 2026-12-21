@@ -1,0 +1,43 @@
+{
+  "file": "Firma-AR-M-1440.mp4",
+  "sha256": "daeabe30ec97761d798a428c35617d5626028567cc1b9d1ba4c6e7b779e9e740",
+  "decoded": true,
+  "frames": 900,
+  "duration_sec": 15.0,
+  "resolution": "1440x2560",
+  "fps": 60.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    0.9,
+    1.916667,
+    3.0,
+    4.25,
+    5.15,
+    6.0,
+    7.5,
+    7.9,
+    8.116667,
+    8.3,
+    8.5,
+    8.716667,
+    8.9,
+    9.0,
+    10.433333,
+    12.0
+  ],
+  "cuts": 16,
+  "hook_cuts": 2,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 1.0666666666666667,
+  "lang": "es",
+  "hyperframes": "external / Canvas 2D with a WebGL 2 mark rendered in Three.js",
+  "inputs": {
+    "spec": "b91f4acaa6eee56c9c347466bcf54e746ce5b6ee602de93272341b260e46feb9"
+  },
+  "status": "technical_pass"
+}

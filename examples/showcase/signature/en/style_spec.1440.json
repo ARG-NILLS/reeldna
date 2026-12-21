@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "style_name": "ReelDNA / Signature",
+  "_source": "Original composition in film.js. Art direction inspired by https://prompt-motion.com/lexnlin-038035. Hook density counts two authored transitions at frames 54 and 115. No source clip measurements.",
+  "production_mode": "Canvas 2D with a WebGL 2 mark rendered in Three.js",
+  "aspect_ratio": "9:16",
+  "resolution": "1440x2560",
+  "fps": 60,
+  "duration_sec": 15,
+  "hook_pattern": {
+    "duration_sec": 3,
+    "visual_trigger": "An eye in the crosshairs and a question on the mint stroke.",
+    "cut_density_per_sec": 0.6666666666666666
+  },
+  "typography": {
+    "hierarchy": [
+      "Bricolage Grotesque Bold",
+      "Geist Mono Regular"
+    ],
+    "animation_style": "Staggered glyph reveal with a mint paint sweep.",
+    "safe_zones": "1080 × 1920 grid. Headlines centered at x=540 and limited to 890 wide. URL baseline at y=1354."
+  },
+  "color_palette": {
+    "background": "#F6F7FA",
+    "primary_text": "#0B0D12",
+    "accent": "#14E39A",
+    "secondary": "#7952F7",
+    "secondary_text": "#5931D1"
+  },
+  "visual_layers": [
+    "Mask the eyes of the bust, cut to the engraved eye, then rebuild the portrait in four strips.",
+    "Rotate a sundial, cut to a triptych of engravings, then reveal the bird on violet.",
+    "Fan out three numbered prints. Replace them with a grid carrying the ReelDNA signature.",
+    "Switch hands and invert the background around a recurring double helix.",
+    "Rotate and reduce the enamel mark to reveal the name, invitation and URL."
+  ],
+  "audio_design": {
+    "pacing": "Five three-second beats.",
+    "music_mood": "Brisk pulse underneath the voice.",
+    "sfx_cues": []
+  },
+  "viral_mechanics": "Ask viewers to recognize their brand, repeat the same visual signature across different copy, then offer the repository.",
+  "basis": "authored"
+}

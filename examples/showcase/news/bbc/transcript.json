@@ -1,0 +1,5 @@
+{
+  "transcript": "¿Quién entrevistó a quién? En el 71, la BBC entrevistó a dos alumnas. ¿Podían las mujeres hacer el mismo trabajo que los hombres? Ellas miraron al equipo. ¿Y las camarógrafas? La BBC volvió a publicar la entrevista. Más de 30 millones de vistas. ¿Y cuánto tardó en hacerse viral? Apenas 55 años.",
+  "engine": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+  "basis": "Independent local ASR of the isolated narration. Keep authored spellings after listening."
+}

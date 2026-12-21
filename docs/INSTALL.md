@@ -6,8 +6,23 @@ ReelDNA is an Agent Skill (`skills/reeldna/SKILL.md`) for any AI agent, plus opt
 
 1. Instalá la skill desde tu proyecto con `npx skills add ARG-NILLS/reeldna --skill reeldna`. Elegí un agente y abrí una sesión nueva. Para instalar a mano, copiá la carpeta completa `skills/reeldna/`.
 2. Prepará Python 3.10+, FFmpeg y ffprobe. Para medir referencias, instalá `python -m pip install numpy opencv-python-headless` en un entorno aislado. Si tu intérprete se llama `python3`, usá ese nombre.
-3. Elegí el motor. HTML y SVG usan HyperFrames. Los generadores locales de [la colección](../examples/collection/) detallan sus propios requisitos. Las fuentes del kit incluyen sus licencias.
+3. Revisá el plan automático y sus dependencias. Para HTML y SVG editables podés usar HyperFrames. Los generadores locales de [la colección](../examples/collection/) detallan sus propios requisitos. Las fuentes del kit incluyen sus licencias.
 4. Para actualizar desde 0.4.x, guardá tus cambios locales y actualizá juntos la skill y los hooks. El instalador manual conserva `settings.json`. Probá los comandos de [verificación](#verify) desde una copia del repositorio.
+
+## 0.7.0 · Tool selection / Selección automática
+
+[Download the standalone skill ZIP](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/ReelDNA-skill-v0.7.0.zip) or update the complete `skills/reeldna` folder. Preserve local customizations and use a fresh agent session. The new planner and SRT-only checks use the Python standard library. Extra model weights and services are optional.
+
+La actualización incluye la carpeta completa. Conservá las personalizaciones locales. Si usás una carpeta enlazada, actualizá su destino una sola vez. El planificador no instala dependencias. Revisá `missing` y `fallback` antes de exportar.
+
+From a checkout / Desde el repositorio
+
+```sh
+python -B skills/reeldna/scripts/direction.py examples/showcase/news/bucket-b/brief.json --project . --out motion
+python -B skills/reeldna/scripts/check_voice.py examples/showcase/news/river/captions.srt --transcript examples/showcase/news/river/transcript.json --duration 30 --lang es
+```
+
+Inspect `motion/analysis/tool_plan.json`. A status of `needs_setup` identifies missing render prerequisites. It does not prevent you from reading the plan. See [routing](../skills/reeldna/references/routing.md) and [offline voice checks](../skills/reeldna/references/voice-qa.md).
 
 ## Studio 3D · 0.6.0
 

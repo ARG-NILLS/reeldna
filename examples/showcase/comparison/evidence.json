@@ -1,0 +1,35 @@
+{
+  "original_sha256": "0b50f5919afcf3dac5917db44ab082ecb21a798d221d698e9d03ba5490a07014",
+  "variant_sha256": "742d586a0d92b119e917ac6d275198b6d120d69245691048f8b09af085b0c1be",
+  "same_first_frames": 690,
+  "all_aac_packets_identical": true,
+  "aac_payload_sha256": "SHA256=709ee8330fcda0c076a13cc1c412c25a2da9c57048f40533c54d144500577e1e",
+  "last_48_unique_decodes": 40,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "30.000000",
+      "nb_frames": "900",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "30.000000",
+      "nb_frames": "1408"
+    }
+  ],
+  "status": "technical_pass"
+}

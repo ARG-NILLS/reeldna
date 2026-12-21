@@ -1,6 +1,6 @@
 ---
 name: reeldna
-description: Analyze one or three authorized videos, or start with an original brief. Build a reusable style spec, shot plan and pilot. Render reels, shorts, ads or motion graphics with HyperFrames or Three.js (WebGPU, WebGL 2, TSL and animated GLB) and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video quality checks. Reply in the user's language.
+description: Create original reels, short ads and motion graphics from a brief or authorized references. Select a production path automatically, plan shots and 3D inserts, review voice and captions, compare edits and verify the MP4. Use for /reeldna, style analysis, original short videos, branded variants and video QA. Reply in the user’s language.
 ---
 
 # ReelDNA — analyze, direct and render short videos
@@ -9,7 +9,7 @@ Start from a brief or authorized references. Translate the creative decision int
 
 Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con Claude (Lorena Bordonaba)](https://www.youtube.com/watch?v=7Z8BTSx8TNs), structured with the principles of [REA — Reverse Engineer Anything](https://github.com/songshikang0111/awesome-REA-cases/blob/main/INDEX.en.md) and [RAE — Reverse API Engineer](https://medium.com/@technicalbot/rae-termux-reverse-engineer-any-website-793c4f8fc292).
 
-**Scope.** HyperFrames composes HTML, SVG, typography and footage. For shots driven by physics, geometry or audio, a local renderer can generate frames and encode them with FFmpeg. Both paths use the same direction, editorial review and technical checks. Flag limitations when a reference depends on live-action material the user has not supplied.
+**Scope.** Start with the project’s existing renderer and user constraints. For new work, use the local [tool planner](references/routing.md). Keep one frame clock across motion layers, narration and delivery checks. Flag any live-action material the user would need to supply.
 
 ---
 
@@ -23,6 +23,10 @@ Adapted from the 7-step workflow in [Ingeniería inversa para editar vídeos con
 ---
 
 ## Execution contract
+
+**Automatic tool selection.** For production requests, translate the agreed constraints into a brief, including optional [routing hints](references/routing.md). When editing, point the planner at the actual project. Run `python scripts/route.py BRIEF.json --project PROJECT --out PROJECT/motion/analysis/tool_plan.json` from the installed skill directory, using the real paths. For an unstructured idea, capture the project constraints first and run the planner once the brief exists. Read the engine, tools, reasons and unmet requirements before choosing the production commands. Use the selected path when supported. Resolve missing items with a compatible local fallback or explain the blocker. A plan neither installs tools nor grants permission to upload assets, spend credits or clone a voice.
+
+Use [the 20-resource guide](references/tools.md) for optional integrations. Keep editorial decisions separate from capability detection. For an ad break or sponsor, follow the [motion and comparison checklist](references/ad-break.md).
 
 Resolve `SKILL_DIR` to this file's folder. Use the installed Python tools, not guessed paths. See [production commands](references/production.md), [motion analysis](references/motion-analysis.md) and [direction, pilot and reviewer roles](references/direction.md). The executable checks below take priority over historical demo instructions.
 
@@ -59,6 +63,7 @@ motion/
 ├── references/          # one or three clips when provided (analysis only, never committed)
 ├── analysis/
 │   ├── frames/          # extracted frames
+│   ├── tool_plan.json   # local engine choice and dependency checks
 │   ├── contact_sheet.png
 │   └── style_spec.json  # the style contract
 ├── assets/
@@ -81,8 +86,8 @@ motion/
 | Composition and render | [HyperFrames](https://github.com/heygen-com/hyperframes) | `npx skills add heygen-com/hyperframes` installs the `/hyperframes` and `/media-use` skills; the CLI runs as `npx hyperframes <command>` | Local procedural frame generator and FFmpeg |
 | SFX, icons | [`/media-use`](https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/SKILL.md) | Ships with HyperFrames | Local library in `assets/audio/` |
 | Image generation | [Higgsfield MCP](https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP) (Nano Banana / Pro) | MCP connector `https://mcp.higgsfield.ai/mcp`, OAuth; **spends credits** ([rules](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp)) | 100% HTML/CSS motion graphics, or `assets/images/` |
-| Voice-over (TTS / cloning) | [Fish Audio](https://fish.audio/text-to-speech/) | [REST API](https://docs.fish.audio/api-reference/introduction), env `FISH_AUDIO_API_KEY`; paid | User recording in `assets/voice/`, or `npx hyperframes tts` (local) |
-| Transcription / word timing | `npx hyperframes transcribe` | Ships with HyperFrames | Manual timestamps from the script |
+| Voice and casting | Approved recording or authorized local speech synthesis | Compare the same sentence at matched volume | Keep a timing guide until a voice is chosen |
+| Captions | [Voice QA](references/voice-qa.md) with SRT and optional transcript | Optional faster-whisper with an explicit local model directory | Inspect timing and listen against the script |
 | Royalty-free music | Pixabay API | env `PIXABAY_API_KEY` | Local tracks in `assets/audio/` or `/media-use` |
 
 ---
@@ -160,6 +165,8 @@ Use the supplied material. Request only missing decisions that affect scope or r
 
 ### Phase 3 — Environment setup
 
+Review the tool plan before rendering. For a new brief, use `motion/analysis/tool_plan.json` from the direction CLI. If local capabilities change, rerun the planner. Read only the workflows relevant to the chosen route. A 3D insert can coexist with a 2D composition. A plugin, a package and a working renderer are separate checks.
+
 1. Check Python 3.10+, FFmpeg and ffprobe. Use the local tool versions and record dependencies.
 2. **HyperFrames** is the default for editable HTML. Confirm its skills and CLI. Follow the installed launcher instructions. Examples below use the standalone CLI syntax.
 3. **Procedural rendering** suits original 3D scenes, audio-reactive geometry and specialized simulations. Verify a sample frame, font licenses and local dependencies before a full bake. Preserve the source code and seed.
@@ -169,16 +176,19 @@ Use the supplied material. Request only missing decisions that affect scope or r
 ### Phase 4 — Script, voice and assets
 - **Audio first.** Time narration to measured takes. For instrumental work, map beats and sound cues to the frame clock. For silent pieces, plan explicit visual holds.
 1. **Script:** use the user's script, or draft one paced to `style_spec.json` if they asked for a test script.
-2. **Voice, if requested.** With permission, generate with Fish Audio (expressive tags in brackets) or use the user's recording; save as `assets/voice/narration.mp3`. Measure its duration with `ffprobe` and get word timestamps with `npx hyperframes transcribe`.
+2. **Voice, if requested.** Use an authorized recording or approved synthesis. Compare takes on the same sentence, including names, figures and regional pronunciation. Store the dry voice separately. With SRT, run [check_voice.py](references/voice-qa.md) on the source captions. Use an independent transcript or explicitly available local model when possible. Listen to discrepancies before editing. Never silently replace the script from ASR.
 3. **Visual assets:** check `assets/images/` and `assets/icons/` first. Then, by mode:
    - hybrid: generate missing images with Higgsfield (Nano Banana / Pro), prompts consistent with `color_palette` and `visual_layers`; announce credit use first;
    - 100% HTML: no image generation; solve everything with SVG, CSS and animated type;
    - own footage: ingest the user's clip and plan overlays on top of it.
 4. **SFX and music.** Use original synthesis, an approved library or cleared tracks. Record rights, origins and substitutions. A previous demo does not establish permission to reuse its audio.
-5. Generate three opening options and a shot plan following [direction](references/direction.md). Match each shot to the frame clock. Produce a timeline for timed narration.
+5. For reporting, retain the source and date of each factual claim, label reconstructions and separate advertising. For dialogue, keep the narration cue sheet and SRT aligned.
+6. Generate three opening options and a shot plan following [direction](references/direction.md). Match each shot to the frame clock. Produce a timeline for timed narration.
 - **Gate 4.** Verify local assets, credits, audio duration, shot coverage and the selected opening.
 
 ### Phase 5 — Composition
+
+Use one visual focus per beat. Stagger support layers around the voice, decelerate into the reading position and accelerate on exit. For GSAP, seek a paused timeline by frame. Check sponsor identification and the final action at phone size.
 
 Keep editable source in `composition/`. Use absolute frame indices, explicit dimensions and one fixed fps. Check every beat against the style spec.
 
@@ -197,7 +207,7 @@ First follow [the pilot procedure](references/direction.md) on a draft, includin
    - [ ] Compare cuts across the declared hook window with the target. Review differences above 25% and any cut where zero was intended. Inspect measured flashes and transitions by eye.
    - [ ] Audio (voice + SFX + music) does not clip and is in sync with the cuts.
    - [ ] No cut-off text, unreadable overlaps or missing images (inspect stills from the decoded final file).
-3. Fix failures, regenerate affected outputs and repeat checks. Report unresolved blockers. Publish only after explicit authorization for the intended files and destination.
+3. For a new outro, compare decoded frames outside the changed interval and the unchanged audio when required by the brief. Distinguish a technical pass from editorial approval and measured conversion. Fix failures, regenerate affected outputs and repeat checks. Report unresolved blockers. Publish only after explicit authorization for the intended files and destination.
 
 ### Phase 7 — Package as a reusable skill
 - **Goal:** go from one hand-made video to dozens with the same style by invoking a skill with a new script.
@@ -216,7 +226,7 @@ First follow [the pilot procedure](references/direction.md) on a draft, includin
 1. **Extraction (fast model):**
    > "Download these 3 reference videos into `motion/references/`, measure them with ffprobe, build `analysis/contact_sheet.png` and write `analysis/style_spec.json` with cut rhythm, typography, palette, transitions and attention mechanics, without copying their content."
 2. **Full production (main model):**
-   > "Using `analysis/style_spec.json` and this script: `[PASTE SCRIPT]`, generate the voice, reuse or generate the images, compose in HyperFrames, add SFX with `/media-use`, and render `output/final.mp4`."
+   > "Read the project brief and style spec. Select tools using local capabilities, plan the shots against the measured audio and show a pilot before delivery. Check subtitles, explain missing dependencies and audit the exported video."
 3. **Packaging:**
    > "Package this process and the validated style as a skill called `motion-graphic-reel` that makes a new video from just a script."
 

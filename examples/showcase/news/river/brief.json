@@ -1,0 +1,167 @@
+{
+  "title": "EN FIN. / El audio del tío",
+  "fps": 30,
+  "language": "es",
+  "brand": {
+    "fonts": [
+      "Goia Black",
+      "Geist Mono",
+      "Impact",
+      "Bricolage Grotesque"
+    ],
+    "colors": [
+      "#08090D",
+      "#F6F6F2",
+      "#19F2AC",
+      "#FB3839"
+    ],
+    "voice": "Diálogo editorial en español con voseo. Voces sintéticas de referencia.",
+    "assets": []
+  },
+  "openings": [
+    "¿Cómo que todavía no terminó?",
+    "¿Todavía se juega?",
+    "¿Cuál fue el partido más largo del año?"
+  ],
+  "selected": "A",
+  "selection_reason": "Abrir con una pregunta que el remate pueda contestar.",
+  "shots": [
+    {
+      "id": "m1",
+      "copy": "¿Cómo que todavía no terminó?",
+      "action": "Pelota sobre negro con destello rojo y pregunta",
+      "information": "¿Cómo que todavía no terminó?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Pelota sobre negro con destello rojo y pregunta",
+      "medium": "html",
+      "start_frame": 0,
+      "end_frame": 90,
+      "anchors": {
+        "speech": 3,
+        "hold": 45
+      },
+      "candidate_3d": true
+    },
+    {
+      "id": "m2",
+      "copy": "River le ganó cuatro a cero a Belgrano en Córdoba.",
+      "action": "Tablero 4 a 0 en el Kempes",
+      "information": "River le ganó cuatro a cero a Belgrano en Córdoba.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Tablero 4 a 0 en el Kempes",
+      "medium": "html",
+      "start_frame": 90,
+      "end_frame": 210,
+      "anchors": {
+        "speech": 95,
+        "hold": 150
+      }
+    },
+    {
+      "id": "m3",
+      "copy": "Se llevó el Trofeo de Campeones. ¿Qué falta?",
+      "action": "Trofeo dorado y confeti",
+      "information": "Se llevó el Trofeo de Campeones. ¿Qué falta?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Trofeo dorado y confeti",
+      "medium": "html",
+      "start_frame": 210,
+      "end_frame": 330,
+      "anchors": {
+        "speech": 214,
+        "hold": 270
+      }
+    },
+    {
+      "id": "m4",
+      "copy": "Que tu tío termine de explicar el primer gol.",
+      "action": "Nota de voz recreada, sin testimonio real",
+      "information": "Que tu tío termine de explicar el primer gol.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Nota de voz recreada, sin testimonio real",
+      "medium": "html",
+      "start_frame": 330,
+      "end_frame": 450,
+      "anchors": {
+        "speech": 335,
+        "hold": 390
+      }
+    },
+    {
+      "id": "m5",
+      "copy": "¿Hace cuánto está hablando?",
+      "action": "Reloj que gira con la espera",
+      "information": "¿Hace cuánto está hablando?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Reloj que gira con la espera",
+      "medium": "html",
+      "start_frame": 450,
+      "end_frame": 570,
+      "anchors": {
+        "speech": 459,
+        "hold": 510
+      }
+    },
+    {
+      "id": "m6",
+      "copy": "Arrancó en el entretiempo. Va por el saludo.",
+      "action": "Aparece el saludo inicial pese al tiempo transcurrido",
+      "information": "Arrancó en el entretiempo. Va por el saludo.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Aparece el saludo inicial pese al tiempo transcurrido",
+      "medium": "html",
+      "start_frame": 570,
+      "end_frame": 690,
+      "anchors": {
+        "speech": 574,
+        "hold": 630
+      }
+    },
+    {
+      "id": "m7",
+      "copy": "¿Y el grupo de la familia?",
+      "action": "Se activa el silencio del chat",
+      "information": "¿Y el grupo de la familia?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Se activa el silencio del chat",
+      "medium": "html",
+      "start_frame": 690,
+      "end_frame": 810,
+      "anchors": {
+        "speech": 697,
+        "hold": 750
+      }
+    },
+    {
+      "id": "m8",
+      "copy": "Silenciado. Para siempre.",
+      "action": "Micrófono tachado sobre menta",
+      "information": "Silenciado. Para siempre.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Micrófono tachado sobre menta",
+      "medium": "html",
+      "start_frame": 810,
+      "end_frame": 900,
+      "anchors": {
+        "speech": 812,
+        "hold": 855
+      }
+    }
+  ],
+  "routing": {
+    "engine": "auto",
+    "procedural": true,
+    "three_d": true,
+    "voice": "recorded",
+    "captions": true,
+    "choreography": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "file": "01-El-audio-del-tio.mp4",
+  "sha256": "44a86e5f15aec03ed040036ee0b5b3645be03ddaecfbdbb0b66056c92e37e8d2",
+  "decoded": true,
+  "frames": 900,
+  "duration_sec": 30.0,
+  "resolution": "1080x1920",
+  "fps": 30.0,
+  "audio": true,
+  "ffmpeg": "ffmpeg version 8.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "threshold": 0.3,
+  "cut_times": [
+    3.0,
+    3.033333,
+    7.0,
+    7.033333,
+    11.0,
+    11.033333,
+    15.0,
+    15.033333,
+    19.0,
+    23.0,
+    27.0
+  ],
+  "cuts": 11,
+  "hook_cuts": 0,
+  "hook_window_s": [
+    0,
+    3
+  ],
+  "cut_density_per_sec": 0.36666666666666664,
+  "lang": "es",
+  "hyperframes": "external / Three.js, Canvas, voces sintéticas, partitura original",
+  "inputs": {
+    "spec": "174c97dea04cc90e09005f8facd91360a0ec03761ec13722e09750c548d3afaf"
+  },
+  "status": "technical_pass"
+}

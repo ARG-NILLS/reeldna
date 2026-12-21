@@ -1,0 +1,64 @@
+# Choose tools for a cut
+
+Use one approved [direction brief](direction.md) and one frame clock. The planner reads the brief and local project markers. It never runs a renderer, installs packages, loads voice models, calls a service or uploads material. A plan is a recommendation. Rendering and editorial approval remain separate steps.
+
+## Run from the repository root
+
+The direction CLI automatically saves `analysis/tool_plan.json` under the output directory alongside the shot plan. To inspect routing separately, use the standalone CLI.
+
+```sh
+python -B skills/reeldna/scripts/direction.py brief.json --project . --out motion
+python -B skills/reeldna/scripts/route.py examples/megaphone/brief.json
+python -B skills/reeldna/scripts/route.py brief.json --project . --out motion/analysis/tool_plan.json
+```
+
+For a standalone install, use the installed skill's `scripts/route.py`. Without `--project`, discovery starts in the brief's directory. Point it at the actual composition root if the brief lives elsewhere. Without `--out`, `route.py` prints JSON to stdout. The output must be separate from the brief.
+
+## Optional routing preferences
+
+Existing briefs work unchanged. Add a top-level `routing` object to express production needs. This example describes an offline vertical ad with a supplied voice track, captions and a 3D insert.
+
+```json
+{
+  "routing": {
+    "engine": "auto",
+    "procedural": true,
+    "three_d": true,
+    "choreography": true,
+    "voice": "recorded",
+    "captions": true
+  }
+}
+```
+
+| Field | Options and behavior |
+| --- | --- |
+| `engine` | `auto` by default. Choose `hyperframes`, `canvas`, `remotion` or `ffmpeg` to pin an engine, even when its dependencies are absent. |
+| `procedural` | Defaults to false. Set true for a new scene drawn frame by frame in a browser. |
+| `three_d` | Omit to infer from `shots[].candidate_3d` and GLB or glTF assets in `brand.assets`. Set true to request Three.js or false to stay flat. |
+| `choreography` | Defaults to true for HyperFrames, Canvas or spatial inserts. Enable to prefer GSAP when detected. Disable for an existing timeline with its own easing. |
+| `voice` | `none` by default. `recorded` uses an approved existing track. `local` looks for Kokoro ONNX or Piper. A brand voice description alone never opts into synthesis. |
+| `captions` | Defaults to false. With speech, prefer local faster-whisper or Whisper for independent review. Otherwise plan a manual check of supplied cues. |
+
+## Selection order
+
+1. Respect an explicit engine.
+2. Preserve a known project. Look for Remotion config or dependencies, HyperFrames configuration or dependencies, and the composition attribute or a canvas in a local HTML entry point. Unrelated React projects do not select Remotion. Conflicting markers require a narrower project root or explicit engine. When no marker exists, a root `style_spec.json` can identify the engine through `production_mode`.
+3. Prefer Canvas for new procedural scenes. For a brief composed entirely of footage, assemble prepared frames or clips with FFmpeg.
+4. Default to editable HTML/SVG with HyperFrames. For a new project without HyperFrames or Node, use local Canvas frames if a browser is detected.
+5. Add layers only where needed. A 3D candidate warrants a small comparison render. Record the actual renderer and check the asset before promoting it into the cut. Use the [3D kit](../kit/studio3d/README.md) for WebGPU or WebGL 2 tests.
+
+## Read the result
+
+- `engine` and `reason` explain the composition choice. `tools` lists the selected stack, including required components that still need setup. `candidate_shots` retains the original shot IDs even when an explicit override disables 3D.
+- `status: needs_setup` means at least one required local signal is absent. Inspect `missing` and `fallback`. Resolve the missing dependency or choose an approved alternative and regenerate the plan. Never silently replace the project's renderer or spend credits.
+- `status: planned` means discovery found the required signals. Run the [production checks](production.md) before a render. Neither status certifies a GPU, browser automation, installed weights, audio rights, package compatibility or available credits.
+- `brief_sha256` covers the parsed JSON using the same canonical digest as the direction planner. Replan after changing a brief, project, environment or renderer. A valid plan exits with code zero even if it requires setup. Invalid input exits nonzero.
+
+Discovery checks executable names on PATH, project-local Node entry points, known Chrome locations, Three.js or GSAP files in the project's `node_modules` or `assets`, and Python module metadata. A declaration in `package.json` can indicate intent even when no CLI is installed. Check externally managed runtimes and shared packages separately.
+
+## Apply the plan
+
+- **Motion.** Give one event the viewer's attention. Stagger supporting elements, decelerate entries and accelerate exits. In an ad, hold the action and brand together long enough to read on a phone. With [GSAP](https://gsap.com/docs/v3/GSAP/Timeline/seek%28%29/), seek a paused timeline to `frame / fps`. Check that revisiting a frame reproduces the visual. Adapt the [motion design principles](https://github.com/LottieFiles/motion-design-skill) to the shot.
+- **Speech.** Confirm permission, model availability and pronunciation before recording. Compare equal-level takes with the same script. Review names, regional forms and numbers on the dry track. Keep the approved transcript and listen to each disagreement flagged by [Whisper](https://github.com/openai/whisper). A detected ASR package can lack weights. Keep it offline and switch to human review if needed.
+- **Proof.** Compare a single changed section against the original. Keep the audio and remaining frames fixed when testing a visual change. Review the pilot without sound, confirm subtitle bounds and run the delivery audit for every language. Technical checks do not measure conversion.

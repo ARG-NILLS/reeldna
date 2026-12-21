@@ -2,12 +2,16 @@
 
 Paths below start at the repository root. For standalone installations use the installed skill directory instead of skills/reeldna. Use Python 3.10+, FFmpeg and ffprobe. Install numpy and opencv-python-headless for shot analysis. The four reviewers, their input contracts, changed-input handling and decision procedure are documented in [direction.md](direction.md). Run that procedure before treating a pilot as approved. See [motion-analysis.md](motion-analysis.md) for the measurement CLI.
 
+## Plan before composing
+
+The [direction CLI](direction.md) writes the shot plan and the [local tool choice](routing.md). Inspect the choice before running a renderer. With spoken material, check the SRT and compare it with a transcript using [voice QA](voice-qa.md). For a sponsor, keep a separate clock for the ad within the same absolute frame timeline. See [the comparison procedure](ad-break.md).
+
 ## Shared checks
 
 ```sh
 S=skills/reeldna/scripts
 python "$S/audit_render.py" spec motion/analysis/style_spec.json
-python "$S/direction.py" brief.json --out motion
+python "$S/direction.py" brief.json --project . --out motion
 python "$S/timeline.py" build approved-plan.json --out motion/analysis/timeline.json
 python "$S/timeline.py" check motion/analysis/timeline.json --delivery
 python "$S/audit_render.py" inventory motion/composition --credits credits.json --strict --out motion/analysis/assets.manifest.json

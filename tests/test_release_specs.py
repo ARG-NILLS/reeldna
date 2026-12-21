@@ -36,3 +36,19 @@ class PublishedAudits(unittest.TestCase):
                 with self.subTest(film=name):
                     spec = "style_spec.json" if size == 1440 else "style_spec.1080.json"
                     self.check_binding(folder / "audits" / (name + ".json"), folder / spec, name)
+
+    def test_showcase(self):
+        folder = EXAMPLES / "showcase"
+        entries = json.loads((folder / "index.json").read_bytes())
+        self.assertEqual(len({row["file"] for row in entries}), 13)
+        for row in entries:
+            with self.subTest(film=row["file"]):
+                self.check_binding(folder / row["audit"], folder / row["spec"], Path(row["file"]).stem)
+                if row["captions"]:
+                    self.assertTrue((folder / row["captions"]).is_file())
+        diff = json.loads((folder / "comparison/evidence.json").read_bytes())
+        self.assertEqual(diff["same_first_frames"], 690)
+        self.assertIs(diff["all_aac_packets_identical"], True)
+        for key, variant in (("original_sha256", "bucket-a"), ("variant_sha256", "bucket-b")):
+            audit = json.loads((folder / "news" / variant / "audit.json").read_bytes())
+            self.assertEqual(diff[key], audit["sha256"])

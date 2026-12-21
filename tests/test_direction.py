@@ -22,6 +22,9 @@ class DirectionTests(unittest.TestCase):
             out = Path(folder)
             subprocess.run([sys.executable, str(SCRIPTS / "direction.py"), str(BRIEF),
                             "--out", folder], check=True, capture_output=True)
+            selection = direction.read_json(out / "analysis/tool_plan.json")
+            self.assertIn(selection["status"], ("planned", "needs_setup"))
+            self.assertIn("engine", selection)
             plan = direction.read_json(out / "shot_plan.json")
             self.assertEqual(plan["shots"], self.brief["shots"])
             self.assertEqual(plan["frame_count"], 450)

@@ -1,0 +1,174 @@
+{
+  "title": "EN FIN. / El balde / B",
+  "fps": 30,
+  "language": "es",
+  "brand": {
+    "fonts": [
+      "Goia Black",
+      "Geist Mono",
+      "Impact",
+      "Bricolage Grotesque"
+    ],
+    "colors": [
+      "#08090D",
+      "#F6F6F2",
+      "#19F2AC",
+      "#2454FF"
+    ],
+    "voice": "Diálogo editorial en español con voseo. Voces sintéticas de referencia.",
+    "assets": []
+  },
+  "openings": [
+    "¿Qué inventaron ahora?",
+    "¿Qué se agotó en Amazon?",
+    "¿De verdad es un balde?"
+  ],
+  "selected": "A",
+  "selection_reason": "Abrir con una pregunta que el remate pueda contestar.",
+  "shots": [
+    {
+      "id": "m1",
+      "copy": "¿Qué inventaron ahora?",
+      "action": "Balde azul iluminado sobre fondo negro",
+      "information": "¿Qué inventaron ahora?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Balde azul iluminado sobre fondo negro",
+      "medium": "html",
+      "start_frame": 0,
+      "end_frame": 90,
+      "anchors": {
+        "speech": 4,
+        "hold": 45
+      },
+      "candidate_3d": true
+    },
+    {
+      "id": "m2",
+      "copy": "Un balde.",
+      "action": "Revelación de un objeto cotidiano",
+      "information": "Un balde.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Revelación de un objeto cotidiano",
+      "medium": "html",
+      "start_frame": 90,
+      "end_frame": 210,
+      "anchors": {
+        "speech": 108,
+        "hold": 150
+      },
+      "candidate_3d": true
+    },
+    {
+      "id": "m3",
+      "copy": "¿Un balde? ¿Y qué tiene, inteligencia artificial?",
+      "action": "Sello de respuesta sobre la pregunta acerca de IA",
+      "information": "¿Un balde? ¿Y qué tiene, inteligencia artificial?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Sello de respuesta sobre la pregunta acerca de IA",
+      "medium": "html",
+      "start_frame": 210,
+      "end_frame": 330,
+      "anchors": {
+        "speech": 214,
+        "hold": 270
+      }
+    },
+    {
+      "id": "m4",
+      "copy": "Un lado plano. Lo acostás y barrés directo adentro.",
+      "action": "El balde gira para mostrar el lado recto y la escoba barre",
+      "information": "Un lado plano. Lo acostás y barrés directo adentro.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "El balde gira para mostrar el lado recto y la escoba barre",
+      "medium": "html",
+      "start_frame": 330,
+      "end_frame": 450,
+      "anchors": {
+        "speech": 333,
+        "hold": 390
+      }
+    },
+    {
+      "id": "m5",
+      "copy": "La demo pasó los veinticuatro mil me gusta en Bluesky.",
+      "action": "La cuenta de me gusta se detiene en el umbral informado",
+      "information": "La demo pasó los veinticuatro mil me gusta en Bluesky.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "La cuenta de me gusta se detiene en el umbral informado",
+      "medium": "html",
+      "start_frame": 450,
+      "end_frame": 570,
+      "anchors": {
+        "speech": 454,
+        "hold": 510
+      }
+    },
+    {
+      "id": "m6",
+      "copy": "Y se agotó en Amazon. ¿Viste qué fácil se entendió?",
+      "action": "Sello de agotado en Amazon",
+      "information": "Y se agotó en Amazon. ¿Viste qué fácil se entendió?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Sello de agotado en Amazon",
+      "medium": "html",
+      "start_frame": 570,
+      "end_frame": 690,
+      "anchors": {
+        "speech": 573,
+        "hold": 630
+      }
+    },
+    {
+      "id": "m7",
+      "copy": "¿Tu negocio se entiende así de rápido?",
+      "action": "Pregunta por líneas, rotulado PUBLICIDAD y llamada a la acción después de la frase",
+      "information": "¿Tu negocio se entiende así de rápido?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Pregunta por líneas, rotulado PUBLICIDAD y llamada a la acción después de la frase",
+      "medium": "html",
+      "start_frame": 690,
+      "end_frame": 810,
+      "anchors": {
+        "speech": 696,
+        "hold": 750,
+        "cta_in": 771,
+        "cta_fixed": 781,
+        "question_out": 801
+      }
+    },
+    {
+      "id": "m8",
+      "copy": "Barimentum. Diseño y marketing.",
+      "action": "Marca y servicio entran sobre la llamada a la acción. La composición completa queda estable desde el cuadro 852.",
+      "information": "Barimentum. Diseño y marketing.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Marca y servicio entran sobre la llamada a la acción. La composición completa queda estable desde el cuadro 852.",
+      "medium": "html",
+      "start_frame": 810,
+      "end_frame": 900,
+      "anchors": {
+        "speech": 813,
+        "hold": 855,
+        "logo_in": 810,
+        "service_in": 843,
+        "settled": 852
+      }
+    }
+  ],
+  "routing": {
+    "engine": "auto",
+    "procedural": true,
+    "three_d": true,
+    "voice": "recorded",
+    "captions": true,
+    "choreography": true
+  }
+}

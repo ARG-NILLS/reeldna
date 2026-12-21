@@ -169,12 +169,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("brief", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--project", type=Path, help="Existing production folder (default: brief directory)")
     args = parser.parse_args()
     try:
-        outputs = ["shot_plan.json", "MOTION.md"] + [f"variants/{k}.json" for k in LABELS]
+        outputs = ["shot_plan.json", "MOTION.md", "analysis/tool_plan.json"] + [f"variants/{k}.json" for k in LABELS]
         if args.brief.resolve() in {(args.out / name).resolve() for name in outputs}:
             raise ValueError("Keep the source brief separate from generated files")
-        plan = generate(read_json(args.brief), args.out)
+        from route import plan as choose_tools
+
+        brief = read_json(args.brief)
+        selection = choose_tools(brief, args.project or args.brief.parent)
+        plan = generate(brief, args.out)
+        write_file(args.out / "analysis/tool_plan.json", selection)
         print(json.dumps({"selected": plan["selected"], "body_sha256": plan["body_sha256"]}))
     except (OSError, ValueError) as exc:
         print(f"direction: {exc}", file=sys.stderr)

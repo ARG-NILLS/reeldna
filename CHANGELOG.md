@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-12-21
+
+- The direction CLI writes a [tool plan](skills/reeldna/references/routing.md) for each brief. It honors existing engines and reports missing dependencies and fallback options.
+- Check SRT timing offline. Compare text against existing transcripts or explicitly supplied local Whisper weights. Review pronunciation flags without rewriting the source.
+- Explore [EN FIN. and Firma](examples/showcase/), including a seven-second comparison, matching audio, bilingual voice variants, briefs, captions and file-bound audits.
+- Fresh installations exercise the planner and caption checker. Upgrade the complete skill directory together.
+
 ## 0.6.0 — 2026-12-21
 
 - Explore [Mika and the two Story openings](examples/megaphone/). Download the Spanish campaign, editable sound, captions and ProRes masters from the release.

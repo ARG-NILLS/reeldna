@@ -39,6 +39,14 @@ cp examples/run-01/style_spec.json "$tmp/motion/analysis/style_spec.json"
 echo '{"tool_input":{"file_path":"motion/composition/index.html"}}' |
   CLAUDE_PROJECT_DIR="$tmp" bash "$hooks/rea_compose_gate.sh"
 
+# Check routing and SRT review from the installed skill without optional models or a network.
+news=examples/showcase/news/bucket-b
+"$py" -B "$skill/scripts/direction.py" "$news/brief.json" --out "$tmp/plan"
+test -s "$tmp/plan/analysis/tool_plan.json"
+"$py" -B "$skill/scripts/check_voice.py" "$news/captions.srt" --lang es --duration 30 --out "$tmp/subtitles.json"
+test -s "$tmp/subtitles.json"
+test -s "$skill/references/routing.md"
+
 # The project must build without access to the repository's demo fonts.
 modules="${1:-node_modules}"
 ffmpeg -nostdin -v error -f lavfi -i anullsrc=r=48000:cl=mono -t 15 "$tmp/test.wav"

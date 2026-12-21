@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "style_name": "ReelDNA / Firma",
+  "_source": "Original composition in film.js. Art direction inspired by https://prompt-motion.com/lexnlin-038035. Hook density counts two authored transitions at frames 54 and 115. No source clip measurements.",
+  "production_mode": "Canvas 2D with a WebGL 2 mark rendered in Three.js",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "duration_sec": 15,
+  "hook_pattern": {
+    "duration_sec": 3,
+    "visual_trigger": "Ojo en la mira y pregunta sobre el trazo menta.",
+    "cut_density_per_sec": 0.6666666666666666
+  },
+  "typography": {
+    "hierarchy": [
+      "Bricolage Grotesque Bold",
+      "Geist Mono Regular"
+    ],
+    "animation_style": "Entrada escalonada por letra y barrido de pintura menta.",
+    "safe_zones": "Retícula de 1080 × 1920. Títulos centrados en x=540 con ancho máximo de 890. URL en y=1354."
+  },
+  "color_palette": {
+    "background": "#F6F7FA",
+    "primary_text": "#0B0D12",
+    "accent": "#14E39A",
+    "secondary": "#7952F7",
+    "secondary_text": "#5931D1"
+  },
+  "visual_layers": [
+    "Tapar los ojos del busto y pasar al ojo grabado. Recomponer el busto en cuatro franjas.",
+    "Hacer girar el reloj solar, intercalar tres grabados y revelar el ave en violeta.",
+    "Abrir tres láminas numeradas en abanico. Fundir su composición en una grilla con la firma de ReelDNA.",
+    "Alternar dos manos y fondos opuestos con la misma doble hélice.",
+    "Girar el isotipo esmaltado, reducirlo y revelar el nombre, la invitación y la URL."
+  ],
+  "audio_design": {
+    "pacing": "Cinco bloques de tres segundos.",
+    "music_mood": "Pulso ágil bajo la voz.",
+    "sfx_cues": []
+  },
+  "viral_mechanics": "Desafiar al espectador a reconocer su marca. Mostrar cómo se conserva la misma firma al cambiar el guion. Cerrar con acceso al repositorio.",
+  "basis": "authored"
+}

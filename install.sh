@@ -31,7 +31,7 @@ done
 echo "Optional downloads use gallery-dl and yt-dlp. Shot analysis needs NumPy and OpenCV."
 echo
 echo "Next steps:"
-echo "  1) Install HyperFrames (render engine):  npx skills add heygen-com/hyperframes"
+echo "  1) Run the tool planner on your brief. Install HyperFrames only for a HyperFrames project."
 echo "  2) Merge this into $CLAUDE/settings.json without overwriting your existing hooks:"
 echo
 "$runtime" - "$HERE/hooks/claude-code/settings.json" "$CLAUDE" <<'PY'

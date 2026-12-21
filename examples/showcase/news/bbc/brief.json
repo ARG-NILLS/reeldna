@@ -1,0 +1,168 @@
+{
+  "title": "EN FIN. / ¿Quién entrevistó a quién?",
+  "fps": 30,
+  "language": "es",
+  "brand": {
+    "fonts": [
+      "Goia Black",
+      "Geist Mono",
+      "Impact",
+      "Bricolage Grotesque"
+    ],
+    "colors": [
+      "#08090D",
+      "#F6F6F2",
+      "#19F2AC",
+      "#FF6722"
+    ],
+    "voice": "Diálogo editorial en español con voseo. Voces sintéticas de referencia.",
+    "assets": []
+  },
+  "openings": [
+    "¿Quién entrevistó a quién?",
+    "¿Qué vio la cámara en 1971?",
+    "¿Cuánto tarda una pregunta en dar la vuelta al mundo?"
+  ],
+  "selected": "A",
+  "selection_reason": "Abrir con una pregunta que el remate pueda contestar.",
+  "shots": [
+    {
+      "id": "m1",
+      "copy": "¿Quién entrevistó a quién?",
+      "action": "Televisor antiguo con barra de color",
+      "information": "¿Quién entrevistó a quién?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Televisor antiguo con barra de color",
+      "medium": "html",
+      "start_frame": 0,
+      "end_frame": 90,
+      "anchors": {
+        "speech": 3,
+        "hold": 45
+      },
+      "candidate_3d": true
+    },
+    {
+      "id": "m2",
+      "copy": "En el setenta y uno, la BBC entrevistó a dos alumnas.",
+      "action": "Fecha y archivo televisivo ilustrado",
+      "information": "En el setenta y uno, la BBC entrevistó a dos alumnas.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Fecha y archivo televisivo ilustrado",
+      "medium": "html",
+      "start_frame": 90,
+      "end_frame": 210,
+      "anchors": {
+        "speech": 93,
+        "hold": 150
+      },
+      "candidate_3d": true
+    },
+    {
+      "id": "m3",
+      "copy": "¿Podían las mujeres hacer el mismo trabajo que los hombres?",
+      "action": "La pregunta convertida en cuatro titulares",
+      "information": "¿Podían las mujeres hacer el mismo trabajo que los hombres?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "La pregunta convertida en cuatro titulares",
+      "medium": "html",
+      "start_frame": 210,
+      "end_frame": 330,
+      "anchors": {
+        "speech": 214,
+        "hold": 270
+      }
+    },
+    {
+      "id": "m4",
+      "copy": "Ellas miraron al equipo. ¿Y las camarógrafas?",
+      "action": "Un objetivo de cámara interpela al público",
+      "information": "Ellas miraron al equipo. ¿Y las camarógrafas?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Un objetivo de cámara interpela al público",
+      "medium": "html",
+      "start_frame": 330,
+      "end_frame": 450,
+      "anchors": {
+        "speech": 333,
+        "hold": 390
+      }
+    },
+    {
+      "id": "m5",
+      "copy": "La BBC volvió a publicar la entrevista.",
+      "action": "Muro de televisores con fecha que avanza hasta 2026",
+      "information": "La BBC volvió a publicar la entrevista.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Muro de televisores con fecha que avanza hasta 2026",
+      "medium": "html",
+      "start_frame": 450,
+      "end_frame": 570,
+      "anchors": {
+        "speech": 456,
+        "hold": 510
+      }
+    },
+    {
+      "id": "m6",
+      "copy": "Más de treinta millones de vistas.",
+      "action": "Contador estimado de audiencia según NPR",
+      "information": "Más de treinta millones de vistas.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Contador estimado de audiencia según NPR",
+      "medium": "html",
+      "start_frame": 570,
+      "end_frame": 690,
+      "anchors": {
+        "speech": 576,
+        "hold": 630
+      }
+    },
+    {
+      "id": "m7",
+      "copy": "¿Y cuánto tardó en hacerse viral?",
+      "action": "Pregunta sobre la demora del reconocimiento",
+      "information": "¿Y cuánto tardó en hacerse viral?",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Pregunta sobre la demora del reconocimiento",
+      "medium": "html",
+      "start_frame": 690,
+      "end_frame": 810,
+      "anchors": {
+        "speech": 698,
+        "hold": 750
+      }
+    },
+    {
+      "id": "m8",
+      "copy": "Apenas cincuenta y cinco años.",
+      "action": "Cifra metálica de cincuenta y cinco años",
+      "information": "Apenas cincuenta y cinco años.",
+      "framing": "Retrato 9:16",
+      "camera": "Plano gráfico con cámara de producto en los insertos 3D",
+      "proof": "Cifra metálica de cincuenta y cinco años",
+      "medium": "html",
+      "start_frame": 810,
+      "end_frame": 900,
+      "anchors": {
+        "speech": 814,
+        "hold": 855
+      }
+    }
+  ],
+  "routing": {
+    "engine": "auto",
+    "procedural": true,
+    "three_d": true,
+    "voice": "recorded",
+    "captions": true,
+    "choreography": false
+  }
+}

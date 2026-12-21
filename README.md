@@ -1,8 +1,38 @@
-<p align="center"><img src="assets/banner.svg" width="100%" alt="ReelDNA · Motion design agent skill"></p>
+# ReelDNA
 
-<p align="center"><a href="README.md">English</a> · <a href="README.es.md">Español</a>　 /　 <a href="docs/INSTALL.md">Install</a> · <a href="examples/collection/">Projects</a> · <a href="https://github.com/ARG-NILLS/reeldna/releases/tag/v0.6.0">v0.6.0</a></p>
+[English](README.md) · [Español](README.es.md)　 /　 [📦 Install](docs/INSTALL.md) · [🎬 Examples](examples/showcase/) · [v0.7.0](https://github.com/ARG-NILLS/reeldna/releases/tag/v0.7.0)
 
-**ReelDNA** turns a brief or an editing style into a video you can make again. Your agent plans each shot, compares openings and verifies the finished MP4.
+**Turn a brief into a video you can make again.** ReelDNA selects tools for your project, plans each shot and checks the narration, captions and exported MP4.
+
+[![ReelDNA, three illustrated news stories and a bilingual campaign](assets/showcase/hero.jpg)](examples/showcase/)
+
+```sh
+npx skills add ARG-NILLS/reeldna --skill reeldna
+```
+
+> Use ReelDNA for a 30-second vertical news pilot with two voices and a clearly labeled ad break. Compare two endings while keeping the story and soundtrack fixed.
+
+## One story, two endings
+
+In the original, “Hablemos” disappears when Barimentum appears. The second cut holds the invitation, brand and service together for the last 1.6 seconds. The first 690 decoded frames and all 30 seconds of audio match.
+
+**[▶ Watch the seven-second comparison](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/Barimentum-A-B.mp4)** · [Full second cut](https://github.com/ARG-NILLS/reeldna/releases/download/v0.7.0/El-balde-B.mp4) · [Verification](examples/showcase/comparison/evidence.json)
+
+<details>
+<summary>Preview the three animated EN FIN. openings</summary>
+
+![A football, a TV and a bucket in three animated openings](assets/showcase/preview.gif)
+
+[Static alternative](assets/showcase/news.jpg)
+</details>
+
+## What the skill selects
+
+- **Engine.** Honor an explicit choice or keep the existing project. New projects can use HyperFrames, Canvas or FFmpeg. ReelDNA also recognizes Remotion projects.
+- **Layers.** Select Three.js for depth and GSAP for coordinated movement. Report missing dependencies before rendering.
+- **Voice.** Check SRT timing and compare words with a transcript. Offline speech recognition is optional.
+
+[Routing](skills/reeldna/references/routing.md) · [Tool guide](skills/reeldna/references/tools.md) · [Caption checks](skills/reeldna/references/voice-qa.md) · [Four voices for Firma](examples/showcase/#firma)
 
 ## 3D Studio · Meet Mika
 
@@ -29,13 +59,9 @@ Each film runs 12 seconds. Select a preview to download the full film with sound
 
 1080 × 1920 · 30 fps · Original scores · [Downloads and audits](examples/collection/)
 
-## Installation
+## Requirements
 
-```sh
-npx skills add ARG-NILLS/reeldna --skill reeldna
-```
-
-Use Python 3.10+, FFmpeg and ffprobe. HTML projects also use Node.js and HyperFrames. [Setup and upgrades](docs/INSTALL.md) · [Agent compatibility](docs/COMPATIBILITY.md)
+Use Python 3.10+, FFmpeg and ffprobe. Editable HyperFrames projects also use Node.js. [Setup and upgrades](docs/INSTALL.md) · [Agent compatibility](docs/COMPATIBILITY.md)
 
 > Use ReelDNA for a 12-second coffee ad. Show how the bean changes as it’s ground. Write three openings and compare two with the same audio. Make a pilot and review it before export.
 

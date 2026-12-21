@@ -2,6 +2,8 @@
 
 All commands assume the repository root. In an installed skill, use the scripts and agents beside this guide. Python 3.10+ runs direction planning. Pilot preparation also needs FFmpeg and ffprobe with H.264 and AAC support. Keep all drafts and review evidence private to the production workspace.
 
+The CLI also writes `analysis/tool_plan.json`. Pass `--project DIR` to inspect an existing production folder. The tool recommendation is independent of the editorial shot digest. See [routing](routing.md).
+
 ## Read the narrative before designing frames
 
 1. Transcribe authorized local references independently. Use the installed HyperFrames transcription command after checking its help, or accept a timed transcript. Check names, numbers, the first sentence and every critical word against the recording. For silent material describe text and actions with frame times.
